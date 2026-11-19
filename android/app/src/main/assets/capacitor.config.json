@@ -1,0 +1,14 @@
+{
+	"appId": "br.am.itamarati.conecta",
+	"appName": "Itamarati Conecta",
+	"webDir": "www",
+	"bundledWebRuntime": false,
+	"server": {
+		"androidScheme": "https"
+	},
+	"plugins": {
+		"Geolocation": {
+			"enableHighAccuracy": true
+		}
+	}
+}

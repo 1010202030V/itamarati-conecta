@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0B4F32">
+  <title>Itamarati Conecta - Mobilidade e Serviços</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet CSS e JS para Mapas OpenStreetMap -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Leaflet Routing Machine para Cálculo de Rota e ETA -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+  <!-- Supabase JS Client v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- FontAwesome Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Estilos Personalizados -->
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            itamarati: {
+              dark: '#0B4F32',
+              primary: '#147A4E',
+              light: '#2ECC71',
+              soft: '#EAF8F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased select-none">
+
+  <!-- CONTAINER PRINCIPAL MOBILE-FIRST -->
+  <div id="app" class="max-w-md mx-auto w-full min-h-screen flex flex-col shadow-2xl relative overflow-hidden custom-surface border-x">
+
+    <!-- HEADER GLOBAL -->
+    <header id="main-header" class="bg-itamarati-dark text-white px-4 py-3 flex items-center justify-between shadow-md z-30 hidden">
+      <div onclick="navigateToHomeForCurrentRole()" class="flex items-center space-x-2.5 cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-white text-itamarati-dark flex items-center justify-center font-bold text-lg shadow">
+          <i class="fa-solid fa-motorcycle"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-base leading-tight tracking-wide">ITAMARATI CONECTA</h1>
+          <p class="text-[11px] text-emerald-200">Itamarati - AM</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <!-- Ícone do Carrinho Global (Visível para Passageiro/Cliente) -->
+        <button id="header-cart-btn" onclick="openCartModal()" class="relative p-2 text-white hover:bg-emerald-800 rounded-full transition hidden" aria-label="Carrinho">
+          <i class="fa-solid fa-basket-shopping text-lg"></i>
+          <span id="cart-badge" class="absolute top-0 right-0 bg-amber-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+        </button>
+
+        <!-- Menu de Três Pontinhos (⋮) -->
+        <div class="relative">
+          <button onclick="toggleThreeDotsMenu()" class="p-2 text-white hover:bg-emerald-800 rounded-full transition" aria-label="Menu">
+            <i class="fa-solid fa-ellipsis-vertical text-xl"></i>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="three-dots-dropdown" class="absolute right-0 mt-2 w-60 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-xl shadow-xl border dark:border-zinc-700 py-2 hidden z-50">
+            <button onclick="navigateTo('account'); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-zinc-700 flex items-center space-x-3 text-sm">
+              <i class="fa-solid fa-user-circle w-5 text-itamarati-primary"></i>
+              <span>Meu Perfil</span>
+            </button>
+            <button onclick="navigateTo('settings'); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-zinc-700 flex items-center space-x-3 text-sm">
+              <i class="fa-solid fa-gear w-5 text-itamarati-primary"></i>
+              <span>Configurações</span>
+            </button>
+            <button onclick="navigateTo('help'); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-zinc-700 flex items-center space-x-3 text-sm">
+              <i class="fa-solid fa-circle-question w-5 text-itamarati-primary"></i>
+              <span>Ajuda e Suporte</span>
+            </button>
+            <div id="admin-menu-divider" class="border-t dark:border-zinc-700 my-1 hidden"></div>
+            <button id="admin-menu-btn" onclick="openAdminArea(); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-zinc-700 flex items-center space-x-3 text-sm font-semibold text-itamarati-dark dark:text-emerald-400 hidden">
+              <i class="fa-solid fa-shield-halved w-5"></i>
+              <span>Área Administrativa (ADM)</span>
+            </button>
+            <div class="border-t dark:border-zinc-700 my-1"></div>
+            <button onclick="logout(); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-red-50 dark:hover:bg-red-900/30 flex items-center space-x-3 text-sm text-red-600 dark:text-red-400">
+              <i class="fa-solid fa-right-from-bracket w-5"></i>
+              <span>Sair da Conta</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TOAST DE NOTIFICAÇÃO -->
+    <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] hidden">
+      <div id="toast-content" class="px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-itamarati-dark flex items-center justify-between">
+        <span id="toast-message"></span>
+        <button onclick="hideToast()" class="ml-3 text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- CONTEÚDO DINÂMICO DAS TELAS -->
+    <main id="main-content" class="flex-1 flex flex-col relative overflow-y-auto">
+      <!-- Telas injetadas dinamicamente via app.js -->
+    </main>
+
+  </div>
+
+  <!-- MODAL DO CARRINHO DE COMPRAS / FAST FOOD / LOJAS -->
+  <div id="cart-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-md rounded-t-3xl sm:rounded-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 bg-itamarati-dark text-white flex items-center justify-between">
+        <h3 class="font-bold text-lg flex items-center gap-2">
+          <i class="fa-solid fa-basket-shopping"></i> Seu Carrinho
+        </h3>
+        <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-black/20 flex items-center justify-center text-white hover:bg-black/40">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="cart-items-container" class="p-4 overflow-y-auto flex-1 space-y-3">
+        <!-- Itens do carrinho -->
+      </div>
+      <div class="p-4 border-t dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1">Endereço de Entrega</label>
+          <input type="text" id="cart-delivery-address" placeholder="Rua, número, bairro, ponto de referência..." class="w-full px-3 py-2 rounded-xl border dark:border-zinc-700 custom-surface text-xs">
+        </div>
+        <div class="flex justify-between items-center text-sm font-medium">
+          <span>Modalidade:</span>
+          <div class="flex gap-2">
+            <button id="btn-delivery" onclick="setOrderType('entrega')" class="px-3 py-1 rounded-lg text-xs font-bold bg-itamarati-primary text-white">Entrega</button>
+            <button id="btn-pickup" onclick="setOrderType('retirada')" class="px-3 py-1 rounded-lg text-xs font-bold bg-zinc-200 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-200">Retirada</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1">Forma de Pagamento</label>
+          <select id="cart-payment-method" class="w-full px-3 py-2 rounded-xl border dark:border-zinc-700 custom-surface text-xs">
+            <option value="pix">PIX</option>
+            <option value="dinheiro">Dinheiro na Entrega/Retirada</option>
+            <option value="cartao">Cartão na Entrega/Retirada</option>
+          </select>
+        </div>
+        <div class="flex justify-between items-center text-base font-bold pt-1">
+          <span>Total:</span>
+          <span id="cart-total" class="text-itamarati-primary text-lg">R$ 0,00</span>
+        </div>
+        <button id="checkout-submit-btn" onclick="checkoutOrder()" class="w-full bg-itamarati-dark text-white py-3 rounded-xl font-bold hover:bg-itamarati-primary transition shadow-md">
+          Enviar Pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIGURAÇÃO RÁPIDA DO SUPABASE (CASO CHAVES NÃO ESTEJAM DEFINIDAS NO CÓDIGO) -->
+  <div id="supabase-config-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b dark:border-zinc-800 pb-3">
+        <h3 class="font-bold text-base flex items-center gap-2 text-itamarati-dark dark:text-emerald-400">
+          <i class="fa-solid fa-database"></i> Conectar Projeto Supabase
+        </h3>
+        <button onclick="closeSupabaseConfigModal()" class="text-zinc-400 hover:text-zinc-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs text-zinc-500 dark:text-zinc-400">
+        Insira a <strong>Project URL</strong> e a chave pública <strong>anon / publishable</strong> do seu projeto Supabase (nunca utilize a chave <code>service_role</code>).
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1">Supabase Project URL</label>
+          <input type="url" id="cfg-sb-url" placeholder="https://seu-projeto.supabase.co" class="w-full px-3 py-2.5 rounded-xl border dark:border-zinc-700 custom-surface text-xs">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase mb-1">Supabase Anon Key (Chave Pública)</label>
+          <input type="text" id="cfg-sb-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3 py-2.5 rounded-xl border dark:border-zinc-700 custom-surface text-xs">
+        </div>
+      </div>
+      <button onclick="saveSupabaseConfig()" class="w-full bg-itamarati-dark text-white py-3 rounded-xl font-bold text-sm hover:bg-itamarati-primary transition">
+        Salvar Conexão e Reiniciar
+      </button>
+    </div>
+  </div>
+
+  <!-- Lógica Principal da Aplicação -->
+  <script src="app.js"></script>
+</body>
+</html>
