@@ -1,197 +1,1777 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0B4F32">
-  <title>Itamarati Conecta - Mobilidade e Serviços</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#15803d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Itamarati Conecta</title>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Leaflet CSS e JS para Mapas OpenStreetMap -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-
-  <!-- Leaflet Routing Machine para Cálculo de Rota e ETA -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
-  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
-
-  <!-- Supabase JS Client v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-  <!-- FontAwesome Ícones -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --surface: #ffffff;
+      --surface-alt: #eef2f0;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #15803d;
+      --primary-strong: #166534;
+      --primary-soft: #dcfce7;
+      --primary-text: #15803d;
+      --danger: #dc2626;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
 
-  <!-- Estilos Personalizados -->
-  <link rel="stylesheet" href="styles.css">
+    [data-theme="dark"] {
+      --bg: #0c1511;
+      --surface: #15231d;
+      --surface-alt: #1c2e26;
+      --border: #253d32;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #16a34a;
+      --primary-strong: #15803d;
+      --primary-soft: rgba(34, 197, 94, 0.16);
+      --primary-text: #4ade80;
+      --danger: #ef4444;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Notificação Push Toast */
+    .toast-push {
+      position: fixed;
+      top: -110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 12px 14px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast-push.show { top: 14px; }
+    .toast-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+    }
+
+    /* Cabeçalho Limpo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e, #14532d);
+      color: #fff; font-weight: 900; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.35);
+    }
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .role-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      text-transform: uppercase;
+    }
+    .sub-greeting {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .circle-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .avatar-circle {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      font-weight: 800; font-size: 14px; border: none; cursor: pointer;
+    }
+
+    /* Menu dos 3 Pontinhos */
+    .menu-dropdown {
+      position: absolute;
+      top: 46px;
+      right: 0;
+      width: 270px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.22);
+      z-index: 300;
+    }
+    .menu-dropdown.open { display: flex; }
+    .menu-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .menu-btn:hover { background: var(--surface-alt); }
+    .menu-btn.accent-row {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+    .menu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    /* Grade de Categorias estilo iFood */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .cat-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s;
+    }
+    .cat-item:active { transform: scale(0.96); }
+    .cat-item.active { border-color: var(--primary); background: var(--primary-soft); }
+    .cat-emoji { font-size: 24px; display: block; margin-bottom: 4px; }
+    .cat-label { font-size: 11px; font-weight: 700; color: var(--text); }
+
+    /* Banner Promocional */
+    .promo-banner {
+      background: linear-gradient(135deg, #15803d, #064e3b);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .promo-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .promo-banner h2 { font-size: 19px; margin: 8px 0 4px; font-weight: 800; }
+    .promo-banner p { font-size: 12px; opacity: 0.92; }
+
+    /* Títulos de Seção */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 10px;
+    }
+    .section-head h3 { font-size: 16px; font-weight: 800; }
+    .section-sub { font-size: 12px; color: var(--muted); }
+
+    /* Vitrine Horizontal de Produtos Mais em Conta */
+    .products-carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .products-carousel::-webkit-scrollbar { display: none; }
+    .prod-mini-card {
+      min-width: 155px;
+      max-width: 155px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .prod-thumb {
+      width: 100%;
+      height: 92px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .price-now { font-size: 15px; font-weight: 800; color: var(--primary-text); }
+    .discount-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .prod-name { font-size: 12px; font-weight: 600; margin-top: 4px; line-height: 1.3; }
+    .prod-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* Chips de Filtro */
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Lista de Lojas */
+    .store-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .store-logo {
+      width: 58px; height: 58px; border-radius: 50%;
+      object-fit: cover; background: var(--surface-alt);
+      border: 2px solid var(--border); flex-shrink: 0;
+    }
+    .store-info { flex: 1; }
+    .store-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .store-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .store-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+    .closed-tag {
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--danger);
+    }
+
+    /* Tela Interna do Catálogo da Loja */
+    .store-modal {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 400;
+      overflow-y: auto;
+      display: none;
+      padding-bottom: 90px;
+    }
+    .store-modal.open { display: block; }
+    .store-cover {
+      height: 170px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .cover-actions {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 16px;
+    }
+    .round-glass-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fff; border: none; font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .store-header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin: -36px 16px 14px;
+      padding: 36px 16px 16px;
+      position: relative;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .store-floating-logo {
+      width: 68px; height: 68px; border-radius: 50%;
+      object-fit: cover; border: 3px solid var(--surface);
+      position: absolute; top: -34px; left: 50%; transform: translateX(-50%);
+      background: var(--surface-alt);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .coupons-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 0 16px 12px;
+      scrollbar-width: none;
+    }
+    .coupon-box {
+      min-width: 155px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 16px;
+    }
+    .catalog-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .badge-top-img {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .price-old {
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    /* Barra Fixa da Sacola */
+    .bag-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 450;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Mapa Mototáxi (Sem pontos de referência fixos) */
+    #map {
+      width: 100%;
+      height: 230px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      z-index: 1;
+    }
+
+    /* Formulários, Upload de Foto e Botões */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .upload-box {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .upload-preview {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: none;
+    }
+    .btn {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-whats { background: #16a34a; color: #fff; }
+    .btn-pix { background: #0284c7; color: #fff; }
+    .btn-full { width: 100%; margin-top: 10px; }
+
+    /* Barra Inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 200;
+    }
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+    .nav-item.active { color: var(--primary-text); }
+    .nav-icon { font-size: 20px; }
+
+    /* Modais Centrais */
+    .center-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 600;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .center-modal.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Notificação Push Visual -->
+  <div id="toastPush" class="toast-push">
+    <div class="toast-icon" id="toastIcon">🔔</div>
+    <div>
+      <div style="font-size:13px; font-weight:800;" id="toastTitle">Itamarati Conecta</div>
+      <div style="font-size:12px; color:var(--muted);" id="toastBody">Atualização recebida</div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-badge-logo">IC</div>
+        <div>
+          <h1>
+            Itamarati Conecta
+            <span class="role-pill" id="headerRoleBadge">Cliente</span>
+          </h1>
+          <div class="sub-greeting" id="headerGreeting">Olá! Sessão ativa no aparelho</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button class="circle-btn" onclick="toggleTheme()" id="themeBtn" title="Alternar Claro/Escuro">🌙</button>
+        <button class="avatar-circle" onclick="openModal('modalPerfil')" id="avatarInitial">V</button>
+        <button class="circle-btn" onclick="toggleMenu()" title="Menu">⋮</button>
+
+        <!-- Menu dos 3 Pontinhos -->
+        <div id="menuDropdown" class="menu-dropdown">
+          <button class="menu-btn accent-row" onclick="toggleUserRole()">
+            🔄 <span id="switchRoleLabel">Trocar para Modo Parceiro / Loja</span>
+          </button>
+          <button class="menu-btn" onclick="openModal('modalEntregador')">
+            🛵 Cadastro para Entregador
+          </button>
+          <button class="menu-btn" onclick="openModal('modalPerfil')">
+            ⚙️ Configurações do Perfil & Pix
+          </button>
+          <button class="menu-btn" onclick="toggleTheme()">
+            🎨 Alternar Tema Claro / Escuro
+          </button>
+          <button class="menu-btn" id="adminMenuBtn" style="display:none; color:#eab308;" onclick="openAdminPanel()">
+            🛡️ Painel Admin (Aprovar Lojas)
+          </button>
+          <div class="menu-divider"></div>
+          <button class="menu-btn" onclick="openModal('modalAuth')">
+            🔐 Entrar / Criar Conta
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MODO CLIENTE ==================== -->
+  <main id="clientMain" class="container">
+
+    <!-- ABA 1: COMIDA & LOJAS (Estilo iFood) -->
+    <section id="sec-comida" class="app-section">
+      <div class="cat-grid">
+        <div class="cat-item active" onclick="filterStoresByCat('Todos', this)">
+          <span class="cat-emoji">🍔</span>
+          <span class="cat-label">Restaurantes</span>
+        </div>
+        <div class="cat-item" onclick="filterStoresByCat('Lanches', this)">
+          <span class="cat-emoji">🌭</span>
+          <span class="cat-label">Lanches</span>
+        </div>
+        <div class="cat-item" onclick="filterStoresByCat('Mercados', this)">
+          <span class="cat-emoji">🛒</span>
+          <span class="cat-label">Mercados</span>
+        </div>
+        <div class="cat-item" onclick="filterStoresByCat('MaisEmConta', this)">
+          <span class="cat-emoji">💸</span>
+          <span class="cat-label">Mais em conta</span>
+        </div>
+      </div>
+
+      <div class="promo-banner">
+        <span class="promo-badge">ITAMARATI DELIVERY</span>
+        <h2>Peça nas lojas da cidade</h2>
+        <p>Compare preços automaticamente e acompanhe quando seu pedido sair para entrega.</p>
+      </div>
+
+      <!-- Vitrine Comparativa "Mais em conta" -->
+      <div class="section-head">
+        <div>
+          <h3>🔥 Mais em conta hoje</h3>
+          <div class="section-sub">Preços abaixo da média cadastrada nas lojas</div>
+        </div>
+      </div>
+      <div id="cheapProductsRow" class="products-carousel"></div>
+
+      <!-- Acompanhamento de Pedido Ativo -->
+      <div id="activeOrderClientCard" class="card" style="display:none; border:2px solid var(--primary); margin-top:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px;">📦 Pedido em andamento</strong>
+          <span class="role-pill" id="clientOrderStatusBadge">Aguardando loja</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:6px;" id="clientOrderDesc"></p>
+      </div>
+
+      <!-- Lista de Lojas -->
+      <div class="section-head">
+        <h3>Recomendados em Itamarati</h3>
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" onclick="filterStoresByCat('Todos', this)">Todos</button>
+        <button class="pill" onclick="filterStoresByCat('Lanches', this)">Lanches</button>
+        <button class="pill" onclick="filterStoresByCat('Restaurantes', this)">Refeições</button>
+        <button class="pill" onclick="filterStoresByCat('Mercados', this)">Mercados</button>
+      </div>
+      <div id="storesListContainer"></div>
+    </section>
+
+    <!-- ABA 2: MOTOTÁXI (Mapa original sem pontos de referência fixos) -->
+    <section id="sec-mototaxi" class="app-section" style="display:none;">
+      <div id="map"></div>
+
+      <div class="card">
+        <h3 style="font-size:16px; margin-bottom:6px;">🏍️ Chamar Mototáxi</h3>
+        <label class="field-label">Onde você está? (ou toque no mapa)</label>
+        <input type="text" id="rideOrigin" placeholder="Digite sua rua ou localização atual" />
+
+        <label class="field-label">Para onde vai?</label>
+        <input type="text" id="rideDest" placeholder="Digite o destino na cidade" />
+
+        <label class="field-label">Sua oferta de valor (opcional — pode deixar vazio)</label>
+        <input type="number" id="rideOffer" placeholder="Ex: 7.00 ou deixe aberto para o piloto ofertar" />
+
+        <button class="btn btn-primary btn-full" onclick="requestRide()">Solicitar Corrida Agora</button>
+      </div>
+
+      <div id="activeRideCard" class="card" style="display:none; border:2px solid var(--primary);">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:14px; color:var(--primary-text);">● Corrida Ativa</strong>
+          <span class="role-pill" id="rideStatusLabel">Buscando piloto...</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin:6px 0;" id="rideRouteSummary"></p>
+
+        <div id="driverOfferBox" style="background:var(--surface-alt); padding:10px; border-radius:12px; margin-top:8px; display:none;">
+          <div style="font-size:13px; margin-bottom:8px;">💬 O piloto sugeriu o valor de <strong id="driverSuggestedPrice">R$ 8,00</strong></div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="acceptDriverOffer()">Aceitar Valor</button>
+            <button class="btn btn-outline" style="flex:1;" onclick="counterDriverOffer()">Contraproposta</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="btn btn-whats" style="flex:1;" onclick="openWhatsAppDriver()">💬 WhatsApp</button>
+          <button class="btn btn-pix" style="flex:1;" onclick="copyDriverPix()">💠 Copiar Pix</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ENTREGAS DE PACOTES -->
+    <section id="sec-entregas" class="app-section" style="display:none;">
+      <div class="card">
+        <h3 style="font-size:16px;">📦 Enviar Pacote / Encomenda</h3>
+        <p style="font-size:12px; color:var(--muted); margin:4px 0 8px;">Conectado diretamente com quem se cadastrou como <strong>Entregador de Pacotes</strong>.</p>
+        <label class="field-label">Local de retirada</label>
+        <input type="text" id="pkgOrigin" placeholder="Onde buscar o pacote?" />
+        <label class="field-label">Local de entrega</label>
+        <input type="text" id="pkgDest" placeholder="Quem vai receber e onde?" />
+        <label class="field-label">O que será transportado?</label>
+        <input type="text" id="pkgDesc" placeholder="Ex: Documento, sacola, caixa pequena" />
+        <button class="btn btn-primary btn-full" onclick="requestPackage()">Chamar Entregador de Pacotes</button>
+      </div>
+    </section>
+
+    <!-- ABA 4: PRESTADORES DE SERVIÇO -->
+    <section id="sec-prestadores" class="app-section" style="display:none;">
+      <div class="section-head">
+        <h3>🔧 Prestadores em Itamarati</h3>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between;">
+          <strong>Manoel Messias — Eletricista</strong>
+          <span style="color:#eab308; font-weight:800;">★ 4.9</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin:6px 0;">Instalações residenciais, chuveiros e manutenção geral.</p>
+        <button class="btn btn-whats btn-full" onclick="triggerPush('📲 WhatsApp', 'Iniciando conversa com Manoel Messias...', '💬')">💬 Chamar no WhatsApp</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODO PARCEIRO / LOJISTA ==================== -->
+  <main id="partnerMain" class="container" style="display:none;">
+    <div class="filter-pills">
+      <button class="pill active" onclick="switchPartnerSub('loja', this)">🍔 Minha Loja & Produtos</button>
+      <button class="pill" onclick="switchPartnerSub('pedidos', this)">📋 Pedidos Recebidos</button>
+      <button class="pill" onclick="switchPartnerSub('corridas', this)">🏍️ Corridas / Entregas</button>
+    </div>
+
+    <!-- SUB-ABA 1: CADASTRO DA LOJA, UPLOAD DE FOTOS E ABERTURA -->
+    <div id="partner-sub-loja">
+      <div class="card" style="border:2px solid var(--primary);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <strong style="font-size:15px;" id="storeOpenTitle">🟢 Loja Aberta para Pedidos</strong>
+            <div style="font-size:12px; color:var(--muted);" id="storeApprovalStatus">Status: Pronta para configurar</div>
+          </div>
+          <button class="btn btn-danger" id="toggleStoreOpenBtn" onclick="toggleStoreOpen()">Fechar Loja</button>
+        </div>
+        <button class="btn btn-whats btn-full" onclick="shareStoreWhatsApp()">📲 Compartilhar minha loja no WhatsApp</button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px;">🏪 Configurar Minha Loja</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:6px;">Escolha as fotos direto da galeria do seu celular.</p>
+
+        <label class="field-label">Nome da Loja / Lanchonete</label>
+        <input type="text" id="storeNameInput" placeholder="Ex: Lanchonete Sabor do Juruá" />
+
+        <label class="field-label">Categoria</label>
+        <select id="storeCatInput">
+          <option value="Lanches">Lanches</option>
+          <option value="Restaurantes">Restaurantes / Refeições</option>
+          <option value="Mercados">Mercados</option>
+          <option value="Bebidas">Bebidas</option>
+        </select>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="field-label">Taxa de Entrega (R$)</label>
+            <input type="number" id="storeFeeInput" value="4.00" />
+          </div>
+          <div>
+            <label class="field-label">Frete Grátis acima de (R$)</label>
+            <input type="number" id="storeFreeMinInput" value="50.00" />
+          </div>
+        </div>
+
+        <label class="field-label">Foto de Capa da Loja (Galeria)</label>
+        <label class="upload-box" for="storeCoverFile">📷 Escolher Foto de Capa da Galeria</label>
+        <input type="file" id="storeCoverFile" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'cover')" />
+        <img id="previewCover" class="upload-preview" alt="Prévia Capa" />
+
+        <label class="field-label">Logo / Foto de Perfil da Loja (Galeria)</label>
+        <label class="upload-box" for="storeLogoFile">📷 Escolher Logo da Galeria</label>
+        <input type="file" id="storeLogoFile" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'logo')" />
+        <img id="previewLogo" class="upload-preview" style="width:72px; height:72px; border-radius:50%;" alt="Prévia Logo" />
+
+        <button class="btn btn-primary btn-full" onclick="saveStore()">💾 Salvar Minha Loja</button>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:16px;">➕ Cadastrar Produto no Catálogo</h3>
+        <label class="field-label">Nome do Produto / Lanche</label>
+        <input type="text" id="prodNameInput" placeholder="Ex: X-Tudo Especial" />
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="field-label">Preço Atual (R$)</label>
+            <input type="number" id="prodPriceInput" placeholder="18.00" />
+          </div>
+          <div>
+            <label class="field-label">Preço Antigo (opcional)</label>
+            <input type="number" id="prodOldPriceInput" placeholder="24.00" />
+          </div>
+        </div>
+
+        <label class="field-label">Foto do Produto / Lanche (Galeria)</label>
+        <label class="upload-box" for="prodImgFile">📷 Tirar Foto ou Escolher da Galeria</label>
+        <input type="file" id="prodImgFile" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'produto')" />
+        <img id="previewProd" class="upload-preview" alt="Prévia Produto" />
+
+        <button class="btn btn-primary btn-full" onclick="addProduct()">➕ Adicionar ao Cardápio</button>
+      </div>
+    </div>
+
+    <!-- SUB-ABA 2: PEDIDOS RECEBIDOS -->
+    <div id="partner-sub-pedidos" style="display:none;">
+      <div id="merchantOrdersList"></div>
+    </div>
+
+    <!-- SUB-ABA 3: MOTORISTA / ENTREGADOR -->
+    <div id="partner-sub-corridas" style="display:none;">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Status de Trabalho</strong>
+          <div style="font-size:12px; color:var(--muted);" id="onlineStatusText">Você está Offline</div>
+        </div>
+        <button class="btn btn-primary" onclick="toggleOnlineDriver()" id="onlineToggleBtn">Ficar Online</button>
+      </div>
+      <div id="driverIncomingList"></div>
+    </div>
+  </main>
+
+  <!-- ==================== TELA INTERNA DA LOJA (ESTILO PRINT DEGUST) ==================== -->
+  <div id="storeCatalogModal" class="store-modal">
+    <div class="store-cover" id="modalStoreCover">
+      <div class="cover-actions">
+        <button class="round-glass-btn" onclick="closeStoreCatalog()">‹</button>
+        <button class="round-glass-btn" onclick="triggerPush('🔍 Busca na loja', 'Mostrando todos os destaques do cardápio.', '🍴')">🔍</button>
+      </div>
+    </div>
+
+    <div class="store-header-card">
+      <img id="modalStoreLogo" class="store-floating-logo" src="" alt="Logo" />
+      <h2 style="font-size:18px; font-weight:800;" id="modalStoreName">Nome da Loja</h2>
+      <div style="font-size:12px; color:var(--muted); margin-top:4px;" id="modalStoreMeta">Mín R$ 15,00 • 30-45 min</div>
+      <div style="font-size:12px; font-weight:700; margin-top:6px;">★ <span id="modalStoreRating">4.9</span> • <span id="modalStoreFeeText" style="color:var(--primary-text);">Entrega R$ 4,00</span></div>
+    </div>
+
+    <div class="coupons-row">
+      <div class="coupon-box">
+        <span style="font-size:20px;">🏷️</span>
+        <div>
+          <div style="font-size:12px; font-weight:800;" id="couponFreeShipText">Entrega Grátis</div>
+          <div style="font-size:11px; color:var(--muted);">Atingindo o mínimo</div>
+        </div>
+      </div>
+      <div class="coupon-box">
+        <span style="font-size:20px;">💠</span>
+        <div>
+          <div style="font-size:12px; font-weight:800;">Aceita Pix Direto</div>
+          <div style="font-size:11px; color:var(--muted);">Sem taxa extra</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding: 4px 16px 10px;">
+      <h3 style="font-size:16px; font-weight:800;">Destaques</h3>
+    </div>
+
+    <div id="modalStoreProductsGrid" class="catalog-grid"></div>
+
+    <div class="bag-bar">
+      <div>
+        <div style="font-size:11px; font-weight:800; color:var(--primary-text);" id="freeShipProgressText">Adicione itens para pedir</div>
+        <div style="font-size:13px; font-weight:800;" id="bagTotalText">Sacola: R$ 0,00 (0 itens)</div>
+      </div>
+      <button class="btn btn-primary" onclick="finalizeOrder()">Finalizar Pedido</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PAINEL ADMIN (APROVAR LOJAS) ==================== -->
+  <div id="modalAdmin" class="center-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>🛡️ Painel Admin — Aprovação</h3>
+        <button class="circle-btn" onclick="closeModal('modalAdmin')">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Aprove os comércios cadastrados para que fiquem visíveis para todos os moradores:</p>
+      <div id="adminStoresList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CADASTRO PARA ENTREGADOR ==================== -->
+  <div id="modalEntregador" class="center-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>🛵 Cadastro para Entregador</h3>
+        <button class="circle-btn" onclick="closeModal('modalEntregador')">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Escolha como você deseja trabalhar nas entregas em Itamarati:</p>
+
+      <div class="card" style="cursor:pointer; border:2px solid var(--border);" onclick="registerCourier('pacotes')">
+        <strong>📦 Entregador de Pacotes</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:4px;">Receba chamados para transportar encomendas, documentos e entregas avulsas pela cidade.</p>
+      </div>
+
+      <div class="card" style="cursor:pointer; border:2px solid var(--border);" onclick="registerCourier('lanches')">
+        <strong>🍔 Entregador para Lanches</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:4px;">Atenda lanchonetes e restaurantes quando os lojistas solicitarem entrega.</p>
+      </div>
+
+      <button class="btn btn-primary btn-full" onclick="registerCourier('ambos')">Quero fazer os dois (Pacotes + Lanches)</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CONFIGURAÇÕES DO PERFIL ==================== -->
+  <div id="modalPerfil" class="center-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>⚙️ Configurações do Perfil</h3>
+        <button class="circle-btn" onclick="closeModal('modalPerfil')">✕</button>
+      </div>
+      <label class="field-label">Seu Nome</label>
+      <input type="text" id="profName" placeholder="Nome completo" />
+      <label class="field-label">Telefone / WhatsApp</label>
+      <input type="text" id="profPhone" placeholder="(97) 99999-9999" />
+      <label class="field-label">Sua Chave Pix (para receber como loja/piloto)</label>
+      <input type="text" id="profPix" placeholder="CPF, Celular ou E-mail" />
+      <button class="btn btn-primary btn-full" onclick="saveProfile()">Salvar Dados</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL LOGIN / RECUPERAR SENHA ==================== -->
+  <div id="modalAuth" class="center-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>🔐 Acesso ao Itamarati Conecta</h3>
+        <button class="circle-btn" onclick="closeModal('modalAuth')">✕</button>
+      </div>
+      <label class="field-label">Nome (para novo cadastro)</label>
+      <input type="text" id="authName" placeholder="Seu nome ou nome da loja" />
+      <label class="field-label">E-mail</label>
+      <input type="email" id="authEmail" placeholder="seuemail@exemplo.com" />
+      <label class="field-label">Senha</label>
+      <input type="password" id="authPass" placeholder="Mínimo 6 caracteres" />
+
+      <button class="btn btn-primary btn-full" onclick="handleLogin()">Entrar (Auto-login ativado)</button>
+      <button class="btn btn-outline btn-full" onclick="handleSignUp()">Criar Nova Conta</button>
+      <button class="btn btn-outline btn-full" style="border:none; color:var(--primary-text);" onclick="handleResetPassword()">Esqueci minha senha (enviar e-mail)</button>
+    </div>
+  </div>
+
+  <!-- Barra de Navegação Inferior (Modo Cliente) -->
+  <nav id="clientBottomNav" class="bottom-nav">
+    <button class="nav-item active" onclick="switchClientTab('comida', this)">
+      <span class="nav-icon">🍴</span>
+      <span>Comida</span>
+    </button>
+    <button class="nav-item" onclick="switchClientTab('mototaxi', this)">
+      <span class="nav-icon">🏍️</span>
+      <span>Mototáxi</span>
+    </button>
+    <button class="nav-item" onclick="switchClientTab('entregas', this)">
+      <span class="nav-icon">📦</span>
+      <span>Entregas</span>
+    </button>
+    <button class="nav-item" onclick="switchClientTab('prestadores', this)">
+      <span class="nav-icon">🔧</span>
+      <span>Serviços</span>
+    </button>
+  </nav>
 
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            itamarati: {
-              dark: '#0B4F32',
-              primary: '#147A4E',
-              light: '#2ECC71',
-              soft: '#EAF8F0',
-            }
+    // =========================================================================
+    // 1. CONFIGURAÇÃO CONECTADA AO SEU SUPABASE
+    // =========================================================================
+    const SUPABASE_URL = "https://fqufdureumnsluvfjfew.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_ePzjwLSaYECHDzCwCUWBdA_475pzfMK";
+    const ADMIN_EMAIL = "itamarati94@gmail.com";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // =========================================================================
+    // 2. ESTADO GLOBAL & DADOS INICIAIS
+    // =========================================================================
+    let currentUser = JSON.parse(localStorage.getItem("ic_user")) || {
+      id: "demo-user",
+      nome: "Vitor",
+      email: ADMIN_EMAIL,
+      telefone: "(97) 99181-2233",
+      chave_pix: "97991812233",
+      tipo_perfil: "admin",
+      tipo_entregador: null
+    };
+    let isPartnerView = false;
+    let activeStore = null;
+    let bag = [];
+    let mapInstance = null;
+    let uploadedCoverUrl = "";
+    let uploadedLogoUrl = "";
+    let uploadedProdUrl = "";
+    let myStoreOpen = true;
+
+    let storesData = [
+      {
+        id: "loja-1",
+        nome: "Forno da Praça Burguer",
+        categoria: "Lanches",
+        capa_url: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80",
+        logo_url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&q=80",
+        tempo_entrega: "30-45 min",
+        taxa_entrega: 4.00,
+        pedido_minimo: 15.00,
+        pedido_minimo_frete_gratis: 50.00,
+        avaliacao: 4.9,
+        aberto: true,
+        aprovada: true
+      },
+      {
+        id: "loja-2",
+        nome: "Sabor do Juruá Refeições",
+        categoria: "Restaurantes",
+        capa_url: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80",
+        logo_url: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&q=80",
+        tempo_entrega: "35-50 min",
+        taxa_entrega: 0.00,
+        pedido_minimo: 20.00,
+        pedido_minimo_frete_gratis: 40.00,
+        avaliacao: 4.8,
+        aberto: true,
+        aprovada: true
+      }
+    ];
+
+    let productsData = [
+      {
+        id: "p-1", estabelecimento_id: "loja-1", nome: "Combo X-Tudo + Batata",
+        categoria: "Lanches", preco: 22.00, preco_original: 29.00,
+        foto_url: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400&q=80"
+      },
+      {
+        id: "p-2", estabelecimento_id: "loja-1", nome: "X-Salada Artesanal",
+        categoria: "Lanches", preco: 14.00, preco_original: 18.00,
+        foto_url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80"
+      },
+      {
+        id: "p-3", estabelecimento_id: "loja-2", nome: "Tambaqui Assado na Brasa",
+        categoria: "Restaurantes", preco: 28.00, preco_original: 35.00,
+        foto_url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80"
+      }
+    ];
+
+    let ordersData = [
+      {
+        id: "PED-101", estabelecimento_id: "loja-1", cliente_nome: "Vitor",
+        resumo: "1x Combo X-Tudo + Batata", total: 22.00, endereco: "Próximo à Praça Central",
+        status: "preparando"
+      }
+    ];
+
+    // =========================================================================
+    // 3. INICIALIZAÇÃO & AUTO-LOGIN
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", async () => {
+      const savedTheme = localStorage.getItem("ic_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.getElementById("themeBtn").innerText = savedTheme === "dark" ? "☀️" : "🌙";
+
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session?.user) {
+          const { data: perfil } = await sb.from("perfis").select("*").eq("id", session.user.id).single();
+          if (perfil) {
+            currentUser = { ...perfil, email: session.user.email };
+            localStorage.setItem("ic_user", JSON.stringify(currentUser));
           }
+        }
+        await loadFromSupabase();
+      } catch (err) {
+        console.log("Carregando base local:", err);
+      }
+
+      updateUserUI();
+      renderCheapProducts();
+      renderStoresList("Todos");
+      renderMerchantOrders();
+    });
+
+    async function loadFromSupabase() {
+      const { data: lojas } = await sb.from("estabelecimentos").select("*");
+      if (lojas && lojas.length > 0) storesData = lojas;
+
+      const { data: prods } = await sb.from("produtos").select("*");
+      if (prods && prods.length > 0) productsData = prods;
+
+      const { data: peds } = await sb.from("pedidos").select("*").order("created_at", { ascending: false });
+      if (peds && peds.length > 0) ordersData = peds;
+    }
+
+    function updateUserUI() {
+      document.getElementById("headerGreeting").innerText = `Olá, ${currentUser.nome} • Sessão ativa`;
+      document.getElementById("avatarInitial").innerText = (currentUser.nome || "V")[0].toUpperCase();
+      document.getElementById("profName").value = currentUser.nome || "";
+      document.getElementById("profPhone").value = currentUser.telefone || "";
+      document.getElementById("profPix").value = currentUser.chave_pix || "";
+
+      const isAdmin = currentUser.tipo_perfil === "admin" || (currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      document.getElementById("adminMenuBtn").style.display = isAdmin ? "flex" : "none";
+    }
+
+    // =========================================================================
+    // 4. UPLOAD DIRETO DE FOTOS DA GALERIA (SUPABASE STORAGE)
+    // =========================================================================
+    async function handleImageUpload(input, tipo) {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      const previewId = tipo === "cover" ? "previewCover" : tipo === "logo" ? "previewLogo" : "previewProd";
+      const previewEl = document.getElementById(previewId);
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        previewEl.src = e.target.result;
+        previewEl.style.display = "block";
+        if (tipo === "cover") uploadedCoverUrl = e.target.result;
+        if (tipo === "logo") uploadedLogoUrl = e.target.result;
+        if (tipo === "produto") uploadedProdUrl = e.target.result;
+      };
+      reader.readAsDataURL(file);
+
+      triggerPush("📤 Enviando foto...", "Salvando imagem na nuvem.", "📷");
+      const fileName = `${tipo}-${Date.now()}-${file.name.replace(/\s+/g, "_")}`;
+      const { error } = await sb.storage.from("imagens-lojas").upload(fileName, file);
+      if (!error) {
+        const { data } = sb.storage.from("imagens-lojas").getPublicUrl(fileName);
+        if (data?.publicUrl) {
+          if (tipo === "cover") uploadedCoverUrl = data.publicUrl;
+          if (tipo === "logo") uploadedLogoUrl = data.publicUrl;
+          if (tipo === "produto") uploadedProdUrl = data.publicUrl;
+          triggerPush("✅ Foto Salva!", "Imagem carregada da galeria com sucesso.", "📷");
         }
       }
     }
+
+    // =========================================================================
+    // 5. ABRIR / FECHAR LOJA, COMPARTILHAR NO WHATSAPP & PAINEL ADMIN
+    // =========================================================================
+    async function toggleStoreOpen() {
+      myStoreOpen = !myStoreOpen;
+      document.getElementById("storeOpenTitle").innerText = myStoreOpen ? "🟢 Loja Aberta para Pedidos" : "🔴 Loja Fechada no Momento";
+      document.getElementById("toggleStoreOpenBtn").innerText = myStoreOpen ? "Fechar Loja" : "Abrir Loja";
+      document.getElementById("toggleStoreOpenBtn").className = myStoreOpen ? "btn btn-danger" : "btn btn-primary";
+
+      if (storesData[0]) {
+        storesData[0].aberto = myStoreOpen;
+        if (currentUser.id !== "demo-user") {
+          await sb.from("estabelecimentos").update({ aberto: myStoreOpen }).eq("dono_id", currentUser.id);
+        }
+      }
+      renderStoresList("Todos");
+      triggerPush(myStoreOpen ? "🟢 Loja Aberta!" : "🔴 Loja Fechada", myStoreOpen ? "Clientes já podem fazer pedidos." : "Pedidos pausados temporariamente.");
+    }
+
+    function shareStoreWhatsApp() {
+      const storeName = document.getElementById("storeNameInput").value.trim() || storesData[0]?.nome || "nossa loja";
+      const appUrl = window.location.href;
+      const msg = `Olá! Já estamos no *Itamarati Conecta*! 🍔🛵\nConfira o cardápio de *${storeName}* e peça direto pelo aplicativo:\n${appUrl}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function openAdminPanel() {
+      document.getElementById("menuDropdown").classList.remove("open");
+      const container = document.getElementById("adminStoresList");
+      container.innerHTML = "";
+
+      storesData.forEach((store, idx) => {
+        container.innerHTML += `
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <strong>${store.nome}</strong>
+              <div style="font-size:11px; color:var(--muted);">${store.categoria} • ${store.aprovada ? "✅ Aprovada" : "⏳ Pendente"}</div>
+            </div>
+            <button class="btn ${store.aprovada ? 'btn-outline' : 'btn-primary'}" onclick="approveStore(${idx})">
+              ${store.aprovada ? "Ocultar" : "✅ Aprovar"}
+            </button>
+          </div>
+        `;
+      });
+      openModal("modalAdmin");
+    }
+
+    async function approveStore(idx) {
+      storesData[idx].aprovada = !storesData[idx].aprovada;
+      if (storesData[idx].id && !String(storesData[idx].id).startsWith("loja-")) {
+        await sb.from("estabelecimentos").update({ aprovada: storesData[idx].aprovada }).eq("id", storesData[idx].id);
+      }
+      openAdminPanel();
+      renderStoresList("Todos");
+      triggerPush("🛡️ Status Atualizado", `${storesData[idx].nome} agora está ${storesData[idx].aprovada ? "visível no app" : "oculta"}.`, "✅");
+    }
+
+    // =========================================================================
+    // 6. TEMA CLARO / ESCURO & MENU DOS 3 PONTINHOS
+    // =========================================================================
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("ic_theme", next);
+      document.getElementById("themeBtn").innerText = next === "dark" ? "☀️" : "🌙";
+      document.getElementById("menuDropdown").classList.remove("open");
+    }
+
+    function toggleMenu() {
+      document.getElementById("menuDropdown").classList.toggle("open");
+    }
+
+    function toggleUserRole() {
+      isPartnerView = !isPartnerView;
+      document.getElementById("menuDropdown").classList.remove("open");
+
+      document.getElementById("headerRoleBadge").innerText = isPartnerView ? "Parceiro / Loja" : "Cliente";
+      document.getElementById("switchRoleLabel").innerText = isPartnerView
+        ? "Voltar para Modo Cliente (Comprar)"
+        : "Trocar para Modo Parceiro / Loja";
+
+      document.getElementById("clientMain").style.display = isPartnerView ? "none" : "block";
+      document.getElementById("clientBottomNav").style.display = isPartnerView ? "none" : "flex";
+      document.getElementById("partnerMain").style.display = isPartnerView ? "block" : "none";
+
+      triggerPush(
+        isPartnerView ? "🛠️ Modo Parceiro Ativo" : "🛒 Modo Cliente Ativo",
+        isPartnerView ? "Gerencie sua loja, fotos e entregas sem precisar deslogar." : "Pronto para pedir nas lojas ou chamar mototáxi."
+      );
+    }
+
+    async function registerCourier(tipo) {
+      currentUser.tipo_perfil = "entregador";
+      currentUser.tipo_entregador = tipo;
+      localStorage.setItem("ic_user", JSON.stringify(currentUser));
+      if (currentUser.id !== "demo-user") {
+        await sb.from("perfis").update({ tipo_perfil: "entregador", tipo_entregador: tipo }).eq("id", currentUser.id);
+      }
+      closeModal("modalEntregador");
+      const label = tipo === "pacotes" ? "Entregador de Pacotes" : tipo === "lanches" ? "Entregador para Lanches" : "Entregador (Pacotes e Lanches)";
+      triggerPush("✅ Cadastro Concluído!", `Você agora está habilitado como ${label}.`, "🛵");
+    }
+
+    // =========================================================================
+    // 7. VITRINE "MAIS EM CONTA" & CATÁLOGO INTERNO DA LOJA
+    // =========================================================================
+    function renderCheapProducts() {
+      const container = document.getElementById("cheapProductsRow");
+      container.innerHTML = "";
+
+      const avgByCat = {};
+      productsData.forEach(p => {
+        if (!avgByCat[p.categoria]) avgByCat[p.categoria] = [];
+        avgByCat[p.categoria].push(Number(p.preco));
+      });
+
+      productsData.forEach(p => {
+        const list = avgByCat[p.categoria] || [p.preco];
+        const avg = list.reduce((a, b) => a + b, 0) / list.length;
+        const hasPromo = p.preco_original && Number(p.preco_original) > Number(p.preco);
+        const pct = hasPromo ? Math.round((1 - p.preco / p.preco_original) * 100) : (p.preco <= avg ? 15 : 0);
+
+        container.innerHTML += `
+          <div class="prod-mini-card" onclick="openStoreById('${p.estabelecimento_id}')">
+            <div>
+              <img class="prod-thumb" src="${p.foto_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300'}" alt="${p.nome}" />
+              <div class="price-row">
+                <span class="price-now">R$ ${Number(p.preco).toFixed(2).replace(".", ",")}</span>
+                ${pct > 0 ? `<span class="discount-pill">-${pct}%</span>` : ""}
+              </div>
+              <div class="prod-name">${p.nome}</div>
+            </div>
+            <div class="prod-meta">🔥 Mais em conta</div>
+          </div>
+        `;
+      });
+    }
+
+    function filterStoresByCat(cat, el) {
+      document.querySelectorAll(".cat-item, .filter-pills .pill").forEach(b => b.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderStoresList(cat);
+    }
+
+    function renderStoresList(cat) {
+      const container = document.getElementById("storesListContainer");
+      container.innerHTML = "";
+
+      const visibleStores = storesData.filter(s => s.aprovada !== false || s.dono_id === currentUser.id);
+      const filtered = (cat === "Todos" || cat === "MaisEmConta")
+        ? visibleStores
+        : visibleStores.filter(s => s.categoria === cat);
+
+      filtered.forEach(store => {
+        const isClosed = store.aberto === false;
+        const feeLabel = isClosed
+          ? "Fechada no momento"
+          : Number(store.taxa_entrega) === 0
+            ? "Entrega Grátis"
+            : `Entrega R$ ${Number(store.taxa_entrega).toFixed(2).replace(".", ",")}`;
+
+        container.innerHTML += `
+          <div class="store-card" onclick="openStoreById('${store.id}')">
+            <img class="store-logo" src="${store.logo_url || 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200'}" alt="${store.nome}" />
+            <div class="store-info">
+              <div class="store-title">${store.nome}</div>
+              <div class="store-sub">★ ${store.avaliacao || "4.9"} • ${store.categoria} • ${store.tempo_entrega}</div>
+              <span class="store-tag ${isClosed ? 'closed-tag' : ''}">${feeLabel}</span>
+            </div>
+            <span style="color:var(--muted); font-size:18px;">›</span>
+          </div>
+        `;
+      });
+    }
+
+    function openStoreById(storeId) {
+      const store = storesData.find(s => s.id === storeId) || storesData[0];
+      if (!store) return;
+      activeStore = store;
+      bag = [];
+
+      document.getElementById("modalStoreCover").style.backgroundImage = `url('${store.capa_url || "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800"}')`;
+      document.getElementById("modalStoreLogo").src = store.logo_url || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200";
+      document.getElementById("modalStoreName").innerText = store.nome;
+      document.getElementById("modalStoreMeta").innerText = `Mín R$ ${Number(store.pedido_minimo).toFixed(2).replace(".", ",")} • ${store.tempo_entrega}`;
+      document.getElementById("modalStoreRating").innerText = store.avaliacao || "4.9";
+      document.getElementById("modalStoreFeeText").innerText = store.aberto === false ? "Fechada agora" : Number(store.taxa_entrega) === 0 ? "Entrega Grátis" : `Entrega R$ ${Number(store.taxa_entrega).toFixed(2).replace(".", ",")}`;
+      document.getElementById("couponFreeShipText").innerText = `Grátis acima R$ ${Number(store.pedido_minimo_frete_gratis || 50).toFixed(0)}`;
+
+      const grid = document.getElementById("modalStoreProductsGrid");
+      grid.innerHTML = "";
+      const storeProducts = productsData.filter(p => p.estabelecimento_id === store.id);
+
+      storeProducts.forEach(prod => {
+        const hasDiscount = prod.preco_original && Number(prod.preco_original) > Number(prod.preco);
+        const pct = hasDiscount ? Math.round((1 - prod.preco / prod.preco_original) * 100) : 0;
+
+        grid.innerHTML += `
+          <div class="catalog-item">
+            <div>
+              <span class="badge-top-img">Mais pedido</span>
+              <img class="prod-thumb" src="${prod.foto_url || 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300'}" alt="${prod.nome}" />
+              <div class="price-row">
+                <span class="price-now">R$ ${Number(prod.preco).toFixed(2).replace(".", ",")}</span>
+                ${hasDiscount ? `<span class="price-old">R$ ${Number(prod.preco_original).toFixed(2).replace(".", ",")}</span>` : ""}
+                ${pct > 0 ? `<span class="discount-pill">-${pct}%</span>` : ""}
+              </div>
+              <div class="prod-name">${prod.nome}</div>
+            </div>
+            <button class="btn btn-primary" style="margin-top:8px; padding:7px;" onclick="addToBag('${prod.id}')">+ Adicionar</button>
+          </div>
+        `;
+      });
+
+      updateBagBar();
+      document.getElementById("storeCatalogModal").classList.add("open");
+    }
+
+    function closeStoreCatalog() {
+      document.getElementById("storeCatalogModal").classList.remove("open");
+    }
+
+    function addToBag(prodId) {
+      if (activeStore?.aberto === false) {
+        return triggerPush("🔴 Loja Fechada", "Esta loja não está recebendo pedidos agora.", "🏪");
+      }
+      const prod = productsData.find(p => p.id === prodId);
+      if (!prod) return;
+      bag.push(prod);
+      updateBagBar();
+      triggerPush("🛍️ Adicionado à sacola", `${prod.nome} incluído no pedido.`, "🍔");
+    }
+
+    function updateBagBar() {
+      const total = bag.reduce((sum, item) => sum + Number(item.preco), 0);
+      const goal = Number(activeStore?.pedido_minimo_frete_gratis || 50);
+      const remaining = Math.max(0, goal - total);
+
+      document.getElementById("bagTotalText").innerText = `Sacola: R$ ${total.toFixed(2).replace(".", ",")} (${bag.length} itens)`;
+      document.getElementById("freeShipProgressText").innerText = remaining === 0
+        ? "🎉 Você ganhou Entrega Grátis!"
+        : `Faltam R$ ${remaining.toFixed(2).replace(".", ",")} para entrega grátis`;
+    }
+
+    async function finalizeOrder() {
+      if (bag.length === 0) {
+        return triggerPush("⚠️ Sacola vazia", "Adicione pelo menos um item antes de finalizar.", "🛍️");
+      }
+      const total = bag.reduce((sum, item) => sum + Number(item.preco), 0);
+      const resumo = bag.map(i => i.nome).join(", ");
+
+      const newOrder = {
+        id: "PED-" + Math.floor(100 + Math.random() * 900),
+        estabelecimento_id: activeStore.id,
+        cliente_nome: currentUser.nome,
+        resumo,
+        total,
+        endereco: "Itamarati - Centro",
+        status: "preparando"
+      };
+
+      ordersData.unshift(newOrder);
+      renderMerchantOrders();
+
+      if (currentUser.id !== "demo-user" && !String(activeStore.id).startsWith("loja-")) {
+        await sb.from("pedidos").insert({
+          cliente_id: currentUser.id,
+          estabelecimento_id: activeStore.id,
+          itens: bag,
+          total,
+          endereco_entrega: "Itamarati - Centro",
+          status: "preparando"
+        });
+      }
+
+      closeStoreCatalog();
+      document.getElementById("activeOrderClientCard").style.display = "block";
+      document.getElementById("clientOrderStatusBadge").innerText = "Em preparo";
+      document.getElementById("clientOrderDesc").innerText = `${activeStore.nome}: ${resumo} (Total: R$ ${total.toFixed(2).replace(".", ",")})`;
+      triggerPush("✅ Pedido Enviado!", "A loja recebeu seu pedido. Você será avisado quando sair para entrega.", "🍔");
+    }
+
+    // =========================================================================
+    // 8. SALVAR LOJA & PRODUTOS (COM FOTOS DA GALERIA)
+    // =========================================================================
+    async function saveStore() {
+      const nome = document.getElementById("storeNameInput").value.trim();
+      if (!nome) return triggerPush("⚠️ Atenção", "Digite o nome da sua loja.", "🏪");
+
+      const novaLoja = {
+        dono_id: currentUser.id !== "demo-user" ? currentUser.id : null,
+        nome,
+        categoria: document.getElementById("storeCatInput").value,
+        taxa_entrega: Number(document.getElementById("storeFeeInput").value || 0),
+        pedido_minimo: 15,
+        pedido_minimo_frete_gratis: Number(document.getElementById("storeFreeMinInput").value || 50),
+        capa_url: uploadedCoverUrl || "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800",
+        logo_url: uploadedLogoUrl || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200",
+        tempo_entrega: "30-45 min",
+        avaliacao: 5.0,
+        aberto: myStoreOpen,
+        aprovada: false
+      };
+
+      const { data, error } = await sb.from("estabelecimentos").insert(novaLoja).select().single();
+      if (data) {
+        novaLoja.id = data.id;
+      } else {
+        novaLoja.id = "loja-" + Date.now();
+        if (error) console.log(error.message);
+      }
+
+      storesData.unshift(novaLoja);
+      renderStoresList("Todos");
+      triggerPush("🏪 Loja Cadastrada!", `${nome} salva! Já aparece na sua prévia e foi enviada para aprovação.`, "✅");
+    }
+
+    async function addProduct() {
+      const nome = document.getElementById("prodNameInput").value.trim();
+      const preco = Number(document.getElementById("prodPriceInput").value);
+      if (!nome || !preco) return triggerPush("⚠️ Atenção", "Preencha o nome e o preço do produto.", "🍔");
+
+      const minhaLoja = storesData[0];
+      const novoProd = {
+        estabelecimento_id: minhaLoja.id,
+        nome,
+        categoria: minhaLoja.categoria,
+        preco,
+        preco_original: Number(document.getElementById("prodOldPriceInput").value) || null,
+        foto_url: uploadedProdUrl || "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300"
+      };
+
+      if (!String(minhaLoja.id).startsWith("loja-")) {
+        const { data } = await sb.from("produtos").insert(novoProd).select().single();
+        if (data) novoProd.id = data.id;
+      } else {
+        novoProd.id = "prod-" + Date.now();
+      }
+
+      productsData.unshift(novoProd);
+      document.getElementById("prodNameInput").value = "";
+      document.getElementById("prodPriceInput").value = "";
+      document.getElementById("prodOldPriceInput").value = "";
+      document.getElementById("previewProd").style.display = "none";
+      uploadedProdUrl = "";
+      renderCheapProducts();
+      triggerPush("🍔 Produto Cadastrado!", `${nome} adicionado ao seu catálogo.`, "✅");
+    }
+
+    function renderMerchantOrders() {
+      const container = document.getElementById("merchantOrdersList");
+      container.innerHTML = "";
+
+      ordersData.forEach((ord, idx) => {
+        const saiu = ord.status === "saiu_para_entrega";
+        container.innerHTML += `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${ord.id} • ${ord.cliente_nome || "Cliente"}</strong>
+              <span class="role-pill">${saiu ? "🛵 Saiu para entrega" : "Preparando"}</span>
+            </div>
+            <p style="font-size:13px; margin:6px 0;">${ord.resumo} — <strong>R$ ${Number(ord.total).toFixed(2).replace(".", ",")}</strong></p>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button class="btn btn-primary" style="flex:1;" onclick="markOutForDelivery(${idx})">
+                🛵 Saiu para entrega
+              </button>
+              <button class="btn btn-outline" onclick="callFoodCourier(${idx})">
+                Chamar Entregador
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function markOutForDelivery(idx) {
+      ordersData[idx].status = "saiu_para_entrega";
+      renderMerchantOrders();
+      document.getElementById("clientOrderStatusBadge").innerText = "🛵 Saiu para entrega!";
+      triggerPush("🛵 Saiu para Entrega!", "O cliente foi notificado que o pedido está a caminho.", "🍔");
+    }
+
+    function callFoodCourier(idx) {
+      triggerPush("🍔 Entregadores Acionados", "Chamado enviado para quem é Entregador para Lanches.", "📡");
+    }
+
+    // =========================================================================
+    // 9. MOTOTÁXI (MAPA ORIGINAL SEM PONTOS DE REFERÊNCIA FIXOS)
+    // =========================================================================
+    function initMap() {
+      if (mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 200);
+        return;
+      }
+      mapInstance = L.map("map").setView([-6.4408, -67.4208], 15);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap"
+      }).addTo(mapInstance);
+
+      const marker = L.marker([-6.4408, -67.4208]).addTo(mapInstance)
+        .bindPopup("Itamarati - AM (Toque no mapa para marcar o destino)").openPopup();
+
+      mapInstance.on("click", (e) => {
+        marker.setLatLng(e.latlng);
+        document.getElementById("rideDest").value = `Ponto marcado no mapa (${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)})`;
+      });
+    }
+
+    function requestRide() {
+      const orig = document.getElementById("rideOrigin").value.trim() || "Minha localização atual";
+      const dest = document.getElementById("rideDest").value.trim();
+      const offer = document.getElementById("rideOffer").value.trim();
+
+      if (!dest) return triggerPush("⚠️ Informe o destino", "Digite para onde vai ou toque no mapa.", "🏍️");
+
+      document.getElementById("activeRideCard").style.display = "block";
+      document.getElementById("rideStatusLabel").innerText = "Aguardando piloto";
+      document.getElementById("rideRouteSummary").innerText = `${orig} → ${dest} (${offer ? "Sua oferta: R$ " + offer : "Aberto para oferta do piloto"})`;
+      triggerPush("🏍️ Chamando Mototáxi", "Notificando pilotos online em Itamarati...", "📡");
+
+      setTimeout(() => {
+        document.getElementById("driverOfferBox").style.display = "block";
+        document.getElementById("rideStatusLabel").innerText = "Oferta recebida";
+        triggerPush("💬 Nova Proposta!", "Piloto enviou valor de R$ 8,00 para esta corrida.", "🏍️");
+      }, 1800);
+    }
+
+    function acceptDriverOffer() {
+      document.getElementById("driverOfferBox").style.display = "none";
+      document.getElementById("rideStatusLabel").innerText = "Piloto a caminho";
+      triggerPush("✅ Corrida Confirmada!", "O mototaxista está indo até você agora.", "🏍️");
+    }
+
+    function counterDriverOffer() {
+      const val = prompt("Qual valor você quer propor ao piloto? (Ex: 7.00)");
+      if (val) {
+        triggerPush("💬 Contraproposta Enviada", `Você propôs R$ ${val} ao piloto.`, "🏍️");
+      }
+    }
+
+    function openWhatsAppDriver() {
+      const phone = (currentUser.telefone || "97991812233").replace(/\D/g, "");
+      window.open(`https://wa.me/55${phone}?text=${encodeURIComponent("Olá! Chamei pelo Itamarati Conecta.")}`, "_blank");
+    }
+
+    function copyDriverPix() {
+      navigator.clipboard?.writeText(currentUser.chave_pix || "97991812233");
+      triggerPush("💠 Chave Pix Copiada", "Chave copiada para a área de transferência.", "✅");
+    }
+
+    function requestPackage() {
+      const orig = document.getElementById("pkgOrigin").value.trim();
+      const dest = document.getElementById("pkgDest").value.trim();
+      if (!orig || !dest) return triggerPush("⚠️ Preencha os locais", "Informe retirada e entrega do pacote.", "📦");
+      triggerPush("📦 Chamado Enviado!", "Notificando os Entregadores de Pacotes disponíveis.", "🛵");
+    }
+
+    // =========================================================================
+    // 10. NAVEGAÇÃO, PERFIL & AUTENTICAÇÃO SUPABASE
+    // =========================================================================
+    function switchClientTab(tab, el) {
+      document.querySelectorAll("#clientBottomNav .nav-item").forEach(n => n.classList.remove("active"));
+      el.classList.add("active");
+      document.querySelectorAll(".app-section").forEach(s => s.style.display = "none");
+      document.getElementById("sec-" + tab).style.display = "block";
+      if (tab === "mototaxi") initMap();
+    }
+
+    function switchPartnerSub(sub, el) {
+      document.querySelectorAll("#partnerMain .pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("partner-sub-loja").style.display = sub === "loja" ? "block" : "none";
+      document.getElementById("partner-sub-pedidos").style.display = sub === "pedidos" ? "block" : "none";
+      document.getElementById("partner-sub-corridas").style.display = sub === "corridas" ? "block" : "none";
+    }
+
+    let isDriverOnline = false;
+    function toggleOnlineDriver() {
+      isDriverOnline = !isDriverOnline;
+      document.getElementById("onlineStatusText").innerText = isDriverOnline ? "● Online — Recebendo chamados" : "Você está Offline";
+      document.getElementById("onlineToggleBtn").innerText = isDriverOnline ? "Ficar Offline" : "Ficar Online";
+      triggerPush(isDriverOnline ? "🟢 Você está Online" : "⚪ Você está Offline", isDriverOnline ? "Pronto para receber chamadas." : "Chamadas pausadas.");
+    }
+
+    async function saveProfile() {
+      currentUser.nome = document.getElementById("profName").value.trim() || currentUser.nome;
+      currentUser.telefone = document.getElementById("profPhone").value.trim();
+      currentUser.chave_pix = document.getElementById("profPix").value.trim();
+      localStorage.setItem("ic_user", JSON.stringify(currentUser));
+
+      if (currentUser.id !== "demo-user") {
+        await sb.from("perfis").upsert({
+          id: currentUser.id,
+          nome: currentUser.nome,
+          telefone: currentUser.telefone,
+          chave_pix: currentUser.chave_pix
+        });
+      }
+      updateUserUI();
+      closeModal("modalPerfil");
+      triggerPush("✅ Perfil Atualizado", "Dados e Chave Pix salvos no aparelho.", "⚙️");
+    }
+
+    async function handleLogin() {
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPass").value;
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return triggerPush("❌ Erro ao entrar", error.message, "🔐");
+
+      const { data: perfil } = await sb.from("perfis").select("*").eq("id", data.user.id).single();
+      currentUser = perfil ? { ...perfil, email: data.user.email } : { id: data.user.id, nome: email.split("@")[0], email };
+      localStorage.setItem("ic_user", JSON.stringify(currentUser));
+      updateUserUI();
+      closeModal("modalAuth");
+      triggerPush("✅ Bem-vindo!", "Sessão salva automaticamente neste aparelho.", "🔐");
+    }
+
+    async function handleSignUp() {
+      const nome = document.getElementById("authName").value.trim() || "Morador";
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPass").value;
+
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) return triggerPush("❌ Erro no cadastro", error.message, "🔐");
+
+      if (data.user) {
+        const isAdmin = email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        const novoPerfil = { id: data.user.id, nome, tipo_perfil: isAdmin ? "admin" : "cliente" };
+        await sb.from("perfis").insert(novoPerfil);
+        currentUser = { ...novoPerfil, email };
+        localStorage.setItem("ic_user", JSON.stringify(currentUser));
+        updateUserUI();
+      }
+      closeModal("modalAuth");
+      triggerPush("🎉 Conta Criada!", "Você já pode cadastrar sua loja ou pedir no app.", "✅");
+    }
+
+    async function handleResetPassword() {
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email) return triggerPush("⚠️ Digite seu e-mail", "Informe o e-mail acima para enviarmos o link.", "📧");
+
+      const { error } = await sb.auth.resetPasswordForEmail(email);
+      if (error) return triggerPush("❌ Erro", error.message, "📧");
+      triggerPush("📧 E-mail Enviado!", "Verifique sua caixa de entrada para redefinir a senha.", "✅");
+    }
+
+    function openModal(id) {
+      document.getElementById("menuDropdown").classList.remove("open");
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function triggerPush(title, body, icon = "🔔") {
+      const toast = document.getElementById("toastPush");
+      document.getElementById("toastTitle").innerText = title;
+      document.getElementById("toastBody").innerText = body;
+      document.getElementById("toastIcon").innerText = icon;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3800);
+    }
   </script>
-</head>
-<body class="min-h-screen flex flex-col font-sans antialiased select-none">
-
-  <!-- CONTAINER PRINCIPAL MOBILE-FIRST -->
-  <div id="app" class="max-w-md mx-auto w-full min-h-screen flex flex-col shadow-2xl relative overflow-hidden custom-surface border-x">
-
-    <!-- HEADER GLOBAL -->
-    <header id="main-header" class="bg-itamarati-dark text-white px-4 py-3 flex items-center justify-between shadow-md z-30 hidden">
-      <div onclick="navigateToHomeForCurrentRole()" class="flex items-center space-x-2.5 cursor-pointer">
-        <div class="w-9 h-9 rounded-xl bg-white text-itamarati-dark flex items-center justify-center font-bold text-lg shadow">
-          <i class="fa-solid fa-motorcycle"></i>
-        </div>
-        <div>
-          <h1 class="font-bold text-base leading-tight tracking-wide">ITAMARATI CONECTA</h1>
-          <p class="text-[11px] text-emerald-200">Itamarati - AM</p>
-        </div>
-      </div>
-
-      <div class="flex items-center space-x-2">
-        <!-- Ícone do Carrinho Global (Visível para Passageiro/Cliente) -->
-        <button id="header-cart-btn" onclick="openCartModal()" class="relative p-2 text-white hover:bg-emerald-800 rounded-full transition hidden" aria-label="Carrinho">
-          <i class="fa-solid fa-basket-shopping text-lg"></i>
-          <span id="cart-badge" class="absolute top-0 right-0 bg-amber-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
-        </button>
-
-        <!-- Menu de Três Pontinhos (⋮) -->
-        <div class="relative">
-          <button onclick="toggleThreeDotsMenu()" class="p-2 text-white hover:bg-emerald-800 rounded-full transition" aria-label="Menu">
-            <i class="fa-solid fa-ellipsis-vertical text-xl"></i>
-          </button>
-
-          <!-- Dropdown Menu -->
-          <div id="three-dots-dropdown" class="absolute right-0 mt-2 w-60 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 rounded-xl shadow-xl border dark:border-zinc-700 py-2 hidden z-50">
-            <button onclick="navigateTo('account'); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-zinc-700 flex items-center space-x-3 text-sm">
-              <i class="fa-solid fa-user-circle w-5 text-itamarati-primary"></i>
-              <span>Meu Perfil</span>
-            </button>
-            <button onclick="navigateTo('settings'); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-zinc-700 flex items-center space-x-3 text-sm">
-              <i class="fa-solid fa-gear w-5 text-itamarati-primary"></i>
-              <span>Configurações</span>
-            </button>
-            <button onclick="navigateTo('help'); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-zinc-700 flex items-center space-x-3 text-sm">
-              <i class="fa-solid fa-circle-question w-5 text-itamarati-primary"></i>
-              <span>Ajuda e Suporte</span>
-            </button>
-            <div id="admin-menu-divider" class="border-t dark:border-zinc-700 my-1 hidden"></div>
-            <button id="admin-menu-btn" onclick="openAdminArea(); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-emerald-50 dark:hover:bg-zinc-700 flex items-center space-x-3 text-sm font-semibold text-itamarati-dark dark:text-emerald-400 hidden">
-              <i class="fa-solid fa-shield-halved w-5"></i>
-              <span>Área Administrativa (ADM)</span>
-            </button>
-            <div class="border-t dark:border-zinc-700 my-1"></div>
-            <button onclick="logout(); closeThreeDotsMenu();" class="w-full text-left px-4 py-2.5 hover:bg-red-50 dark:hover:bg-red-900/30 flex items-center space-x-3 text-sm text-red-600 dark:text-red-400">
-              <i class="fa-solid fa-right-from-bracket w-5"></i>
-              <span>Sair da Conta</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- TOAST DE NOTIFICAÇÃO -->
-    <div id="toast-banner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] hidden">
-      <div id="toast-content" class="px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white bg-itamarati-dark flex items-center justify-between">
-        <span id="toast-message"></span>
-        <button onclick="hideToast()" class="ml-3 text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-    </div>
-
-    <!-- CONTEÚDO DINÂMICO DAS TELAS -->
-    <main id="main-content" class="flex-1 flex flex-col relative overflow-y-auto">
-      <!-- Telas injetadas dinamicamente via app.js -->
-    </main>
-
-  </div>
-
-  <!-- MODAL DO CARRINHO DE COMPRAS / FAST FOOD / LOJAS -->
-  <div id="cart-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white dark:bg-zinc-900 w-full max-w-md rounded-t-3xl sm:rounded-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="p-4 bg-itamarati-dark text-white flex items-center justify-between">
-        <h3 class="font-bold text-lg flex items-center gap-2">
-          <i class="fa-solid fa-basket-shopping"></i> Seu Carrinho
-        </h3>
-        <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-black/20 flex items-center justify-center text-white hover:bg-black/40">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div id="cart-items-container" class="p-4 overflow-y-auto flex-1 space-y-3">
-        <!-- Itens do carrinho -->
-      </div>
-      <div class="p-4 border-t dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 space-y-3">
-        <div>
-          <label class="block text-xs font-semibold uppercase mb-1">Endereço de Entrega</label>
-          <input type="text" id="cart-delivery-address" placeholder="Rua, número, bairro, ponto de referência..." class="w-full px-3 py-2 rounded-xl border dark:border-zinc-700 custom-surface text-xs">
-        </div>
-        <div class="flex justify-between items-center text-sm font-medium">
-          <span>Modalidade:</span>
-          <div class="flex gap-2">
-            <button id="btn-delivery" onclick="setOrderType('entrega')" class="px-3 py-1 rounded-lg text-xs font-bold bg-itamarati-primary text-white">Entrega</button>
-            <button id="btn-pickup" onclick="setOrderType('retirada')" class="px-3 py-1 rounded-lg text-xs font-bold bg-zinc-200 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-200">Retirada</button>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase mb-1">Forma de Pagamento</label>
-          <select id="cart-payment-method" class="w-full px-3 py-2 rounded-xl border dark:border-zinc-700 custom-surface text-xs">
-            <option value="pix">PIX</option>
-            <option value="dinheiro">Dinheiro na Entrega/Retirada</option>
-            <option value="cartao">Cartão na Entrega/Retirada</option>
-          </select>
-        </div>
-        <div class="flex justify-between items-center text-base font-bold pt-1">
-          <span>Total:</span>
-          <span id="cart-total" class="text-itamarati-primary text-lg">R$ 0,00</span>
-        </div>
-        <button id="checkout-submit-btn" onclick="checkoutOrder()" class="w-full bg-itamarati-dark text-white py-3 rounded-xl font-bold hover:bg-itamarati-primary transition shadow-md">
-          Enviar Pedido
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL DE CONFIGURAÇÃO RÁPIDA DO SUPABASE (CASO CHAVES NÃO ESTEJAM DEFINIDAS NO CÓDIGO) -->
-  <div id="supabase-config-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-zinc-900 w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b dark:border-zinc-800 pb-3">
-        <h3 class="font-bold text-base flex items-center gap-2 text-itamarati-dark dark:text-emerald-400">
-          <i class="fa-solid fa-database"></i> Conectar Projeto Supabase
-        </h3>
-        <button onclick="closeSupabaseConfigModal()" class="text-zinc-400 hover:text-zinc-600"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <p class="text-xs text-zinc-500 dark:text-zinc-400">
-        Insira a <strong>Project URL</strong> e a chave pública <strong>anon / publishable</strong> do seu projeto Supabase (nunca utilize a chave <code>service_role</code>).
-      </p>
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold uppercase mb-1">Supabase Project URL</label>
-          <input type="url" id="cfg-sb-url" placeholder="https://seu-projeto.supabase.co" class="w-full px-3 py-2.5 rounded-xl border dark:border-zinc-700 custom-surface text-xs">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold uppercase mb-1">Supabase Anon Key (Chave Pública)</label>
-          <input type="text" id="cfg-sb-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3 py-2.5 rounded-xl border dark:border-zinc-700 custom-surface text-xs">
-        </div>
-      </div>
-      <button onclick="saveSupabaseConfig()" class="w-full bg-itamarati-dark text-white py-3 rounded-xl font-bold text-sm hover:bg-itamarati-primary transition">
-        Salvar Conexão e Reiniciar
-      </button>
-    </div>
-  </div>
-
-  <!-- Lógica Principal da Aplicação -->
-  <script src="app.js"></script>
 </body>
 </html>
