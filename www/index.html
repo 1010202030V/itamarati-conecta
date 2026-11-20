@@ -2702,7 +2702,9 @@
         const fulfillment=document.getElementById("checkoutFulfillment")?.value||"delivery",address=document.getElementById("checkoutAddress")?.value.trim()||"",reference=document.getElementById("checkoutReference")?.value.trim()||"",notes=document.getElementById("checkoutNotes")?.value.trim()||"";
         if(fulfillment==="delivery"&&!address)return triggerPush("Informe o endereço","Digite o endereço completo de entrega.","📍");
         const subtotal=bag.reduce((sum,p)=>sum+Number(p.preco||0),0),freeAt=Number(activeStore.pedido_minimo_frete_gratis||0),fee=fulfillment==="pickup"?0:(freeAt>0&&subtotal>=freeAt?0:Number(activeStore.taxa_entrega||0)),total=subtotal+fee;
-        const orderPayload={cliente_id:currentUser.id!=="demo-user"?currentUser.id:null,estabelecimento_id:activeStore.id,itens:bag.map(p=>({produto_id:p.id,nome:p.nome,preco:Number(p.preco),foto_url:p.foto_url||null})),total,endereco_entrega:fulfillment==="pickup"?"Retirada na loja":`${address}${reference?` • ${reference}`:""}`,observacoes:notes,status:"recebido"};
+        const minimum=Number(activeStore.pedido_minimo||0);
+        if(subtotal<minimum){triggerPush("Pedido mínimo",`O pedido mínimo desta loja é ${money(minimum)}.` ,"🛒");return;}
+        const orderPayload={cliente_id:currentUser.id!=="demo-user"?currentUser.id:null,estabelecimento_id:activeStore.id,itens:bag.map(p=>({produto_id:p.id,nome:p.nome,preco:Number(p.preco),foto_url:p.foto_url||null})),subtotal,taxa_entrega:fee,referencia:reference||null,forma_entrega:fulfillment,total,endereco_entrega:fulfillment==="pickup"?"Retirada na loja":`${address}${reference?` • ${reference}`:""}`,observacoes:notes,status:"recebido"};
         const realStore=activeStore.id&&!String(activeStore.id).startsWith("loja-");let savedToCloud=false,serverOrder=null;
         if(currentUser.id!=="demo-user"&&realStore&&SUPABASE_READY){const {data,error}=await sb.from("pedidos").insert(orderPayload).select().single();if(error||!data){triggerPush("Pedido não enviado",error?.message||"O servidor não confirmou o pedido. Sua sacola foi mantida.","⚠️");return;}savedToCloud=true;serverOrder=data;}
         else if(currentUser.id!=="demo-user"&&realStore&&!SUPABASE_READY){triggerPush("Sem conexão com o backend","Não foi possível enviar o pedido. Sua sacola foi mantida.","⚠️");return;}
@@ -2743,7 +2745,7 @@
       const record={estabelecimento_id:store.id,nome,categoria:store.categoria,preco,preco_original:precoOriginal||null,foto_url:uploadedProdUrl||""};const {data,error}=await sb.from("produtos").insert(record).select().single();if(error||!data)return triggerPush("Produto não salvo",error?.message||"O Supabase não confirmou o produto.","⚠️");productsData.unshift(data);["prodNameInput","prodPriceInput","prodOldPriceInput"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});const preview=document.getElementById("previewProd");if(preview)preview.style.display="none";uploadedProdUrl="";renderCheapProducts();triggerPush("Produto adicionado","Produto salvo no catálogo da loja.","🍔");
     }
     async function handleImageUpload(input,tipo) {
-      const file=input?.files?.[0];if(!file)return;const maxBytes=5*1024*1024;if(!file.type.startsWith("image/"))return triggerPush("Arquivo inválido","Selecione uma imagem.","📷");if(file.size>maxBytes)return triggerPush("Imagem muito grande","O limite por foto é 5 MB.","📷");
+      const file=input?.files?.[0];if(!file)return;const maxBytes=5*1024*1024;const allowedTypes=["image/jpeg","image/png","image/webp","image/gif"];if(!allowedTypes.includes(file.type))return triggerPush("Formato inválido","Use uma imagem JPG, PNG, WebP ou GIF.","📷");if(file.size>maxBytes)return triggerPush("Imagem muito grande","O limite por foto é 5 MB.","📷");
       const previewId=tipo==="cover"?"previewCover":tipo==="logo"?"previewLogo":"previewProd",preview=document.getElementById(previewId);if(preview){preview.src=URL.createObjectURL(file);preview.style.display="block";}
       if(currentUser.id==="demo-user") {triggerPush("Prévia local","A imagem está pré-visualizada, mas precisa de login para subir ao servidor.","📷");return;}
       if(!SUPABASE_READY)return triggerPush("Backend indisponível","Não foi possível enviar a imagem.","⚠️");
@@ -3769,7 +3771,12 @@ if(shopReady())shopInit();
     const client = document.getElementById("clientMain"), nav = document.getElementById("clientBottomNav"), partner = document.getElementById("partnerMain");
     if (client) client.style.display = "block"; if (nav) nav.style.display = "flex"; if (partner) partner.style.display = "none";
     ["activeOrderClientCard", "activeRideCard", "activePackageCard"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
-    updateUserUI(); renderStoresList("Todos"); renderCheapProducts(); triggerPush("Sessão encerrada", "Você saiu da sua conta.", "🚪");
+    updateUserUI(); renderStoresList("Todos"); renderCheapProducts();
+    if (typeof window.icAuthShow === "function") {
+      window.__icAuthenticated = false;
+      window.icAuthShow("welcome");
+    }
+    triggerPush("Sessão encerrada", "Você saiu da sua conta.", "🚪");
   };
 
   window.__icCallDeclineBusy = window.__icCallDeclineBusy || new Set();
