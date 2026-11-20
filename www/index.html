@@ -714,6 +714,13 @@
 .sheet-store{width:100%;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px}
 .sheet-actions{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 16px;background:var(--surface);border-top:1px solid var(--border)}
 </style>
+
+  <meta name="application-name" content="Itamarati Conecta" />
+  <meta name="apple-mobile-web-app-title" content="Itamarati Conecta" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
 </head>
 <body>
 
@@ -1044,6 +1051,7 @@
         <button class="btn btn-outline btn-full" onclick="startDriverLocationSharing()" id="driverLocationBtn">Ativar GPS do mototáxi</button>
         <button class="btn btn-outline btn-full" onclick="stopDriverLocationSharing()" id="driverLocationStopBtn" style="display:none;">Parar compartilhamento de GPS</button>
         <div id="driverGpsStatus" class="map-hint" style="margin-top:8px;">GPS desativado</div>
+        <div id="driverPushStatus" class="map-hint" role="status" aria-live="polite" style="margin-top:8px;">Alertas no telefone: serão ativados quando você ficar online.</div>
       </div>
       <div id="driverIncomingList"></div>
     </div>
@@ -2933,7 +2941,7 @@
       const heading=document.createElement("h4");heading.style.cssText="margin:16px 0 8px";heading.textContent="Prestadores de serviço";container.append(heading);serviceProvidersData.forEach(provider=>{const card=document.createElement("div");card.className="card";const label=document.createElement("strong");label.textContent=`${provider.nome||"Prestador"} • ${provider.categoria||""}`;const action=document.createElement("button");action.type="button";action.className=provider.aprovado?"btn btn-outline":"btn btn-primary";action.textContent=provider.aprovado?"Revogar aprovação":"Aprovar prestador";action.addEventListener("click",()=>approveServiceProvider(provider.id));card.append(label,action);container.append(card);});openModal("modalAdmin");
     }
     async function approveServiceProvider(providerId) {if(!isCurrentUserAdmin())return triggerPush("Acesso restrito","Administrador confirmado é necessário.","🛡️");const provider=serviceProvidersData.find(p=>String(p.id)===String(providerId));if(!provider||!provider.id)return;const next=!provider.aprovado;const {error}=await sb.from("ic_prestadores_servicos").update({aprovado:next}).eq("id",provider.id);if(error)return triggerPush("Aprovação não salva",error.message,"⚠️");provider.aprovado=next;openAdminPanel();renderServiceProviders();triggerPush(next?"Prestador aprovado":"Aprovação revogada",provider.nome||"Cadastro atualizado","🛡️");}
-    async function resumeActiveRideAndPackage() {if(currentUser.id==="demo-user"||!SUPABASE_READY)return;const rideId=safeReadJSON("ic_active_ride",null);if(rideId){const {data,error}=await sb.from("ic_corridas").select("*").eq("id",rideId).single();if(!error&&data&&!['concluida','cancelada'].includes(data.status)){activeRideId=data.id;activeRideRecord=data;handleRideRealtimeUpdate(data);setupPassengerRideChannel();}else localStorage.removeItem("ic_active_ride");}const packageId=safeReadJSON("ic_active_package",null);if(packageId){const {data,error}=await sb.from("ic_entregas").select("*").eq("id",packageId).single();if(!error&&data&&!['entregue','cancelada'].includes(data.status)){activePackageId=data.id;activePackageRecord=data;showPackageRecord(data);setupPassengerPackageChannel();}else localStorage.removeItem("ic_active_package");}}
+    async function resumeActiveRideAndPackage() {if(currentUser.id==="demo-user"||!SUPABASE_READY)return;const rideId=safeReadJSON("ic_active_ride",null);if(rideId){const {data,error}=await sb.from("ic_corridas").select("*").eq("id",rideId).single();if(!error&&data&&!['concluida','cancelada','expirada'].includes(data.status)){activeRideId=data.id;activeRideRecord=data;handleRideRealtimeUpdate(data);setupPassengerRideChannel();}else localStorage.removeItem("ic_active_ride");}const packageId=safeReadJSON("ic_active_package",null);if(packageId){const {data,error}=await sb.from("ic_entregas").select("*").eq("id",packageId).single();if(!error&&data&&!['entregue','cancelada','expirada'].includes(data.status)){activePackageId=data.id;activePackageRecord=data;showPackageRecord(data);setupPassengerPackageChannel();}else localStorage.removeItem("ic_active_package");}}
     // Persist ride and package IDs so the app can resume tracking after a reload.
     const _requestRideSaveOriginal=requestRide;
     requestRide=async function(){await _requestRideSaveOriginal();if(activeRideId)persistLocal("ic_active_ride",activeRideId);};
@@ -3646,6 +3654,446 @@ if(shopReady())shopInit();
   } else {
     verifyInitialSession();
   }
+})();
+</script>
+
+<script id="ic-push-and-call-lifecycle">
+(() => {
+  // Integração de notificações push e ciclo de vida dos chamados.
+  // O segredo privado VAPID permanece somente no Supabase Edge Function.
+  const IC_VAPID_PUBLIC_KEY = "BNrN3a7qWJ5FFxNoPVeFZp386mb8YYLFMQpOwujTGDcgK14DLHnHKu4T-ZeHnAuoWR-B0w_eAN-xkId-t5dwa4o";
+  const IC_CALL_TTL_SECONDS = 90;
+  const IC_ACTIVE_RIDE_STATES = ["aceita", "chegou", "em_andamento"];
+  const IC_ACTIVE_DELIVERY_STATES = ["aceita", "retirada"];
+  const IC_PUSH_STATUS_ID = "driverPushStatus";
+  const setPushStatus = (message, isError=false) => {
+    const el = document.getElementById(IC_PUSH_STATUS_ID);
+    if (el) {
+      el.textContent = message;
+      el.style.color = isError ? "#dc6b6b" : "var(--muted)";
+    }
+  };
+  function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - base64String.length % 4) % 4);
+    const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    const raw = atob(base64);
+    return Uint8Array.from([...raw].map(ch => ch.charCodeAt(0)));
+  }
+
+  async function enablePushNotifications() {
+    if (!SUPABASE_READY || currentUser?.id === "demo-user") {
+      setPushStatus("Entre na sua conta para ativar os alertas.", true);
+      return false;
+    }
+    if (!window.isSecureContext || !("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      setPushStatus("Este navegador não oferece push neste endereço. Use HTTPS e um navegador compatível.", true);
+      triggerPush("Notificações indisponíveis", "Para receber chamadas com o aplicativo fechado, use o endereço HTTPS e um navegador com suporte a notificações push.", "🔔");
+      return false;
+    }
+    try {
+      // O pedido de permissão é iniciado diretamente pela ação do botão Ficar Online.
+      let permission = Notification.permission;
+      if (permission === "default") permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        setPushStatus("Permissão de notificações negada. Ative nas configurações do navegador para ficar online.", true);
+        triggerPush("Ative as notificações", "O motorista precisa permitir notificações para receber chamados mesmo fora do aplicativo.", "🔔");
+        return false;
+      }
+      const registration = await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+      await navigator.serviceWorker.ready;
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(IC_VAPID_PUBLIC_KEY)
+        });
+      }
+      const subscriptionJson = subscription.toJSON();
+      const { error } = await sb.from("ic_push_subscriptions").upsert({
+        user_id: currentUser.id,
+        endpoint: subscription.endpoint,
+        subscription: subscriptionJson,
+        user_agent: navigator.userAgent.slice(0, 500),
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id,endpoint" });
+      if (error) throw error;
+      window.__icPushRegistration = registration;
+      window.__icPushEndpoint = subscription.endpoint;
+      setPushStatus("Notificações ativadas neste aparelho. Você receberá chamadas na barra do telefone.");
+      return true;
+    } catch (error) {
+      console.error("Falha ao ativar push do Itamarati Conecta:", error);
+      setPushStatus(`Não foi possível ativar os alertas: ${error?.message || "verifique a configuração"}`, true);
+      triggerPush("Push não ativado", error?.message || "Confira a configuração do aplicativo e tente novamente.", "⚠️");
+      return false;
+    }
+  }
+  window.icEnablePushNotifications = enablePushNotifications;
+
+  async function removeCurrentPushSubscription(userId) {
+    if (!userId || userId === "demo-user" || !SUPABASE_READY) return;
+    try {
+      const registration = await navigator.serviceWorker?.getRegistration?.("./");
+      const subscription = await registration?.pushManager?.getSubscription?.();
+      if (subscription) {
+        await sb.from("ic_push_subscriptions").delete().eq("user_id", userId).eq("endpoint", subscription.endpoint);
+        await subscription.unsubscribe();
+      }
+    } catch (error) {
+      console.warn("Não foi possível remover a inscrição push ao sair:", error);
+    }
+  }
+
+  // Logout seguro: marca o profissional offline e remove a inscrição antes de encerrar o token.
+  window.handleLogout = async function() {
+    closeMenu();
+    if (currentUser?.id === "demo-user") return triggerPush("Modo visitante", "Nenhuma conta conectada.", "ℹ️");
+    if (!confirm("Deseja realmente sair da sua conta?")) return;
+    const oldUserId = currentUser.id;
+    try {
+      const { error: profileError } = await sb.from("perfis").update({ disponivel: false, online: false }).eq("id", oldUserId);
+      if (profileError) console.warn("Não foi possível marcar o perfil como offline:", profileError);
+      await removeCurrentPushSubscription(oldUserId);
+      const { error } = await sb.auth.signOut();
+      if (error) throw error;
+    } catch (error) {
+      return triggerPush("Não foi possível sair", error?.message || "Tente novamente.", "⚠️");
+    }
+    stopDriverLocationSharing();
+    stopRequestTimers();
+    [realtimeCatalogChannel, realtimeRideChannel, realtimeLocationChannel, driverLocationChannel].filter(Boolean).forEach(ch => { try { sb.removeChannel(ch); } catch (_) {} });
+    adminVerified = false; isDriverOnline = false; activeRideId = null; activeRideRecord = null; activePackageId = null; activePackageRecord = null;
+    bag = []; activeStore = null; isPartnerView = false;
+    currentUser = { id: "demo-user", nome: "Visitante", email: "", telefone: "", chave_pix: "", tipo_perfil: "cliente", tipo_entregador: null };
+    localStorage.removeItem("ic_user"); localStorage.removeItem("ic_active_ride"); localStorage.removeItem("ic_active_package");
+    const client = document.getElementById("clientMain"), nav = document.getElementById("clientBottomNav"), partner = document.getElementById("partnerMain");
+    if (client) client.style.display = "block"; if (nav) nav.style.display = "flex"; if (partner) partner.style.display = "none";
+    ["activeOrderClientCard", "activeRideCard", "activePackageCard"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
+    updateUserUI(); renderStoresList("Todos"); renderCheapProducts(); triggerPush("Sessão encerrada", "Você saiu da sua conta.", "🚪");
+  };
+
+  window.__icCallDeclineBusy = window.__icCallDeclineBusy || new Set();
+  window.__icCallAcceptBusy = window.__icCallAcceptBusy || new Set();
+  window.__icRenderIncomingBusy = false;
+  window.__icRenderGeneration = 0;
+  window.__icRequestPollTimer = null;
+  window.__icExpiryTimer = null;
+  window.__icExpiryRenderPending = false;
+
+  function remainingLabel(expiresAt) {
+    const ms = new Date(expiresAt).getTime() - Date.now();
+    const seconds = Math.max(0, Math.ceil(ms / 1000));
+    return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+  }
+  function startRequestTimers() {
+    if (!window.__icExpiryTimer) {
+      window.__icExpiryTimer = window.setInterval(() => {
+        let expired = false;
+        document.querySelectorAll("[data-ic-call-expiry]").forEach(el => {
+          const expiresAt = Number(el.dataset.icCallExpiry || 0);
+          const seconds = Math.ceil((expiresAt - Date.now()) / 1000);
+          if (seconds <= 0) {
+            el.textContent = "Chamado expirado";
+            expired = true;
+          } else {
+            el.textContent = `Expira em ${remainingLabel(expiresAt)}`;
+          }
+        });
+        if (expired && !window.__icExpiryRenderPending && isDriverOnline && isPartnerView) {
+          window.__icExpiryRenderPending = true;
+          window.renderIncomingRideRequests().finally(() => { window.__icExpiryRenderPending = false; });
+        }
+      }, 1000);
+    }
+    if (!window.__icRequestPollTimer) {
+      window.__icRequestPollTimer = window.setInterval(() => {
+        if (isDriverOnline && isPartnerView && currentUser?.id !== "demo-user") {
+          window.renderIncomingRideRequests();
+        }
+      }, 12000);
+    }
+  }
+  function stopRequestTimers() {
+    if (window.__icRequestPollTimer) clearInterval(window.__icRequestPollTimer);
+    if (window.__icExpiryTimer) clearInterval(window.__icExpiryTimer);
+    window.__icRequestPollTimer = null;
+    window.__icExpiryTimer = null;
+  }
+
+  function makeButton(text, className, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.textContent = text;
+    button.addEventListener("click", onClick);
+    return button;
+  }
+  function makeActiveTaskCard(titleText, detailsText, nextLabel, handler) {
+    const card = document.createElement("div");
+    card.className = "card";
+    const title = document.createElement("strong");
+    title.textContent = titleText;
+    const details = document.createElement("p");
+    details.style.cssText = "font-size:12px;margin:7px 0;color:var(--muted)";
+    details.textContent = detailsText;
+    card.append(title, details);
+    if (nextLabel && handler) card.append(makeButton(nextLabel, "btn btn-primary btn-full", handler));
+    return card;
+  }
+  function makeIncomingCard(kind, record) {
+    const isRide = kind === "corrida";
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.callKey = `${kind}:${record.id}`;
+    const title = document.createElement("strong");
+    title.textContent = isRide ? "🏍️ Nova corrida chamando" : "📦 Nova entrega disponível";
+    const details = document.createElement("p");
+    details.style.cssText = "font-size:12px;margin:7px 0;color:var(--muted)";
+    if (isRide) {
+      details.textContent = `Partida: ${record.origem_texto || "—"} • Destino: ${record.destino_texto || "—"}${record.oferta != null ? ` • Oferta ${money(record.oferta)}` : ""}`;
+    } else {
+      details.textContent = `Retirada: ${record.retirada_texto || "—"} • Entrega: ${record.entrega_texto || "—"}${record.descricao ? ` • ${record.descricao}` : ""}`;
+    }
+    const meta = document.createElement("div");
+    meta.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0";
+    const expiry = document.createElement("span");
+    expiry.className = "role-pill";
+    expiry.dataset.icCallExpiry = "1";
+    expiry.dataset.icCallExpiry = String(new Date(record.expires_at).getTime());
+    expiry.textContent = `Expira em ${remainingLabel(record.expires_at)}`;
+    meta.append(expiry);
+    const controls = document.createElement("div");
+    controls.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+    const accept = makeButton(isRide ? "Aceitar corrida" : "Aceitar entrega", "btn btn-primary", () => isRide ? window.acceptRideRequest(record.id) : window.acceptDeliveryRequest(record.id));
+    const decline = makeButton("Recusar", "btn btn-outline", () => window.icDeclineCall(kind, record.id));
+    accept.style.flex = "1 1 130px";
+    decline.style.flex = "1 1 90px";
+    controls.append(accept, decline);
+    card.append(title, details, meta, controls);
+    return card;
+  }
+
+  window.icDeclineCall = async function(kind, callId) {
+    const key = `${kind}:${callId}`;
+    if (window.__icCallDeclineBusy.has(key)) return;
+    if (currentUser?.id === "demo-user" || !SUPABASE_READY || !isDriverOnline) {
+      triggerPush("Não foi possível recusar", "Entre na conta e fique online para responder a um chamado.", "⚠️");
+      return;
+    }
+    window.__icCallDeclineBusy.add(key);
+    try {
+      const { error } = await sb.from("ic_chamados_recusados").insert({
+        motorista_id: currentUser.id,
+        tipo_chamado: kind,
+        chamado_id: callId
+      });
+      if (error && error.code !== "23505") throw error;
+      triggerPush("Chamado recusado", "Ele foi removido somente da sua lista e continua disponível para outros profissionais.", "↩️");
+      await window.renderIncomingRideRequests();
+    } catch (error) {
+      console.error("Falha ao recusar chamado:", error);
+      triggerPush("Não foi possível recusar", error?.message || "Confira a atualização do banco de dados.", "⚠️");
+    } finally {
+      window.__icCallDeclineBusy.delete(key);
+    }
+  };
+
+  window.acceptRideRequest = async function(rideId) {
+    const key = `corrida:${rideId}`;
+    if (window.__icCallAcceptBusy.has(key)) return;
+    if (currentUser?.id === "demo-user" || !isDriverOnline) return triggerPush("Fique online", "Entre e fique online para aceitar chamados.", "🔐");
+    window.__icCallAcceptBusy.add(key);
+    try {
+      const now = new Date().toISOString();
+      const { data, error } = await sb.from("ic_corridas")
+        .update({ mototaxi_id: currentUser.id, status: "aceita" })
+        .eq("id", rideId).eq("status", "solicitada").gt("expires_at", now)
+        .select().maybeSingle();
+      if (error || !data) throw error || new Error("O chamado expirou ou outro profissional já aceitou.");
+      activeRideId = rideId;
+      activeRideRecord = data;
+      persistLocal("ic_active_ride", rideId);
+      await setupPassengerRideChannel();
+      await window.renderIncomingRideRequests();
+      triggerPush("Corrida aceita", "A solicitação foi vinculada à sua conta.", "🏍️");
+    } catch (error) {
+      triggerPush("Corrida não aceita", error?.message || "Outro profissional pode ter aceitado primeiro.", "⚠️");
+      await window.renderIncomingRideRequests();
+    } finally {
+      window.__icCallAcceptBusy.delete(key);
+    }
+  };
+
+  window.acceptDeliveryRequest = async function(deliveryId) {
+    const key = `entrega:${deliveryId}`;
+    if (window.__icCallAcceptBusy.has(key)) return;
+    if (currentUser?.id === "demo-user" || !isDriverOnline) return triggerPush("Fique online", "Entre e fique online para aceitar entregas.", "🔐");
+    window.__icCallAcceptBusy.add(key);
+    try {
+      const now = new Date().toISOString();
+      const { data, error } = await sb.from("ic_entregas")
+        .update({ mototaxi_id: currentUser.id, status: "aceita" })
+        .eq("id", deliveryId).eq("status", "solicitada").gt("expires_at", now)
+        .select().maybeSingle();
+      if (error || !data) throw error || new Error("O chamado expirou ou outro profissional já aceitou.");
+      activePackageId = deliveryId;
+      activePackageRecord = data;
+      persistLocal("ic_active_package", deliveryId);
+      showPackageRecord(data);
+      await window.renderIncomingRideRequests();
+      triggerPush("Entrega aceita", "A entrega foi vinculada à sua conta.", "📦");
+    } catch (error) {
+      triggerPush("Entrega não aceita", error?.message || "Outro profissional pode ter aceitado primeiro.", "⚠️");
+      await window.renderIncomingRideRequests();
+    } finally {
+      window.__icCallAcceptBusy.delete(key);
+    }
+  };
+
+  window.renderIncomingRideRequests = async function() {
+    const container = document.getElementById("driverIncomingList");
+    if (!container) return;
+    const generation = ++window.__icRenderGeneration;
+    if (currentUser?.id === "demo-user" || !isPartnerView || !SUPABASE_READY) {
+      container.textContent = "Entre na conta e abra a área de parceiro para receber chamados reais.";
+      stopRequestTimers();
+      return;
+    }
+    if (!isDriverOnline) {
+      container.innerHTML = '<div class="empty-state">Você está offline. Fique online para receber solicitações.</div>';
+      stopRequestTimers();
+      return;
+    }
+    startRequestTimers();
+    try {
+      // A rotina é idempotente: expira no banco e também filtra por horário no SELECT.
+      const expiryResult = await sb.rpc("ic_expire_open_requests");
+      if (expiryResult?.error) console.warn("Expiração automática será tentada novamente:", expiryResult.error);
+      const now = new Date().toISOString();
+      const [ridesResult, deliveriesResult, declinedResult, activeRideResult, activeDeliveryResult] = await Promise.all([
+        sb.from("ic_corridas").select("*").eq("status", "solicitada").gt("expires_at", now).order("created_at", { ascending: true }),
+        sb.from("ic_entregas").select("*").eq("status", "solicitada").gt("expires_at", now).order("created_at", { ascending: true }),
+        sb.from("ic_chamados_recusados").select("tipo_chamado,chamado_id").eq("motorista_id", currentUser.id),
+        sb.from("ic_corridas").select("*").eq("mototaxi_id", currentUser.id).in("status", IC_ACTIVE_RIDE_STATES).order("updated_at", { ascending: false }).limit(1).maybeSingle(),
+        sb.from("ic_entregas").select("*").eq("mototaxi_id", currentUser.id).in("status", IC_ACTIVE_DELIVERY_STATES).order("updated_at", { ascending: false }).limit(1).maybeSingle()
+      ]);
+      if (generation !== window.__icRenderGeneration) return;
+      container.replaceChildren();
+      if (declinedResult.error) throw new Error("Não foi possível carregar suas recusas. Execute o SQL de atualização.");
+      const declined = new Set((declinedResult.data || []).map(x => `${x.tipo_chamado}:${x.chamado_id}`));
+      const activeRide = activeRideResult.error ? activeRideRecord : activeRideResult.data;
+      const activeDelivery = activeDeliveryResult.error ? activePackageRecord : activeDeliveryResult.data;
+      if (activeRide) {
+        activeRideRecord = activeRide;
+        activeRideId = activeRide.id;
+        persistLocal("ic_active_ride", activeRide.id);
+        const nextMap = { aceita: ["chegou", "Confirmar chegada"], chegou: ["em_andamento", "Iniciar viagem"], em_andamento: ["concluida", "Finalizar viagem"] };
+        const next = nextMap[activeRide.status];
+        container.append(makeActiveTaskCard("Corrida em atendimento", `${activeRide.origem_texto || "Origem"} → ${activeRide.destino_texto || "Destino"} • ${activeRide.status}`, next?.[1], next ? () => window.updateRideStatus(activeRide, next[0]) : null));
+      }
+      if (activeDelivery) {
+        activePackageRecord = activeDelivery;
+        activePackageId = activeDelivery.id;
+        persistLocal("ic_active_package", activeDelivery.id);
+        const nextMap = { aceita: ["retirada", "Confirmar retirada"], retirada: ["entregue", "Finalizar entrega"] };
+        const next = nextMap[activeDelivery.status];
+        container.append(makeActiveTaskCard("Entrega em andamento", `${activeDelivery.retirada_texto || "Retirada"} → ${activeDelivery.entrega_texto || "Destino"} • ${activeDelivery.status}`, next?.[1], next ? () => window.updateDeliveryStatus(activeDelivery, next[0]) : null));
+      }
+      if (activeRide || activeDelivery) {
+        const note = document.createElement("div");
+        note.className = "empty-state";
+        note.textContent = "Finalize o atendimento atual para receber outro chamado.";
+        container.append(note);
+        return;
+      }
+      if (ridesResult.error || deliveriesResult.error) throw ridesResult.error || deliveriesResult.error;
+      const rides = (ridesResult.data || []).filter(r => r.passageiro_id !== currentUser.id && !declined.has(`corrida:${r.id}`) && new Date(r.expires_at).getTime() > Date.now());
+      const deliveries = (deliveriesResult.data || []).filter(d => d.remetente_id !== currentUser.id && !declined.has(`entrega:${d.id}`) && new Date(d.expires_at).getTime() > Date.now());
+      rides.forEach(r => container.append(makeIncomingCard("corrida", r)));
+      deliveries.forEach(d => container.append(makeIncomingCard("entrega", d)));
+      if (!container.children.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Nenhuma corrida ou entrega aguardando. Os chamados antigos expiram automaticamente.";
+        container.append(empty);
+      }
+    } catch (error) {
+      console.error("Falha ao atualizar lista de chamados:", error);
+      if (generation === window.__icRenderGeneration) {
+        container.replaceChildren();
+        const note = document.createElement("div");
+        note.className = "empty-state";
+        note.textContent = error?.message || "Não foi possível carregar os chamados. Confira o SQL de atualização.";
+        container.append(note);
+      }
+    }
+  };
+
+  window.toggleOnlineDriver = async function() {
+    if (currentUser?.id === "demo-user") return triggerPush("Faça login", "O status de disponibilidade precisa de uma conta autenticada.", "🔐");
+    if (!["mototaxi", "entregador"].includes(currentUser?.tipo_perfil)) return triggerPush("Perfil não habilitado", "Somente mototáxis e entregadores podem ficar online.", "🛡️");
+    if (!SUPABASE_READY) return triggerPush("Backend indisponível", "Não foi possível atualizar sua disponibilidade.", "⚠️");
+    const next = !isDriverOnline;
+    const button = document.getElementById("onlineToggleBtn");
+    if (button) { button.disabled = true; button.textContent = next ? "Ativando alertas..." : "Ficando offline..."; }
+    try {
+      if (next) {
+        const pushReady = await enablePushNotifications();
+        if (!pushReady) return;
+      }
+      const { error } = await sb.from("perfis").update({ disponivel: next, online: next }).eq("id", currentUser.id);
+      if (error) throw error;
+      isDriverOnline = next;
+      currentUser.disponivel = next;
+      currentUser.online = next;
+      persistLocal("ic_user", currentUser);
+      const status = document.getElementById("onlineStatusText");
+      if (status) status.textContent = next ? "Online • aguardando chamados" : "Você está Offline";
+      if (button) button.textContent = next ? "Ficar Offline" : "Ficar Online";
+      if (next) {
+        setPushStatus("Alertas push ativos neste aparelho. Chamados novos aparecerão aqui e na barra do telefone.");
+        if (typeof window.startDriverLocationSharing === "function") {
+          await window.startDriverLocationSharing();
+        }
+        await window.renderIncomingRideRequests();
+      } else {
+        stopRequestTimers();
+        if (typeof stopDriverLocationSharing === "function") stopDriverLocationSharing();
+        const list = document.getElementById("driverIncomingList");
+        if (list) list.innerHTML = '<div class="empty-state">Você está offline e não recebe chamados.</div>';
+        setPushStatus("Você está offline. Os alertas de chamadas estão pausados.");
+      }
+      triggerPush(next ? "Você está online" : "Você está offline", next ? "Notificações do telefone ativadas para corridas e entregas." : "Você deixou de receber novos chamados.", "🛵");
+    } catch (error) {
+      console.error("Falha ao alterar disponibilidade:", error);
+      triggerPush("Status não sincronizado", error?.message || "O servidor não confirmou a alteração.", "⚠️");
+    } finally {
+      if (button) { button.disabled = false; button.textContent = isDriverOnline ? "Ficar Offline" : "Ficar Online"; }
+    }
+  };
+
+  // Atualiza a lista quando o motorista abre a subárea, mantendo o polling único.
+  if (typeof window.switchPartnerSub === "function") {
+    const originalSwitchPartnerSub = window.switchPartnerSub;
+    window.switchPartnerSub = function(...args) {
+      const result = originalSwitchPartnerSub.apply(this, args);
+      if (isDriverOnline && isPartnerView) startRequestTimers();
+      return result;
+    };
+  }
+
+  // A notificação abre diretamente a área de chamados após validar a sessão.
+  window.addEventListener("ic-authenticated", () => {
+    const params = new URLSearchParams(location.search);
+    if (params.get("open") !== "partner-calls") return;
+    setTimeout(() => {
+      if (["mototaxi", "entregador"].includes(currentUser?.tipo_perfil)) {
+        if (!isPartnerView && typeof window.toggleUserRole === "function") window.toggleUserRole();
+        if (typeof window.switchPartnerSub === "function") window.switchPartnerSub("corridas", document.querySelector("#partnerMain .pill:nth-child(3)"));
+        window.renderIncomingRideRequests();
+      }
+    }, 250);
+  });
 })();
 </script>
 
