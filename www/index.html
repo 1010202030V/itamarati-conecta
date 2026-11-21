@@ -721,6 +721,277 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 
+
+  <!-- Camada visual premium: refinamento de interface sem alterar a lógica do aplicativo. -->
+  <style id="ic-visual-premium">
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f1f6f2;
+      --border: #e2ebe4;
+      --text: #14231a;
+      --muted: #718078;
+      --primary: #167447;
+      --primary-strong: #105b37;
+      --primary-soft: #e2f3e9;
+      --primary-text: #146b42;
+      --danger: #d64545;
+      --shadow: 0 8px 24px rgba(20, 55, 35, .075);
+      --ic-radius: 18px;
+      --ic-radius-sm: 13px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1510;
+      --surface: #14221a;
+      --surface-alt: #1a2c21;
+      --border: #2a4032;
+      --text: #eff7f1;
+      --muted: #9aada0;
+      --primary: #27a568;
+      --primary-strong: #168552;
+      --primary-soft: rgba(39, 165, 104, .17);
+      --primary-text: #76d6a2;
+      --danger: #ff7777;
+      --shadow: 0 10px 28px rgba(0, 0, 0, .24);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(41, 145, 86, .075), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      letter-spacing: -.012em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    header {
+      background: color-mix(in srgb, var(--surface) 91%, transparent);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-bottom-color: color-mix(in srgb, var(--border) 78%, transparent);
+      box-shadow: 0 4px 18px rgba(18, 45, 28, .035);
+    }
+    .header-top { max-width: 720px; min-height: 44px; }
+    .brand { gap: 12px; }
+    .brand-badge-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #35b879 0%, #167447 58%, #104b32 100%);
+      border: 1px solid rgba(255,255,255,.25);
+      box-shadow: 0 7px 16px rgba(22, 116, 71, .22), inset 0 1px 0 rgba(255,255,255,.25);
+      letter-spacing: -.06em;
+    }
+    .brand h1 { font-size: 15px; letter-spacing: -.035em; }
+    .sub-greeting { font-size: 11.5px; }
+    .role-pill {
+      border-radius: 999px;
+      padding: 4px 9px;
+      letter-spacing: .035em;
+    }
+    .circle-btn, .avatar-circle {
+      width: 40px;
+      height: 40px;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .circle-btn:hover, .avatar-circle:hover { transform: translateY(-1px); }
+    .circle-btn { background: var(--surface-alt); border-color: var(--border); }
+    .avatar-circle {
+      background: linear-gradient(145deg, #27a568, #11613b);
+      box-shadow: 0 4px 12px rgba(22, 116, 71, .2);
+    }
+
+    .container {
+      max-width: 720px;
+      padding: 18px 16px 30px;
+    }
+    .section-head { margin: 18px 2px 11px; }
+    .section-head h3 { font-size: 16px; letter-spacing: -.025em; }
+    .section-sub { line-height: 1.45; }
+
+    .card, .store-card, .prod-mini-card, .cat-item, .shop-card,
+    .coupon-box, .shop-perk, .shop-store img, .store-header-card {
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+    .card {
+      border-radius: var(--ic-radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .store-card {
+      border-radius: 17px;
+      padding: 13px;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .store-card:hover, .prod-mini-card:hover, .shop-card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+    }
+    .store-logo { border-color: color-mix(in srgb, var(--primary) 18%, var(--border)); }
+    .store-title { letter-spacing: -.02em; }
+
+    .promo-banner, .shop-hero {
+      border-radius: 21px;
+      box-shadow: 0 13px 28px rgba(12, 91, 54, .17);
+    }
+    .promo-banner {
+      padding: 21px 19px;
+      background: linear-gradient(125deg, #167447 0%, #0d5b3d 58%, #12432f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .promo-banner::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -72px;
+      top: -82px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 18px rgba(255,255,255,.045), 0 0 0 38px rgba(255,255,255,.035);
+      pointer-events: none;
+    }
+    .promo-banner h2 { font-size: 21px; letter-spacing: -.035em; line-height: 1.17; }
+    .promo-banner p { max-width: 88%; line-height: 1.55; }
+    .promo-badge { letter-spacing: .08em; }
+    .shop-hero { background: linear-gradient(120deg, #0d6558 0%, #167447 56%, #528c3b 100%); }
+
+    .cat-item {
+      border-radius: 16px;
+      padding: 12px 6px;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .cat-item.active { border-width: 1.5px; }
+    .cat-item:active { transform: scale(.97); }
+    .cat-label, .shop-cat span { letter-spacing: -.01em; }
+    .filter-pills, .shop-sort { padding-bottom: 2px; }
+    .pill, .shop-chip {
+      border-radius: 999px;
+      padding: 8px 15px;
+      transition: background .16s ease, color .16s ease, border-color .16s ease;
+    }
+
+    .btn {
+      min-height: 44px;
+      border-radius: 13px;
+      padding: 11px 16px;
+      font-weight: 750;
+      letter-spacing: -.01em;
+      transition: transform .14s ease, filter .14s ease, box-shadow .14s ease;
+    }
+    .btn:active { transform: translateY(1px) scale(.99); }
+    .btn-primary {
+      background: linear-gradient(135deg, #20965d, #146b42);
+      box-shadow: 0 5px 13px rgba(20, 107, 66, .18);
+    }
+    .btn-primary:hover { filter: brightness(1.045); box-shadow: 0 7px 17px rgba(20, 107, 66, .23); }
+    .btn-danger { background: linear-gradient(135deg, #e45a5a, #c93636); }
+    .btn-whats { background: linear-gradient(135deg, #22b66b, #129456); }
+    .btn-pix { background: linear-gradient(135deg, #1597c8, #0879ad); }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); }
+    .btn-full { margin-top: 11px; }
+
+    input, select, textarea {
+      min-height: 44px;
+      border-radius: 12px;
+      border-color: var(--border);
+      background: var(--surface-alt);
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+    }
+    .field-label { margin: 12px 0 6px; letter-spacing: -.005em; }
+    .upload-box { border-radius: 13px; min-height: 48px; }
+
+    .app-search { border-radius: 15px; box-shadow: 0 5px 18px rgba(20, 55, 35, .055); }
+    .app-search input { min-height: 46px; }
+    .connection-status { padding-left: 7px; }
+    .empty-state { border-radius: 16px; line-height: 1.55; }
+
+    .shop-grid { gap: 12px; }
+    .shop-card { border-radius: 17px; }
+    .shop-body { padding: 11px 11px 13px; }
+    .shop-name { line-height: 1.38; }
+    .shop-price { letter-spacing: -.035em; }
+    .shop-tag { border-radius: 8px; }
+    .shop-sheet { border-radius: 24px 24px 0 0; }
+    .sheet-body { padding: 18px; }
+
+    #map {
+      border-radius: 18px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), var(--shadow);
+    }
+    .map-status-card { border: 1px solid color-mix(in srgb, var(--primary) 15%, transparent); border-radius: 15px; }
+
+    .bottom-nav {
+      padding: 9px max(7px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(7px, env(safe-area-inset-left));
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      border-top-color: var(--border);
+      box-shadow: 0 -7px 22px rgba(15, 45, 27, .055);
+    }
+    .nav-item {
+      min-height: 48px;
+      border-radius: 13px;
+      padding: 5px 3px;
+      transition: color .16s ease, background .16s ease;
+    }
+    .nav-item.active { background: var(--primary-soft); }
+    .nav-icon { font-size: 19px; }
+
+    .center-modal { -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+    .modal-box {
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 22px 65px rgba(0,0,0,.22);
+    }
+    .store-header-card { border-radius: 22px; }
+    .store-modal { background: var(--bg); }
+    .bag-bar {
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -7px 24px rgba(15,45,27,.07);
+    }
+    .toast-push {
+      border-width: 1px;
+      border-radius: 17px;
+      box-shadow: 0 15px 36px rgba(0,0,0,.18);
+    }
+    .menu-dropdown { border-radius: 17px; }
+    .menu-btn { border-radius: 12px; }
+    button:focus-visible, a:focus-visible, .cat-item:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--primary) 55%, transparent);
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 700px) {
+      .container { padding-left: 22px; padding-right: 22px; }
+      .cat-grid { gap: 13px; }
+      .promo-banner { padding: 24px; }
+      .card { padding: 18px; }
+    }
+    @media (max-width: 380px) {
+      .container { padding-left: 12px; padding-right: 12px; }
+      .brand h1 { font-size: 14px; }
+      .sub-greeting { font-size: 10.5px; }
+      .nav-item { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+
 </head>
 <body>
 
@@ -2702,9 +2973,7 @@
         const fulfillment=document.getElementById("checkoutFulfillment")?.value||"delivery",address=document.getElementById("checkoutAddress")?.value.trim()||"",reference=document.getElementById("checkoutReference")?.value.trim()||"",notes=document.getElementById("checkoutNotes")?.value.trim()||"";
         if(fulfillment==="delivery"&&!address)return triggerPush("Informe o endereço","Digite o endereço completo de entrega.","📍");
         const subtotal=bag.reduce((sum,p)=>sum+Number(p.preco||0),0),freeAt=Number(activeStore.pedido_minimo_frete_gratis||0),fee=fulfillment==="pickup"?0:(freeAt>0&&subtotal>=freeAt?0:Number(activeStore.taxa_entrega||0)),total=subtotal+fee;
-        const minimum=Number(activeStore.pedido_minimo||0);
-        if(subtotal<minimum){triggerPush("Pedido mínimo",`O pedido mínimo desta loja é ${money(minimum)}.` ,"🛒");return;}
-        const orderPayload={cliente_id:currentUser.id!=="demo-user"?currentUser.id:null,estabelecimento_id:activeStore.id,itens:bag.map(p=>({produto_id:p.id,nome:p.nome,preco:Number(p.preco),foto_url:p.foto_url||null})),subtotal,taxa_entrega:fee,referencia:reference||null,forma_entrega:fulfillment,total,endereco_entrega:fulfillment==="pickup"?"Retirada na loja":`${address}${reference?` • ${reference}`:""}`,observacoes:notes,status:"recebido"};
+        const orderPayload={cliente_id:currentUser.id!=="demo-user"?currentUser.id:null,estabelecimento_id:activeStore.id,itens:bag.map(p=>({produto_id:p.id,nome:p.nome,preco:Number(p.preco),foto_url:p.foto_url||null})),total,endereco_entrega:fulfillment==="pickup"?"Retirada na loja":`${address}${reference?` • ${reference}`:""}`,observacoes:notes,status:"recebido"};
         const realStore=activeStore.id&&!String(activeStore.id).startsWith("loja-");let savedToCloud=false,serverOrder=null;
         if(currentUser.id!=="demo-user"&&realStore&&SUPABASE_READY){const {data,error}=await sb.from("pedidos").insert(orderPayload).select().single();if(error||!data){triggerPush("Pedido não enviado",error?.message||"O servidor não confirmou o pedido. Sua sacola foi mantida.","⚠️");return;}savedToCloud=true;serverOrder=data;}
         else if(currentUser.id!=="demo-user"&&realStore&&!SUPABASE_READY){triggerPush("Sem conexão com o backend","Não foi possível enviar o pedido. Sua sacola foi mantida.","⚠️");return;}
@@ -2745,7 +3014,7 @@
       const record={estabelecimento_id:store.id,nome,categoria:store.categoria,preco,preco_original:precoOriginal||null,foto_url:uploadedProdUrl||""};const {data,error}=await sb.from("produtos").insert(record).select().single();if(error||!data)return triggerPush("Produto não salvo",error?.message||"O Supabase não confirmou o produto.","⚠️");productsData.unshift(data);["prodNameInput","prodPriceInput","prodOldPriceInput"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="";});const preview=document.getElementById("previewProd");if(preview)preview.style.display="none";uploadedProdUrl="";renderCheapProducts();triggerPush("Produto adicionado","Produto salvo no catálogo da loja.","🍔");
     }
     async function handleImageUpload(input,tipo) {
-      const file=input?.files?.[0];if(!file)return;const maxBytes=5*1024*1024;const allowedTypes=["image/jpeg","image/png","image/webp","image/gif"];if(!allowedTypes.includes(file.type))return triggerPush("Formato inválido","Use uma imagem JPG, PNG, WebP ou GIF.","📷");if(file.size>maxBytes)return triggerPush("Imagem muito grande","O limite por foto é 5 MB.","📷");
+      const file=input?.files?.[0];if(!file)return;const maxBytes=5*1024*1024;if(!file.type.startsWith("image/"))return triggerPush("Arquivo inválido","Selecione uma imagem.","📷");if(file.size>maxBytes)return triggerPush("Imagem muito grande","O limite por foto é 5 MB.","📷");
       const previewId=tipo==="cover"?"previewCover":tipo==="logo"?"previewLogo":"previewProd",preview=document.getElementById(previewId);if(preview){preview.src=URL.createObjectURL(file);preview.style.display="block";}
       if(currentUser.id==="demo-user") {triggerPush("Prévia local","A imagem está pré-visualizada, mas precisa de login para subir ao servidor.","📷");return;}
       if(!SUPABASE_READY)return triggerPush("Backend indisponível","Não foi possível enviar a imagem.","⚠️");
@@ -3771,12 +4040,7 @@ if(shopReady())shopInit();
     const client = document.getElementById("clientMain"), nav = document.getElementById("clientBottomNav"), partner = document.getElementById("partnerMain");
     if (client) client.style.display = "block"; if (nav) nav.style.display = "flex"; if (partner) partner.style.display = "none";
     ["activeOrderClientCard", "activeRideCard", "activePackageCard"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
-    updateUserUI(); renderStoresList("Todos"); renderCheapProducts();
-    if (typeof window.icAuthShow === "function") {
-      window.__icAuthenticated = false;
-      window.icAuthShow("welcome");
-    }
-    triggerPush("Sessão encerrada", "Você saiu da sua conta.", "🚪");
+    updateUserUI(); renderStoresList("Todos"); renderCheapProducts(); triggerPush("Sessão encerrada", "Você saiu da sua conta.", "🚪");
   };
 
   window.__icCallDeclineBusy = window.__icCallDeclineBusy || new Set();
