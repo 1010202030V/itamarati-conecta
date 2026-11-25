@@ -2,9 +2,9 @@
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#168344" />
-  <meta name="ic-build" content="IC-SUPERAPP-2026.11.22-R2" />
+  <meta name="ic-build" content="IC-SUPERAPP-2026.11.23-R3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="application-name" content="Itamarati Conecta" />
@@ -12,14 +12,12 @@
   <title>Itamarati Conecta</title>
 
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -977,7 +975,7 @@
       max-width: 560px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 2px;
     }
     .nav-btn {
@@ -1268,6 +1266,48 @@
         max-height: 86vh;
       }
     }
+    /* ===== Parceiro / Comida estilo 99 / Comércio estilo AliExpress ===== */
+    .f99-pills,.f99-row,.ax-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+    .f99-pill{flex-shrink:0;background:rgba(255,212,0,.18);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;border:0;color:inherit}
+    .f99-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 4px;margin:10px 0 12px}
+    .f99-cat{background:none;border:0;text-align:center;font-size:11.5px;font-weight:600;color:inherit;padding:0}
+    .f99-cat i{display:flex;width:54px;height:54px;margin:0 auto 4px;border-radius:50%;background:rgba(255,212,0,.2);align-items:center;justify-content:center;font-style:normal;font-size:26px}
+    .f99-cat.on i{outline:3px solid #ffd400}
+    .f99-banner{border-radius:16px;padding:16px;background:linear-gradient(100deg,#ffd400,#ffe566);color:#111;font-weight:900;font-size:19px;line-height:1.15;margin-bottom:6px}
+    .f99-banner small{display:block;font-size:12px;font-weight:600;margin-top:4px}
+    .f99-h{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px}
+    .f99-h h3{font-size:19px;font-weight:900}.f99-h span{font-size:12.5px;color:var(--muted)}
+    .f99-card{flex:0 0 150px;cursor:pointer}.f99-card.big{flex-basis:220px}
+    .f99-img{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:rgba(128,128,128,.15)}
+    .f99-card.big .f99-img{aspect-ratio:1.35}
+    .f99-img img{width:100%;height:100%;object-fit:cover}
+    .f99-off{position:absolute;left:6px;bottom:6px;background:#1db954;color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:8px}
+    .f99-plus{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:12px;background:#ffd400;border:0;font-size:22px;font-weight:900;color:#111}
+    .f99-img .f99-logo{position:absolute;left:8px;top:8px;width:34px;height:34px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+    .f99-t{font-weight:800;font-size:14.5px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .f99-m{font-size:12.5px;color:var(--muted)}.f99-m b{color:#1db954}
+    .f99-old{text-decoration:line-through;color:var(--muted);font-size:11.5px;margin-left:4px;font-weight:600}
+    .f99-brand{flex:0 0 78px;text-align:center;cursor:pointer}
+    .f99-brand img{width:78px;height:78px;border-radius:20px;object-fit:cover;background:#111}
+    .f99-brand span{display:inline-block;margin-top:4px;background:#e6f8ec;color:#138a43;font-weight:800;font-size:11px;padding:2px 8px;border-radius:8px}
+    .ax-h{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;gap:8px}
+    .ax-h h3{font-size:21px;font-weight:900}
+    .ax-pill{background:#ffe9ed;color:#e60023;font-weight:800;font-size:12px;padding:5px 11px;border-radius:999px;white-space:nowrap}
+    .ax-card{flex:0 0 148px;cursor:pointer}
+    .ax-img{aspect-ratio:1;border-radius:8px;overflow:hidden;background:rgba(128,128,128,.15)}
+    .ax-img img{width:100%;height:100%;object-fit:cover}
+    .ax-price{font-size:20px;font-weight:900;margin-top:6px;color:#e60023}
+    .ax-old{font-size:12.5px;color:var(--muted);text-decoration:line-through;font-weight:600;margin-left:4px}
+    .ax-off{display:inline-block;background:#e60023;color:#fff;font-weight:800;font-size:13px;padding:3px 8px;margin-top:4px}
+    .ax-tag{display:inline-block;background:#ffe9ed;color:#e60023;font-weight:700;font-size:12px;padding:4px 8px;border-radius:6px;margin-top:6px}
+    .ax-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+    .ax-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+    .ax-box{border-top:1px solid rgba(128,128,128,.25);padding-top:8px}.ax-box h4{font-size:17px;font-weight:900}
+    .ax-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+    .ax-mini div{font-size:12px;font-weight:800;color:#e60023;cursor:pointer}
+    .ax-mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+    .pt-hero{border-radius:18px;padding:18px;background:linear-gradient(120deg,#ffd400,#ff9f1a);color:#111;margin-bottom:12px}
+    .pt-hero h2{font-size:22px;font-weight:900}.pt-hero ul{margin:8px 0 0 18px;font-size:13.5px;line-height:1.6}
   </style>
 </head>
 <body>
@@ -1443,7 +1483,7 @@
 
       <!-- SUB 2A: ALIMENTAÇÃO -->
       <div id="explore-alimentacao">
-        <div class="chips-row" id="foodCategoryChips">
+        <div class="chips-row" id="foodCategoryChips" style="display:none;">
           <button type="button" class="chip active" onclick="filterFoodCategory('Todos', this)">Todos</button>
           <button type="button" class="chip" onclick="filterFoodCategory('Lanches', this)">Lanches</button>
           <button type="button" class="chip" onclick="filterFoodCategory('Restaurantes', this)">Restaurantes</button>
@@ -1456,6 +1496,7 @@
       <!-- SUB 2B: COMÉRCIO LOCAL & SHOPPING -->
       <div id="explore-comercio" style="display:none;">
         <div class="chips-row" id="shopCategoryChips"></div>
+        <div id="shopHeroBox"></div>
         <div class="sec-head" style="margin-top:6px;">
           <h3>Lojas da Cidade</h3>
         </div>
@@ -1545,6 +1586,7 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="clearRideMapPoints()">Limpar pontos</button>
             </div>
             <div id="map"></div>
+            <div class="status-line"><span class="dot-online"></span><span id="nearbyDriversStatus">Os mototaxistas online próximos aparecerão aqui quando compartilharem o GPS.</span></div>
             <div id="routeSummaryCard" class="route-pill-box">
               <strong style="font-size:13.5px; display:block;" id="routeSummaryTitle">Trajeto estimado</strong>
               <span style="font-size:12px;" id="routeSummaryText"></span>
@@ -1629,9 +1671,14 @@
     <!-- ==================== TAB 3: FAVORITOS ==================== -->
     <section id="view-favoritos" class="view-section">
       <div class="sec-head" style="margin-top:4px;">
-        <h3>Meus Favoritos</h3>
+        <h3>Estabelecimentos Favoritos</h3>
       </div>
-      <div id="favoritesContainer"></div>
+      <div id="favStoresList"></div>
+
+      <div class="sec-head" style="margin-top:16px;">
+        <h3>Itens Favoritos</h3>
+      </div>
+      <div id="favProductsGrid" class="prod-grid"></div>
     </section>
 
     <!-- ==================== TAB 4: ATIVIDADE & MENSAGENS ==================== -->
@@ -1639,10 +1686,16 @@
       <div class="sec-head" style="margin-top:4px;">
         <h3>Atividades e Mensagens</h3>
       </div>
-      <div id="activityContainer"></div>
+      <div id="activityActiveRideBox"></div>
+      <div id="activityOrdersList"></div>
     </section>
 
     <!-- ==================== TAB 5: PERFIL & PAINEL PARCEIRO ==================== -->
+    <section id="view-parceiro" class="view-section">
+      <div id="partnerLanding"></div>
+      <div id="partnerPanelHost" style="display:none;"></div>
+    </section>
+
     <section id="view-perfil" class="view-section">
       <!-- Profile Header -->
       <div class="profile-hero">
@@ -1741,7 +1794,8 @@
                 <input type="file" id="prodImgFile" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'produto')" />
                 <img id="previewProd" class="upload-preview" alt="Prévia do produto" />
 
-                <button type="button" class="btn btn-primary btn-full" onclick="addProduct()">Adicionar ao Catálogo</button>
+                <button type="button" id="prodSaveBtn" class="btn btn-primary btn-full" onclick="addProduct()">Adicionar ao Catálogo</button>
+                <button type="button" id="prodCancelBtn" class="btn btn-outline btn-full" style="display:none;" onclick="cancelProductEdit()">Cancelar edição</button>
               </div>
 
               <div class="sec-head">
@@ -1945,6 +1999,13 @@
         <span>Mensagens</span>
       </button>
 
+      <button type="button" class="nav-btn" data-tab="parceiro" onclick="switchNav('parceiro')">
+        <span class="nav-pill">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+        </span>
+        <span id="navPartnerLabel">Vire parceiro</span>
+      </button>
+
       <button type="button" class="nav-btn" data-tab="perfil" onclick="switchNav('perfil')">
         <span class="nav-pill">
           <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -2090,8 +2151,12 @@
         <input class="input-field" type="email" id="authEmail" placeholder="seuemail@exemplo.com" autocomplete="email" />
 
         <label class="field-label">Senha</label>
-        <input class="input-field" type="password" id="authPass" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+        <input class="input-field" type="password" id="authPass" placeholder="Mínimo 8 caracteres" autocomplete="new-password" />
 
+        <label style="display:flex; gap:8px; align-items:flex-start; font-size:12px; color:var(--muted); margin:10px 0;">
+          <input type="checkbox" id="authTerms" style="margin-top:2px;" />
+          <span>Li e aceito os <a href="#" onclick="openLegal('terms'); return false;">Termos de Uso</a> e a <a href="#" onclick="openLegal('privacy'); return false;">Política de Privacidade</a>, incluindo o uso da minha localização em corridas e entregas.</span>
+        </label>
         <button type="button" id="authSignUpBtn" class="btn btn-primary btn-full" onclick="handleSignUp()">Concluir Cadastro</button>
         <button type="button" class="btn btn-outline btn-full" onclick="switchOnboardingMode('login')">Já tenho conta — Entrar</button>
       </div>
@@ -2134,6 +2199,14 @@
         <input class="input-field" id="checkoutReference" placeholder="Opcional" maxlength="180" />
       </div>
 
+      <label class="field-label">Forma de pagamento</label>
+      <select class="input-field" id="checkoutPayment">
+        <option value="">Selecione...</option>
+        <option value="Dinheiro">Dinheiro na entrega/retirada</option>
+        <option value="Pix">Pix</option>
+        <option value="Cartão">Cartão na entrega/retirada</option>
+      </select>
+
       <label class="field-label">Observações</label>
       <textarea class="input-field" id="checkoutNotes" rows="2" placeholder="Alguma observação para o preparo ou entrega?" maxlength="300"></textarea>
 
@@ -2161,6 +2234,8 @@
       <label class="field-label">Chave Pix (para recebimentos)</label>
       <input class="input-field" type="text" id="profPix" placeholder="CPF, celular, e-mail ou chave aleatória" />
       <button type="button" class="btn btn-primary btn-full" onclick="saveProfile()">Salvar Alterações</button>
+      <button type="button" class="btn btn-outline btn-full" onclick="openLegal('privacy')">Política de Privacidade</button>
+      <button type="button" class="btn btn-outline btn-full" style="color:var(--danger); border-color:var(--danger);" onclick="deleteMyAccount()">Excluir minha conta</button>
     </div>
   </div>
 
@@ -2242,7 +2317,12 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <h3 id="prodDetailStoreName">Detalhes do Item</h3>
-        <button type="button" class="modal-close-x" onclick="closeModal('modalProductDetail')" aria-label="Fechar">✕</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" id="prodDetailFavBtn" class="fav-icon-btn" onclick="if(detailModalProduct) toggleProductFavorite(detailModalProduct.id)" aria-label="Curtir produto">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button type="button" class="modal-close-x" onclick="closeModal('modalProductDetail')" aria-label="Fechar">✕</button>
+        </div>
       </div>
       <img id="prodDetailImg" class="prod-detail-img" src="" alt="Produto" />
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:6px;">
@@ -2289,7 +2369,9 @@
     // 1. SUPABASE CONFIGURATION (PRESERVED EXACTLY AS EXISTING PROJECT)
     // =========================================================================
     const SUPABASE_URL = "https://fqufdureumnsluvfjfew.supabase.co";
-    const ADMIN_EMAIL = "itamarati94@gmail.com";
+    // Preencha com os links públicos (obrigatório para publicar na Google Play)
+    const PRIVACY_POLICY_URL = "";
+    const TERMS_URL = "";
     const SUPABASE_ANON_KEY = "sb_publishable_ePzjwLSaYECHDzCwCUWBdA_475pzfMK";
     const IC_VAPID_PUBLIC_KEY = "BNrN3a7qWJ5FFxNoPVeFZp386mb8YYLFMQpOwujTGDcgK14DLHnHKu4T-ZeHnAuoWR-B0w_eAN-xkId-t5dwa4o";
     const SUPABASE_READY = !!(window.supabase && typeof window.supabase.createClient === "function");
@@ -2323,6 +2405,19 @@
 
     const sb = SUPABASE_READY ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : offlineSupabaseStub();
 
+    // Sessão encerrada/expirada em outro lugar: volta para visitante
+    sb.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_OUT" || currentUser?.id === "demo-user") return;
+      setTimeout(() => {
+        try { stopDriverLocationSharing(); stopDriverCallsPolling(); stopMerchantOrdersPolling(); } catch {}
+        isDriverOnline = false;
+        currentUser = guestUser();
+        adminVerified = false;
+        localStorage.removeItem("ic_user");
+        try { updateUserUI(); renderAllViews(); } catch {}
+      }, 0);
+    });
+
     // =========================================================================
     // 2. STATE & CONSTANTS
     // =========================================================================
@@ -2330,7 +2425,33 @@
     const SHOP_CAT_NAMES = SHOP_CATS.slice(1);
     const DEFAULT_STORE_IMG = "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&q=80";
     const DEFAULT_PROD_IMG = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&q=80";
-    const ITAMARATI_CENTER = [-6.4408, -67.4208];
+    const ITAMARATI_CENTER = [-6.4408, -68.2414]; // Itamarati-AM (IBGE)
+
+    function getValidMapPoint(latValue, lngValue) {
+      if (latValue === null || latValue === undefined || latValue === "" ||
+          lngValue === null || lngValue === undefined || lngValue === "") return null;
+      const lat = Number(latValue), lng = Number(lngValue);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+      return { lat, lng };
+    }
+
+    async function fetchJSONTimeout(url, ms = 8000) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctl.signal });
+        if (!res.ok) throw new Error("Serviço de mapas indisponível.");
+        return await res.json();
+      } finally { clearTimeout(timer); }
+    }
+    function guestUser() {
+      return { id: "demo-user", nome: "Visitante", email: "", telefone: "", chave_pix: "", tipo_perfil: "cliente", tipo_entregador: null };
+    }
+    function openLegal(kind) {
+      const url = kind === "terms" ? TERMS_URL : PRIVACY_POLICY_URL;
+      if (!url) return triggerPush("Documento indisponível", "O link ainda não foi configurado.");
+      window.open(url, "_blank");
+    }
 
     function safeReadJSON(key, fallback) {
       try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
@@ -2353,38 +2474,11 @@
     let merchantOrderFilter = "active";
     let activeCityMapFilter = "Todos";
 
-    let storesData = [
-      {
-        id: "loja-1", nome: "Forno da Praça Burguer", categoria: "Lanches",
-        capa_url: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80",
-        logo_url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&q=80",
-        tempo_entrega: "30-45 min", taxa_entrega: 4.00, pedido_minimo: 15.00, pedido_minimo_frete_gratis: 50.00,
-        avaliacao: 4.9, aberto: true, aprovada: true, lat: -6.4404, lng: -67.4205, endereco: "Praça Central, Itamarati"
-      },
-      {
-        id: "loja-2", nome: "Sabor do Juruá Refeições", categoria: "Restaurantes",
-        capa_url: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80",
-        logo_url: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200&q=80",
-        tempo_entrega: "35-50 min", taxa_entrega: 0.00, pedido_minimo: 20.00, pedido_minimo_frete_gratis: 40.00,
-        avaliacao: 4.8, aberto: true, aprovada: true, lat: -6.4415, lng: -67.4216, endereco: "Av. Beira Rio, Centro"
-      },
-      {
-        id: "loja-s1", nome: "Boutique Aurora", categoria: "Moda",
-        capa_url: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80",
-        logo_url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&q=80",
-        tempo_entrega: "Entrega local", taxa_entrega: 5.00, pedido_minimo: 30.00, pedido_minimo_frete_gratis: 150.00,
-        avaliacao: 4.9, aberto: true, aprovada: true, lat: -6.4398, lng: -67.4197, endereco: "Rua do Comércio, Centro"
-      }
-    ];
+    let storesData = [];
 
-    let productsData = [
-      { id: "p-1", estabelecimento_id: "loja-1", nome: "Combo X-Tudo + Batata", categoria: "Lanches", preco: 22.00, preco_original: 29.00, descricao: "Hambúrguer artesanal completo com queijo, presunto, bacon, ovo, salada e porção de batata frita crocante.", foto_url: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400&q=80" },
-      { id: "p-2", estabelecimento_id: "loja-1", nome: "X-Salada Artesanal", categoria: "Lanches", preco: 14.00, preco_original: 18.00, descricao: "Pão brioche selado na chapa, carne 140g, queijo mussarela derretido, alface americana, tomate e molho especial.", foto_url: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" },
-      { id: "p-3", estabelecimento_id: "loja-2", nome: "Tambaqui Assado na Brasa", categoria: "Restaurantes", preco: 28.00, preco_original: 35.00, descricao: "Banda de tambaqui assado na brasa acompanhado de arroz branco, farofa regional, vinagrete e baião de dois.", foto_url: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&q=80" },
-      { id: "p-s1", estabelecimento_id: "loja-s1", nome: "Vestido Midi Floral", categoria: "Moda", preco: 89.90, preco_original: 129.90, descricao: "Tecido leve e confortável com estampa floral exclusiva e caimento fluido para o dia a dia.", foto_url: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" }
-    ];
+    let productsData = [];
 
-    let ordersData = safeReadJSON("ic_orders_local", []);
+    let ordersData = [];
     let serviceProvidersData = safeReadJSON("ic_service_providers", []);
     let favoriteStoreIds = safeReadJSON("ic_favorite_stores", []);
     let favoriteProductIds = safeReadJSON("ic_favorite_products", []);
@@ -2408,6 +2502,9 @@
     let lastRideRoute = null;
     let mapPickMode = "destination";
     let passengerCoords = null;
+    let nearbyDriversLayer = null;
+    let nearbyDriversPollTimer = null;
+    let nearbyDriversFetchBusy = false;
 
     // Pilot Map (Ponto 2) & City Stores Map (Ponto 10)
     let driverMapInstance = null;
@@ -2421,8 +2518,11 @@
 
     let driverCoords = null;
     let driverLocationWatchId = null;
+    let driverLocationHeartbeatTimer = null;
+    let driverLocationPublishBusy = false;
     let isDriverOnline = false;
     let lastEtaUpdate = 0;
+    let lastLocationUpload = 0;
 
     let uploadedCoverUrl = "";
     let uploadedLogoUrl = "";
@@ -2548,16 +2648,35 @@
       } catch {}
     }
 
+    let nativePushToken = null;
+    let nativePushListenersReady = false;
+
+    async function saveNativePushToken() {
+      if (!nativePushToken || !SUPABASE_READY || currentUser?.id === "demo-user") return;
+      try {
+        await sb.from("ic_push_subscriptions").upsert({
+          user_id: currentUser.id, endpoint: `fcm:${nativePushToken}`,
+          subscription: { type: "fcm", token: nativePushToken },
+          user_agent: "android-capacitor", updated_at: new Date().toISOString()
+        }, { onConflict: "user_id,endpoint" });
+      } catch {}
+    }
+
     async function requestAndroidApkPermissions() {
       try {
         const cap = window.Capacitor?.Plugins;
-        if (cap?.LocalNotifications?.requestPermissions) {
-          await cap.LocalNotifications.requestPermissions();
+        if (cap?.Geolocation?.requestPermissions) { try { await cap.Geolocation.requestPermissions(); } catch {} }
+        const push = cap?.PushNotifications;
+        if (!push?.requestPermissions) return;
+        if (!nativePushListenersReady) {
+          nativePushListenersReady = true;
+          push.addListener?.("registration", tk => { nativePushToken = tk?.value || null; saveNativePushToken(); });
+          push.addListener?.("registrationError", () => {});
+          push.addListener?.("pushNotificationReceived", n => triggerPush(n?.title || "Itamarati Conecta", n?.body || "Você tem uma novidade."));
+          push.addListener?.("pushNotificationActionPerformed", () => { if (isDriverOnline) renderIncomingRideRequests(true); });
         }
-        if (cap?.PushNotifications?.requestPermissions) {
-          const res = await cap.PushNotifications.requestPermissions();
-          if (res?.receive === "granted") cap.PushNotifications.register?.();
-        }
+        const res = await push.requestPermissions();
+        if (res?.receive === "granted") await push.register();
       } catch {}
     }
 
@@ -2618,7 +2737,8 @@
       updateConnectionStatus();
       window.addEventListener("online", updateConnectionStatus);
       window.addEventListener("offline", updateConnectionStatus);
-      requestAndroidApkPermissions();
+      localStorage.removeItem("ic_orders_local");
+      if (!SUPABASE_READY) triggerPush("Sem conexão com o servidor", "Verifique sua internet e reabra o aplicativo.");
 
       if (SUPABASE_READY) {
         try {
@@ -2653,6 +2773,8 @@
       currentUser = perfil ? { ...perfil, email: user.email || "" } : profileFromAuthUser(user);
       adminVerified = perfil?.tipo_perfil === "admin";
       persistLocal("ic_user", currentUser);
+      saveNativePushToken();
+      if (["mototaxi", "entregador", "loja", "fastfood", "shopping"].includes(currentUser?.tipo_perfil || "")) requestAndroidApkPermissions();
 
       // Restaura estado online do piloto/entregador se estava ativo no perfil (Ponto 1)
       const isDriver = ["mototaxi", "entregador"].includes(currentUser?.tipo_perfil || "");
@@ -2662,21 +2784,32 @@
       }
     }
 
+    async function fetchMyOrders() {
+      if (!SUPABASE_READY || currentUser.id === "demo-user") return [];
+      let q = sb.from("pedidos").select("*").order("created_at", { ascending: false }).limit(200);
+      if (!adminVerified) {
+        const ids = getMyStores().map(s => String(s.id)).filter(id => /^[A-Za-z0-9_-]+$/.test(id));
+        q = ids.length
+          ? q.or(`cliente_id.eq.${currentUser.id},estabelecimento_id.in.(${ids.join(",")})`)
+          : q.eq("cliente_id", currentUser.id);
+      }
+      const { data, error } = await q;
+      return (error || !Array.isArray(data)) ? null : data;
+    }
+
     async function loadFromSupabase() {
       if (!SUPABASE_READY) return;
       try {
-        const [lojasRes, prodsRes, pedsRes, servRes] = await Promise.all([
+        const [lojasRes, prodsRes, servRes] = await Promise.all([
           sb.from("estabelecimentos").select("*"),
           sb.from("produtos").select("*"),
-          sb.from("pedidos").select("*").order("created_at", { ascending: false }),
           sb.from("ic_prestadores_servicos").select("*").order("created_at", { ascending: false })
         ]);
-        if (!lojasRes.error && Array.isArray(lojasRes.data) && lojasRes.data.length) storesData = lojasRes.data;
-        if (!prodsRes.error && Array.isArray(prodsRes.data) && prodsRes.data.length) productsData = prodsRes.data;
-        if (!pedsRes.error && Array.isArray(pedsRes.data)) {
-          const remoteIds = new Set(pedsRes.data.map(p => String(p.id)));
-          const localOnly = safeReadJSON("ic_orders_local", []).filter(o => !remoteIds.has(String(o.id)));
-          ordersData = [...pedsRes.data, ...localOnly];
+        if (!lojasRes.error && Array.isArray(lojasRes.data)) storesData = lojasRes.data;
+        if (!prodsRes.error && Array.isArray(prodsRes.data)) productsData = prodsRes.data;
+        const myOrders = await fetchMyOrders();
+        if (myOrders) {
+          ordersData = myOrders;
           ordersData.forEach(o => seenMerchantOrderIds.add(String(o.id)));
         }
         if (!servRes.error && Array.isArray(servRes.data)) serviceProvidersData = servRes.data;
@@ -2720,6 +2853,7 @@
       if (tab === "favoritos") renderFavorites();
       if (tab === "atividade") renderActivity();
       if (tab === "perfil") updateUserUI();
+      if (tab === "parceiro") renderPartnerView();
     }
 
     function openExploreSub(sub) {
@@ -2732,7 +2866,9 @@
       });
       if (sub === "mapa") {
         initMap();
-        setTimeout(() => { mapInstance?.invalidateSize(true); cityStoresMapInstance?.invalidateSize(true); }, 200);
+        const motoPanel = document.getElementById("panel-mototaxi");
+        if (motoPanel && motoPanel.style.display !== "none") startNearbyDriversPolling();
+        setTimeout(() => { mapInstance?.invalidateSize(true); cityStoresMapInstance?.invalidateSize(true); refreshNearbyDrivers(); }, 200);
       }
     }
 
@@ -2767,12 +2903,16 @@
       if (bPkg) bPkg.className = isPkg ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
 
       if (isStores) {
+        stopNearbyDriversPolling();
         initCityStoresMap();
         renderCityStoresMarkers();
         setTimeout(() => cityStoresMapInstance?.invalidateSize(true), 220);
       } else if (isMoto) {
         initMap();
-        setTimeout(() => mapInstance?.invalidateSize(true), 220);
+        startNearbyDriversPolling();
+        setTimeout(() => { mapInstance?.invalidateSize(true); refreshNearbyDrivers(); }, 220);
+      } else {
+        stopNearbyDriversPolling();
       }
     }
 
@@ -2827,7 +2967,7 @@
       const partnerBox = document.getElementById("partnerWorkspaceBox");
 
       if (!isGuest && (isMerchant || isDriver)) {
-        partnerBox.style.display = "block";
+        partnerBox.style.display = isDriver ? "block" : "none";
         document.getElementById("merchantToolsArea").style.display = isMerchant ? "block" : "none";
         document.getElementById("driverToolsArea").style.display = isDriver ? "block" : "none";
         document.getElementById("partnerBoxTitle").textContent = isMerchant ? "Painel do Estabelecimento" : "Painel do Piloto / Entregador";
@@ -2853,6 +2993,9 @@
       document.getElementById("profName").value = currentUser?.nome || "";
       document.getElementById("profPhone").value = currentUser?.telefone || "";
       document.getElementById("profPix").value = currentUser?.chave_pix || "";
+      const navLbl = document.getElementById("navPartnerLabel");
+      if (navLbl) navLbl.textContent = (!isGuest && isMerchant) ? "Meu negócio" : "Vire parceiro";
+      if (document.getElementById("view-parceiro")?.classList.contains("active")) renderPartnerView();
     }
 
     function togglePartnerWorkspace() {
@@ -2941,6 +3084,106 @@
       });
     }
 
+
+    // =========================================================================
+    // ABA "VIRE PARCEIRO" / MEU NEGÓCIO
+    // =========================================================================
+    const FOOD_CAT_NAMES = ["Lanches", "Restaurantes", "Pizza", "Japonesa", "Doces e bolos", "Açaí", "Bebidas", "Mercados"];
+
+    function partnerTypeChange() {
+      const type = document.getElementById("ptType")?.value;
+      const sel = document.getElementById("ptCat");
+      if (!sel) return;
+      sel.replaceChildren();
+      (type === "shopping" ? SHOP_CAT_NAMES : FOOD_CAT_NAMES).forEach(c => sel.appendChild(new Option(c, c)));
+    }
+
+    function renderPartnerView() {
+      const land = document.getElementById("partnerLanding");
+      const host = document.getElementById("partnerPanelHost");
+      if (!land || !host) return;
+      const guest = currentUser.id === "demo-user";
+      const role = currentUser?.tipo_perfil || "cliente";
+      const isMerchant = !guest && ["loja", "fastfood", "shopping"].includes(role);
+      host.style.display = isMerchant ? "block" : "none";
+      land.style.display = isMerchant ? "none" : "block";
+
+      if (isMerchant) {
+        const tools = document.getElementById("merchantToolsArea");
+        if (tools.parentElement !== host) host.appendChild(tools);
+        tools.style.display = "block";
+        syncMerchantFormCategories();
+        switchMerchantTab(getMyStore() ? (activeMerchantTab || "pedidos") : "loja");
+        return;
+      }
+
+      const hero = `<div class="pt-hero"><h2>Venda no Itamarati Conecta</h2>
+        <ul><li>Restaurante, lanchonete, mercado ou loja</li><li>Receba pedidos direto no celular</li><li>Cadastre produtos, preços e promoções</li><li>Entrega para toda a cidade</li></ul></div>`;
+      if (guest) {
+        land.innerHTML = hero + `<button type="button" class="btn btn-primary btn-full" onclick="openOnboardingModal('register')">Criar conta e cadastrar meu negócio</button>
+          <button type="button" class="btn btn-outline btn-full" onclick="openOnboardingModal('login')">Já tenho conta — Entrar</button>`;
+      } else if (["mototaxi", "entregador"].includes(role)) {
+        land.innerHTML = `<div class="empty-box">Sua conta é de piloto/entregador. Para cadastrar um comércio, crie outra conta com um e-mail diferente.</div>`;
+      } else {
+        land.innerHTML = hero + `<div class="card">
+          <label class="field-label">Tipo de negócio</label>
+          <select class="input-field" id="ptType" onchange="partnerTypeChange()">
+            <option value="fastfood">Restaurante / Lanchonete / Mercado</option>
+            <option value="shopping">Comércio (moda, eletrônicos, casa...)</option>
+          </select>
+          <label class="field-label">Nome do negócio</label>
+          <input class="input-field" id="ptName" maxlength="80" placeholder="Ex: Lanchonete Sabor do Juruá" />
+          <label class="field-label">Categoria</label>
+          <select class="input-field" id="ptCat"></select>
+          <label class="field-label">WhatsApp do negócio</label>
+          <input class="input-field" id="ptPhone" type="tel" maxlength="20" placeholder="(97) 99999-9999" value="${escHtml(currentUser.telefone || "")}" />
+          <label class="field-label">Endereço (rua e bairro)</label>
+          <input class="input-field" id="ptAddr" maxlength="160" placeholder="Rua, número e bairro" />
+          <label class="field-label">Taxa de entrega (R$)</label>
+          <input class="input-field" id="ptFee" type="number" step="0.5" min="0" value="4" />
+          <button type="button" id="ptSubmit" class="btn btn-primary btn-full" onclick="registerPartner()">Enviar cadastro</button>
+          <p style="font-size:12px; color:var(--muted); margin-top:8px;">Depois do envio, seu negócio passa por aprovação. Você já pode cadastrar os produtos.</p>
+        </div>`;
+        partnerTypeChange();
+      }
+    }
+
+    async function registerPartner() {
+      if (currentUser.id === "demo-user") return openOnboardingModal("register");
+      if (adminVerified) return triggerPush("Conta de administrador", "Use outro e-mail para cadastrar um comércio.");
+      const g = id => (document.getElementById(id)?.value || "").trim();
+      const tipo = g("ptType"), nome = g("ptName"), cat = g("ptCat"), tel = g("ptPhone"), end = g("ptAddr");
+      if (nome.length < 3) return triggerPush("Nome obrigatório", "Digite o nome do seu negócio.");
+      if (tel.replace(/\D/g, "").length < 10) return triggerPush("WhatsApp inválido", "Informe o WhatsApp com DDD.");
+      if (end.length < 5) return triggerPush("Endereço obrigatório", "Informe a rua e o bairro do negócio.");
+      const fee = Math.max(0, Number(g("ptFee") || 0));
+      const btn = document.getElementById("ptSubmit");
+      btn.disabled = true; btn.textContent = "Enviando...";
+      try {
+        const up = await sb.from("perfis").update({ tipo_perfil: tipo, telefone: tel }).eq("id", currentUser.id);
+        if (up.error) throw up.error;
+        currentUser.tipo_perfil = tipo; currentUser.telefone = tel;
+        persistLocal("ic_user", currentUser);
+        const base = { dono_id: currentUser.id, nome, categoria: cat, taxa_entrega: fee, pedido_minimo: 15, pedido_minimo_frete_gratis: 50,
+          capa_url: "", logo_url: "", tempo_entrega: "30-45 min", avaliacao: 5.0, aberto: true, aprovada: false };
+        let res = await sb.from("estabelecimentos").insert({ ...base, telefone: tel, endereco: end }).select().single();
+        if (res.error) res = await sb.from("estabelecimentos").insert(base).select().single();
+        activeMerchantTab = "produtos";
+        if (res.error || !res.data) {
+          updateUserUI();
+          return triggerPush("Quase lá", "Seu perfil virou parceiro, mas a loja não foi salva. Complete em Minha Loja.");
+        }
+        storesData.unshift(res.data);
+        updateUserUI(); renderAllViews();
+        triggerPush("Cadastro enviado!", "Seu negócio será analisado. Já cadastre seus produtos.");
+      } catch (err) {
+        triggerPush("Erro no cadastro", err?.message || "Tente novamente.");
+      } finally {
+        const b = document.getElementById("ptSubmit");
+        if (b) { b.disabled = false; b.textContent = "Enviar cadastro"; }
+      }
+    }
+
     function createStoreCardElement(store) {
       const closed = store.aberto === false;
       const fav = favoriteStoreIds.includes(String(store.id));
@@ -2990,21 +3233,54 @@
       renderFoodStores();
     }
 
+    const FOOD_GRID = [["Pizza","🍕"],["Lanches","🍔"],["Japonesa","🍣"],["Doces e bolos","🍰"],["Restaurantes","🍛"],["Mercados","🛒"],["Bebidas","🥤"],["Açaí","🍇"],["Grátis","🛵","Entrega grátis"],["Todos","⭐"]];
+    const discPct = p => (Number(p.preco_original) > Number(p.preco) && Number(p.preco) > 0) ? Math.round((1 - Number(p.preco) / Number(p.preco_original)) * 100) : 0;
+    const feeHtml = s => Number(s.taxa_entrega || 0) === 0 ? "<b>Grátis</b>" : money(s.taxa_entrega);
+    function setFoodCat(cat) { activeFoodCat = cat; renderFoodStores(); }
+
+    function foodStoreCard(s, off) {
+      const logo = s.logo_url ? `<img class="f99-logo" src="${safeImageUrl(s.logo_url)}" alt="" />` : "";
+      return `<div class="f99-card big" onclick="openStoreById('${escHtml(s.id)}')"><div class="f99-img"><img loading="lazy" src="${safeImageUrl(s.capa_url || s.logo_url)}" alt="${escHtml(s.nome)}" />${logo}${off ? `<span class="f99-off">Itens com até ${off}% OFF</span>` : ""}</div>
+        <div class="f99-t">${escHtml(s.nome)}</div><div class="f99-m">⚡ ${escHtml(s.tempo_entrega || "30-45 min")} • ${feeHtml(s)}${s.aberto === false ? " • Fechado" : ""}</div></div>`;
+    }
+
     function renderFoodStores() {
-      const container = document.getElementById("foodStoresContainer");
-      if (!container) return;
-      container.replaceChildren();
-      const list = storesData.filter(s => {
-        if (!isStoreVisible(s) || isShoppingStore(s)) return false;
-        if (activeFoodCat !== "Todos" && s.categoria !== activeFoodCat) return false;
-        if (!globalSearchQuery) return true;
-        return `${s.nome} ${s.categoria}`.toLowerCase().includes(globalSearchQuery);
+      const c = document.getElementById("foodStoresContainer");
+      if (!c) return;
+      const vis = storesData.filter(s => isStoreVisible(s) && !isShoppingStore(s));
+      const list = vis.filter(s => {
+        if (activeFoodCat === "Grátis" ? Number(s.taxa_entrega || 0) !== 0 : (activeFoodCat !== "Todos" && s.categoria !== activeFoodCat)) return false;
+        return !globalSearchQuery || `${s.nome} ${s.categoria}`.toLowerCase().includes(globalSearchQuery);
       });
-      if (!list.length) {
-        container.innerHTML = `<div class="empty-box">Nenhum estabelecimento de alimentação nesta categoria.</div>`;
-        return;
+      const grid = FOOD_GRID.map(([k, e, label]) => `<button type="button" class="f99-cat ${activeFoodCat === k ? "on" : ""}" onclick="setFoodCat('${k}')"><i>${e}</i>${label || k}</button>`).join("");
+      const head = `<div class="f99-pills"><button type="button" class="f99-pill" onclick="setFoodCat('Grátis')">🛵 Entrega grátis</button><button type="button" class="f99-pill" onclick="setFoodCat('Todos')">⚡ No horário</button></div><div class="f99-grid">${grid}</div>`;
+      if (!list.length) { c.innerHTML = head + `<div class="empty-box">Nenhum estabelecimento nesta categoria ainda.</div>`; return; }
+
+      const ids = new Set(list.map(s => String(s.id)));
+      const prods = productsData.filter(p => ids.has(String(p.estabelecimento_id)));
+      const storeOff = id => Math.max(0, ...prods.filter(p => String(p.estabelecimento_id) === String(id)).map(discPct));
+      const deals = prods.filter(discPct).sort((a, b) => discPct(b) - discPct(a)).slice(0, 10);
+      const maxOff = deals.length ? discPct(deals[0]) : 0;
+      let html = head;
+      if (!globalSearchQuery) {
+        html += `<div class="f99-banner">Peça mais, pague menos<small>Ofertas dos restaurantes de Itamarati</small></div>`;
+        if (deals.length) {
+          html += `<div class="f99-h"><h3>Até ${maxOff}% off</h3><span>Clique e peça</span></div><div class="f99-row">` + deals.map(p => {
+            const st = storesData.find(x => String(x.id) === String(p.estabelecimento_id)) || {};
+            return `<div class="f99-card" onclick="openProductDetail('${escHtml(p.id)}', true)"><div class="f99-img"><img loading="lazy" src="${safeImageUrl(p.foto_url, DEFAULT_PROD_IMG)}" alt="${escHtml(p.nome)}" /><span class="f99-off">-${discPct(p)}%</span><button type="button" class="f99-plus" aria-label="Ver item">+</button></div>
+              <div style="margin-top:6px;"><b style="font-size:16px;">${money(p.preco)}</b><span class="f99-old">${money(p.preco_original)}</span></div><div class="f99-t" style="margin-top:2px;">${escHtml(p.nome)}</div><div class="f99-m">⚡ ${escHtml(st.tempo_entrega || "30-45 min")} • ${feeHtml(st)}</div></div>`;
+          }).join("") + `</div>`;
+        }
+        const fast = list.filter(s => parseInt((String(s.tempo_entrega || "").match(/\d+/) || [99])[0], 10) <= 30);
+        if (fast.length) html += `<div class="f99-h"><h3>Pra Já</h3><span>Seu pedido em até 30 min</span></div><div class="f99-row">${fast.slice(0, 10).map(s => foodStoreCard(s, storeOff(s.id))).join("")}</div>`;
+        const brands = list.filter(s => s.logo_url).sort((a, b) => Number(b.avaliacao || 0) - Number(a.avaliacao || 0)).slice(0, 8);
+        if (brands.length) html += `<div class="f99-h"><h3>Marcas famosas</h3></div><div class="f99-row">${brands.map(s => `<div class="f99-brand" onclick="openStoreById('${escHtml(s.id)}')"><img loading="lazy" src="${safeImageUrl(s.logo_url)}" alt="${escHtml(s.nome)}" /><br><span>${storeOff(s.id) ? `Até ${storeOff(s.id)}%` : `★ ${Number(s.avaliacao || 5).toFixed(1)}`}</span></div>`).join("")}</div>`;
+        html += `<div class="f99-h"><h3>Últimas lojas</h3></div><div class="f99-row">${list.slice(0, 10).map(s => foodStoreCard(s, 0).replace("f99-card big", "f99-card")).join("")}</div>`;
+        html += `<div class="f99-h"><h3>Todas as lojas</h3></div>`;
       }
-      list.forEach(s => container.appendChild(createStoreCardElement(s)));
+      c.innerHTML = html + `<div id="foodAllStores"></div>`;
+      const all = document.getElementById("foodAllStores");
+      list.forEach(s => all.appendChild(createStoreCardElement(s)));
     }
 
     function renderShoppingSection() {
@@ -3040,31 +3316,51 @@
         shopStores.forEach(s => storesBox.appendChild(createStoreCardElement(s)));
       }
 
+      const hero = document.getElementById("shopHeroBox");
+      if (hero) {
+        hero.innerHTML = "";
+        const withOff = shopProdsAll => shopProdsAll.filter(discPct).sort((a, b) => discPct(b) - discPct(a)).slice(0, 10);
+        const ids0 = new Set(shopStores.map(s => String(s.id)));
+        const all0 = productsData.filter(p => ids0.has(String(p.estabelecimento_id)));
+        const deals = withOff(all0);
+        let h = "";
+        if (!globalSearchQuery && deals.length) {
+          h += `<div class="ax-h"><h3>SuperOfertas</h3><span class="ax-pill">🔥 até ${discPct(deals[0])}% off por tempo limitado</span></div><div class="ax-row">` + deals.map(p =>
+            `<div class="ax-card" onclick="openProductDetail('${escHtml(p.id)}', true)"><div class="ax-img"><img loading="lazy" src="${safeImageUrl(p.foto_url, DEFAULT_PROD_IMG)}" alt="${escHtml(p.nome)}" /></div>
+             <div class="ax-price" style="color:inherit;">${money(p.preco)}</div><span class="ax-off">${discPct(p)}% OFF</span></div>`).join("") + `</div>`;
+        }
+        if (!globalSearchQuery && shopStores.length) {
+          const top = [...shopStores].sort((a, b) => Number(b.avaliacao || 0) - Number(a.avaliacao || 0)).slice(0, 4);
+          const cheap = [...all0].sort((a, b) => Number(a.preco) - Number(b.preco)).slice(0, 4);
+          h += `<div class="ax-two"><div class="ax-box"><h4>Top Lojas</h4><span class="ax-pill">Cupons exclusivos</span><div class="ax-mini">${top.map(s => `<div onclick="openStoreById('${escHtml(s.id)}')"><img loading="lazy" src="${safeImageUrl(s.logo_url || s.capa_url)}" alt="${escHtml(s.nome)}" /></div>`).join("")}</div></div>
+            <div class="ax-box"><h4>Melhor Preço</h4><span class="ax-pill">Menores preços</span><div class="ax-mini">${cheap.map(p => `<div onclick="openProductDetail('${escHtml(p.id)}', true)"><img loading="lazy" src="${safeImageUrl(p.foto_url, DEFAULT_PROD_IMG)}" alt="${escHtml(p.nome)}" />${money(p.preco)}</div>`).join("")}</div></div></div>`;
+        }
+        hero.innerHTML = h;
+      }
+
       const shopIds = new Set(shopStores.map(s => String(s.id)));
       const shopProds = productsData.filter(p => shopIds.has(String(p.estabelecimento_id)));
       if (!shopProds.length) {
         prodsGrid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">Nenhum produto em destaque nesta categoria.</div>`;
       } else {
         shopProds.forEach(p => {
+          const st = storesData.find(x => String(x.id) === String(p.estabelecimento_id)) || {};
+          const d = discPct(p);
           const fav = favoriteProductIds.includes(String(p.id));
           const card = document.createElement("div");
           card.className = "prod-card";
           card.onclick = () => openProductDetail(p.id, true);
           card.innerHTML = `
-            <div class="prod-card-media">
-              <img loading="lazy" src="${safeImageUrl(p.foto_url, DEFAULT_PROD_IMG)}" alt="${escHtml(p.nome)}" />
-            </div>
+            <div class="prod-card-media"><img loading="lazy" src="${safeImageUrl(p.foto_url, DEFAULT_PROD_IMG)}" alt="${escHtml(p.nome)}" /></div>
             <div class="prod-card-body">
-              <div style="font-size:14px; font-weight:800; color:var(--primary-text);">${money(p.preco)}</div>
-              <div style="font-size:12.5px; font-weight:600; margin:3px 0 8px;">${escHtml(p.nome)}</div>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="event.stopPropagation(); openProductDetail('${escHtml(p.id)}', true)">Ver detalhes</button>
-                <button type="button" class="fav-icon-btn ${fav ? "active" : ""}" onclick="event.stopPropagation(); toggleProductFavorite('${escHtml(p.id)}')" aria-label="Favoritar">
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="${fav ? "currentColor" : "none"}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
+              <div class="ax-price" style="margin-top:0;">${money(p.preco)}${d ? `<span class="ax-old">${money(p.preco_original)}</span>` : ""}</div>
+              <div style="font-size:12.5px; font-weight:600; margin:3px 0;">${escHtml(p.nome)}</div>
+              <div class="ax-meta">★ ${Number(st.avaliacao || 5).toFixed(1)} • ${escHtml(st.nome || "")}</div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                <div>${d ? `<span class="ax-off">${d}% OFF</span>` : Number(st.taxa_entrega || 0) === 0 ? `<span class="ax-tag">Entrega grátis</span>` : `<span class="ax-tag">Oferta da loja</span>`}</div>
+                <button type="button" class="fav-icon-btn ${fav ? "active" : ""}" onclick="event.stopPropagation(); toggleProductFavorite('${escHtml(p.id)}')" aria-label="Favoritar">${fav ? "♥" : "♡"}</button>
               </div>
-            </div>
-          `;
+            </div>`;
           prodsGrid.appendChild(card);
         });
       }
@@ -3090,19 +3386,9 @@
       renderCityStoresMarkers();
     }
 
-    function getStoreCoordinates(store, index) {
-      const lat = Number(store.lat || store.latitude);
-      const lng = Number(store.lng || store.longitude);
-      if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) > 0.1) {
-        return { lat, lng };
-      }
-      // Distribui pontos determinísticos no centro comercial de Itamarati quando a loja não salvou GPS exato
-      const angle = (index * 2.39996);
-      const radius = 0.0009 + (index % 5) * 0.00045;
-      return {
-        lat: ITAMARATI_CENTER[0] + Math.sin(angle) * radius,
-        lng: ITAMARATI_CENTER[1] + Math.cos(angle) * radius
-      };
+    function getStoreCoordinates(store) {
+      // Nunca inventa posição para uma loja: sem latitude/longitude reais, ela fica apenas na lista.
+      return getValidMapPoint(store?.lat ?? store?.latitude, store?.lng ?? store?.longitude);
     }
 
     function renderCityStoresMarkers() {
@@ -3125,15 +3411,19 @@
       }
 
       const bounds = [];
-      visibleStores.forEach((s, idx) => {
-        const pt = getStoreCoordinates(s, idx);
+      let storesWithoutCoords = 0;
+      visibleStores.forEach(s => {
+        const pt = getStoreCoordinates(s);
+        if (listContainer) listContainer.appendChild(createStoreCardElement(s));
+        if (!pt) { storesWithoutCoords++; return; }
+
         bounds.push([pt.lat, pt.lng]);
         const isShop = isShoppingStore(s);
         const emoji = isShop ? "🛍️" : "🍔";
         const statusLabel = s.aberto === false ? "Fechado" : "Aberto agora";
         const pinIcon = L.divIcon({
           className: "",
-          html: `<div style="background:${s.aberto === false ? "#64748B" : "#168344"}; color:#fff; border:2px solid #fff; border-radius:999px; padding:4px 9px; font-size:12px; font-weight:800; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.25);">${emoji} ${escHtml(s.nome.slice(0, 16))}</div>`,
+          html: `<div style="background:${s.aberto === false ? "#64748B" : "#168344"}; color:#fff; border:2px solid #fff; border-radius:999px; padding:4px 9px; font-size:12px; font-weight:800; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.25);">${emoji} ${escHtml(String(s.nome || "Loja").slice(0, 16))}</div>`,
           iconSize: [120, 30],
           iconAnchor: [60, 15]
         });
@@ -3146,16 +3436,20 @@
             <button type="button" onclick="openStoreById('${escHtml(s.id)}')" style="margin-top:8px; width:100%; background:#168344; color:#fff; border:none; border-radius:8px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer;">Ver Loja / Cardápio</button>
           </div>
         `);
-
-        if (listContainer) {
-          listContainer.appendChild(createStoreCardElement(s));
-        }
       });
 
       if (bounds.length > 1) {
         cityStoresMapInstance.fitBounds(L.latLngBounds(bounds), { padding: [32, 32], maxZoom: 16 });
       } else if (bounds.length === 1) {
         cityStoresMapInstance.setView(bounds[0], 16);
+      } else {
+        cityStoresMapInstance.setView(ITAMARATI_CENTER, 15);
+      }
+      if (storesWithoutCoords && listContainer) {
+        const note = document.createElement("div");
+        note.className = "status-line";
+        note.textContent = `${storesWithoutCoords} estabelecimento(s) ainda não têm localização GPS cadastrada e, por isso, não aparecem como marcador.`;
+        listContainer.appendChild(note);
       }
     }
 
@@ -3204,6 +3498,7 @@
         prods.forEach(p => {
           const orig = Number(p.preco_original || 0);
           const now = Number(p.preco || 0);
+          const fav = favoriteProductIds.includes(String(p.id));
           const card = document.createElement("div");
           card.className = "prod-card";
           card.style.cursor = "pointer";
@@ -3219,7 +3514,12 @@
               </div>
               <div style="font-size:12.5px; font-weight:600; margin:3px 0 4px;">${escHtml(p.nome)}</div>
               ${p.descricao ? `<div style="font-size:11px; color:var(--muted); margin-bottom:8px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${escHtml(p.descricao)}</div>` : `<div style="margin-bottom:6px;"></div>`}
-              <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="event.stopPropagation(); addToBag('${escHtml(p.id)}')">+ Adicionar</button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="event.stopPropagation(); addToBag('${escHtml(p.id)}')">+ Adicionar</button>
+                <button type="button" class="fav-icon-btn ${fav ? "active" : ""}" aria-label="Curtir item" onclick="event.stopPropagation(); toggleProductFavorite('${escHtml(p.id)}')">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="${fav ? "currentColor" : "none"}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
             </div>
           `;
           grid.appendChild(card);
@@ -3273,7 +3573,17 @@
         addBtn.textContent = `+ Adicionar (${money(price)})`;
       }
 
+      updateProductDetailFavBtn(p.id);
       openModal("modalProductDetail");
+    }
+
+    function updateProductDetailFavBtn(prodId) {
+      const btn = document.getElementById("prodDetailFavBtn");
+      if (!btn) return;
+      const fav = favoriteProductIds.includes(String(prodId));
+      btn.classList.toggle("active", fav);
+      const svg = btn.querySelector("svg");
+      if (svg) svg.setAttribute("fill", fav ? "currentColor" : "none");
     }
 
     function adjustProdDetailQty(delta) {
@@ -3289,6 +3599,11 @@
       const p = detailModalProduct;
       const storeId = p.estabelecimento_id;
       const qty = detailModalQty;
+      const stOpen = storesData.find(s => String(s.id) === String(storeId));
+      if (stOpen?.aberto === false) {
+        closeModal("modalProductDetail");
+        return triggerPush("Estabelecimento fechado", "Este local não está aceitando pedidos no momento.");
+      }
 
       closeModal("modalProductDetail");
 
@@ -3357,19 +3672,37 @@
 
     async function confirmCheckout() {
       if (!activeStore || !bag.length) return;
+      if (!SUPABASE_READY) return triggerPush("Sem conexão", "Não foi possível enviar o pedido. Verifique sua internet.");
+      if (currentUser.id === "demo-user") {
+        closeModal("modalCheckout");
+        openOnboardingModal("login");
+        return triggerPush("Entre na sua conta", "Faça login ou cadastro para enviar o pedido.");
+      }
+      if (activeStore.aberto === false) return triggerPush("Estabelecimento fechado", "Este local não está aceitando pedidos no momento.");
+
       const mode = document.getElementById("checkoutFulfillment").value;
       const addr = document.getElementById("checkoutAddress").value.trim();
       const ref = document.getElementById("checkoutReference").value.trim();
       const notes = document.getElementById("checkoutNotes").value.trim();
+      const payment = document.getElementById("checkoutPayment")?.value || "";
 
-      if (mode === "delivery" && !addr) {
-        return triggerPush("Informe o endereço", "Digite o endereço para entrega em Itamarati.");
+      if (mode === "delivery" && addr.length < 5) return triggerPush("Informe o endereço", "Digite o endereço para entrega em Itamarati.");
+      if (!payment) return triggerPush("Forma de pagamento", "Escolha como deseja pagar.");
+
+      // Preços sempre recalculados a partir do catálogo carregado
+      const items = [];
+      for (const b of bag) {
+        const prod = productsData.find(x => String(x.id) === String(b.id) && String(x.estabelecimento_id) === String(activeStore.id));
+        if (!prod) return triggerPush("Item indisponível", `"${b.nome}" não está mais disponível. Revise a sacola.`);
+        items.push(prod);
       }
-
-      const subtotal = bag.reduce((s, p) => s + Number(p.preco || 0), 0);
-      const freeAt = Number(activeStore?.pedido_minimo_frete_gratis || 50);
-      const fee = mode === "pickup" ? 0 : (subtotal >= freeAt ? 0 : Number(activeStore?.taxa_entrega || 0));
-      const total = subtotal + fee;
+      const round2 = v => Math.round(v * 100) / 100;
+      const subtotal = round2(items.reduce((s, p) => s + Number(p.preco || 0), 0));
+      const minOrder = Number(activeStore.pedido_minimo || 0);
+      if (subtotal < minOrder) return triggerPush("Pedido mínimo", `O pedido mínimo é ${money(minOrder)}. Faltam ${money(minOrder - subtotal)}.`);
+      const freeAt = Number(activeStore.pedido_minimo_frete_gratis || 50);
+      const fee = mode === "pickup" ? 0 : (subtotal >= freeAt ? 0 : Number(activeStore.taxa_entrega || 0));
+      const total = round2(subtotal + fee);
       const fullAddr = mode === "pickup" ? "Retirada no local" : `${addr}${ref ? " (" + ref + ")" : ""}`;
 
       const btn = document.getElementById("checkoutConfirmBtn");
@@ -3377,37 +3710,19 @@
       btn.textContent = "Enviando pedido...";
 
       try {
-        let serverOrder = null;
-        if (SUPABASE_READY && currentUser.id !== "demo-user" && !String(activeStore.id).startsWith("loja-")) {
-          const { data, error } = await sb.from("pedidos").insert({
-            cliente_id: currentUser.id,
-            estabelecimento_id: activeStore.id,
-            itens: bag.map(p => ({ produto_id: p.id, nome: p.nome, preco: Number(p.preco), foto_url: p.foto_url || null })),
-            total,
-            endereco_entrega: fullAddr,
-            observacoes: notes,
-            status: "recebido"
-          }).select().single();
-          if (error) throw error;
-          serverOrder = data;
-        }
-
-        const localOrder = serverOrder || {
-          id: `PED-${Date.now().toString().slice(-4)}`,
+        const { data: serverOrder, error } = await sb.from("pedidos").insert({
+          cliente_id: currentUser.id,
           estabelecimento_id: activeStore.id,
-          loja_nome: activeStore.nome,
-          cliente_nome: currentUser.nome || "Cliente",
-          itens: bag.map(p => ({ produto_id: p.id, nome: p.nome, preco: Number(p.preco) })),
-          resumo: bag.map(i => i.nome).join(", "),
+          itens: items.map(p => ({ produto_id: p.id, nome: p.nome, preco: Number(p.preco), foto_url: p.foto_url || null })),
           total,
           endereco_entrega: fullAddr,
-          observacoes: notes,
-          status: "recebido",
-          created_at: new Date().toISOString()
-        };
+          observacoes: `Pagamento: ${payment}${notes ? " | " + notes : ""}`.slice(0, 400),
+          status: "recebido"
+        }).select().single();
+        if (error || !serverOrder) throw error || new Error("Pedido não registrado.");
 
-        ordersData.unshift(localOrder);
-        persistLocal("ic_orders_local", ordersData);
+        ordersData.unshift(serverOrder);
+        const storeName = activeStore.nome;
 
         closeModal("modalCheckout");
         closeStoreCatalog();
@@ -3415,9 +3730,9 @@
         updateBagBar();
 
         document.getElementById("homeActiveSummary").style.display = "block";
-        document.getElementById("homeActiveTitle").textContent = `Pedido em ${activeStore.nome}`;
+        document.getElementById("homeActiveTitle").textContent = `Pedido em ${storeName}`;
         document.getElementById("homeActiveBadge").textContent = "Recebido";
-        document.getElementById("homeActiveDesc").textContent = `${formatOrderItemsSummary(localOrder)} • ${money(total)}`;
+        document.getElementById("homeActiveDesc").textContent = `${formatOrderItemsSummary(serverOrder)} • ${money(total)}`;
 
         triggerPush("Pedido enviado", "Seu pedido foi encaminhado ao estabelecimento.");
       } catch (err) {
@@ -3449,6 +3764,12 @@
       persistLocal("ic_favorite_products", favoriteProductIds);
       renderShoppingSection();
       if (document.getElementById("view-favoritos")?.classList.contains("active")) renderFavorites();
+      if (detailModalProduct && String(detailModalProduct.id) === pid) {
+        updateProductDetailFavBtn(pid);
+      }
+      if (activeStore && document.getElementById("storeCatalogModal")?.classList.contains("open")) {
+        openStoreById(activeStore.id, true);
+      }
     }
 
     function renderFavorites() {
@@ -3480,7 +3801,12 @@
             <div class="prod-card-body">
               <div style="font-size:14px; font-weight:800; color:var(--primary-text);">${money(p.preco)}</div>
               <div style="font-size:12.5px; font-weight:600; margin:3px 0 8px;">${escHtml(p.nome)}</div>
-              <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="event.stopPropagation(); openProductDetail('${escHtml(p.id)}', true)">Ver item</button>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="event.stopPropagation(); openProductDetail('${escHtml(p.id)}', true)">Ver item</button>
+                <button type="button" class="fav-icon-btn active" aria-label="Remover dos favoritos" onclick="event.stopPropagation(); toggleProductFavorite('${escHtml(p.id)}')">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
             </div>
           `;
           pGrid.appendChild(card);
@@ -3563,12 +3889,12 @@
       });
     }
 
-    async function saveServiceProvider() {
-      const nome = document.getElementById("servName").value.trim();
-      const categoria = document.getElementById("servCategory").value;
-      const whatsapp = document.getElementById("servPhone").value.trim();
-      const bairro = document.getElementById("servNeighborhood").value.trim() || "Itamarati";
-      const descricao = document.getElementById("servDesc").value.trim();
+    async function registerServiceProvider() {
+      const nome = (document.getElementById("serviceProviderName")?.value || document.getElementById("servName")?.value || "").trim();
+      const categoria = document.getElementById("serviceProviderCategory")?.value || document.getElementById("servCategory")?.value || "Outros";
+      const whatsapp = (document.getElementById("serviceProviderPhone")?.value || document.getElementById("servPhone")?.value || "").trim();
+      const bairro = (document.getElementById("servNeighborhood")?.value || "Itamarati").trim();
+      const descricao = (document.getElementById("serviceProviderDescription")?.value || document.getElementById("servDesc")?.value || "").trim();
       if (!nome || !whatsapp) return triggerPush("Campos obrigatórios", "Informe seu nome e WhatsApp.");
 
       const payload = {
@@ -3587,10 +3913,14 @@
         serviceProvidersData.unshift({ id: `serv-${Date.now()}`, ...payload });
       }
       persistLocal("ic_service_providers", serviceProvidersData);
-      closeModal("modalServiceProvider");
+      if (document.getElementById("serviceProviderName")) document.getElementById("serviceProviderName").value = "";
+      if (document.getElementById("serviceProviderPhone")) document.getElementById("serviceProviderPhone").value = "";
+      if (document.getElementById("serviceProviderDescription")) document.getElementById("serviceProviderDescription").value = "";
       renderServiceProviders();
       triggerPush("Serviço publicado", "Seu perfil já aparece para os moradores de Itamarati.");
     }
+
+    const saveServiceProvider = registerServiceProvider;
 
     // =========================================================================
     // 10. MOBILITY: LEAFLET MAP, PILOT MAP, GEOCODING, OSRM & REALTIME RIDES
@@ -3605,12 +3935,97 @@
         maxZoom: 19,
         attribution: "© OpenStreetMap"
       }).addTo(mapInstance);
+      nearbyDriversLayer = L.layerGroup().addTo(mapInstance);
+      startNearbyDriversPolling();
 
       mapInstance.on("click", async e => {
         if (mapPickMode === "origin") setRidePoint("origin", e.latlng, "Embarque marcado no mapa");
         else setRidePoint("destination", e.latlng, "Destino marcado no mapa");
         await calculatePassengerRoute();
       });
+    }
+
+    function calculateMapDistanceKm(a, b) {
+      const rad = value => value * Math.PI / 180;
+      const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+
+    async function refreshNearbyDrivers() {
+      if (!SUPABASE_READY || !mapInstance || !nearbyDriversLayer || nearbyDriversFetchBusy) return;
+      nearbyDriversFetchBusy = true;
+      const status = document.getElementById("nearbyDriversStatus");
+      try {
+        const { data, error } = await sb.from("ic_mototaxi_locations")
+          .select("mototaxi_id,lat,lng,updated_at")
+          .order("updated_at", { ascending: false })
+          .limit(100);
+        if (error) throw error;
+
+        const cutoff = Date.now() - 120000; // posição precisa ter sido atualizada nos últimos 2 minutos
+        const base = passengerCoords || { lat: ITAMARATI_CENTER[0], lng: ITAMARATI_CENTER[1] };
+        const rows = (data || []).filter(row => {
+          const point = getValidMapPoint(row.lat, row.lng);
+          const updated = Date.parse(row.updated_at || "");
+          return point && row.mototaxi_id && row.mototaxi_id !== currentUser?.id &&
+            Number.isFinite(updated) && updated >= cutoff && calculateMapDistanceKm(base, point) <= 15;
+        });
+
+        const ids = [...new Set(rows.map(row => row.mototaxi_id))];
+        let profiles = new Map();
+        if (ids.length) {
+          const profileRes = await sb.from("perfis").select("id,nome,tipo_perfil").in("id", ids);
+          if (!profileRes.error) {
+            profiles = new Map((profileRes.data || []).map(profile => [String(profile.id), profile]));
+          }
+        }
+
+        nearbyDriversLayer.clearLayers();
+        let shown = 0;
+        rows.forEach(row => {
+          const profile = profiles.get(String(row.mototaxi_id));
+          if (profile?.tipo_perfil && profile.tipo_perfil !== "mototaxi") return;
+          const point = getValidMapPoint(row.lat, row.lng);
+          if (!point) return;
+          const marker = L.marker([point.lat, point.lng], {
+            icon: L.divIcon({
+              className: "",
+              html: '<div style="width:38px;height:38px;border-radius:50%;background:#168344;border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;font-size:20px;">🏍️</div>',
+              iconSize: [38, 38],
+              iconAnchor: [19, 19]
+            })
+          }).addTo(nearbyDriversLayer);
+          marker.bindPopup("<strong>Mototaxista online</strong><br><span>Última posição recebida recentemente</span>");
+          shown++;
+        });
+        if (status) status.textContent = shown
+          ? `${shown} mototaxista(s) online com GPS atualizado nas proximidades.`
+          : "Nenhum mototaxista online com GPS atualizado próximo neste momento.";
+      } catch (err) {
+        if (status) status.textContent = "Não foi possível carregar os motoristas próximos. Verifique a permissão de leitura da tabela de localização no Supabase.";
+        console.warn("Falha ao consultar mototaxistas próximos:", err?.message || err);
+      } finally {
+        nearbyDriversFetchBusy = false;
+      }
+    }
+
+    function startNearbyDriversPolling() {
+      refreshNearbyDrivers();
+      if (nearbyDriversPollTimer) return;
+      nearbyDriversPollTimer = setInterval(() => {
+        const mapView = document.getElementById("explore-mapa");
+        const motoPanel = document.getElementById("panel-mototaxi");
+        if (document.visibilityState !== "hidden" && mapView && mapView.style.display !== "none" &&
+            motoPanel && motoPanel.style.display !== "none") refreshNearbyDrivers();
+      }, 15000);
+    }
+
+    function stopNearbyDriversPolling() {
+      if (nearbyDriversPollTimer) {
+        clearInterval(nearbyDriversPollTimer);
+        nearbyDriversPollTimer = null;
+      }
     }
 
     // Ponto 2: Mapa dedicado do Piloto / Entregador
@@ -3674,20 +4089,21 @@
       }
 
       if (ride) {
-        const oLat = Number(ride.origem_lat), oLng = Number(ride.origem_lng);
-        const dLat = Number(ride.destino_lat), dLng = Number(ride.destino_lng);
-        if (Number.isFinite(oLat) && Number.isFinite(oLng)) {
-          driverPickupMarker = L.marker([oLat, oLng]).addTo(driverMapInstance).bindPopup(`Embarque: ${escHtml(ride.origem_texto)}`);
-          pts.push([oLat, oLng]);
+        const originPoint = getValidMapPoint(ride.origem_lat, ride.origem_lng);
+        const destinationPoint = getValidMapPoint(ride.destino_lat, ride.destino_lng);
+        if (originPoint) {
+          driverPickupMarker = L.marker([originPoint.lat, originPoint.lng]).addTo(driverMapInstance).bindPopup(`Embarque: ${escHtml(ride.origem_texto || "Local de embarque")}`);
+          pts.push([originPoint.lat, originPoint.lng]);
         }
-        if (Number.isFinite(dLat) && Number.isFinite(dLng)) {
-          driverDropoffMarker = L.marker([dLat, dLng]).addTo(driverMapInstance).bindPopup(`Destino: ${escHtml(ride.destino_texto)}`);
-          pts.push([dLat, dLng]);
+        if (destinationPoint) {
+          driverDropoffMarker = L.marker([destinationPoint.lat, destinationPoint.lng]).addTo(driverMapInstance).bindPopup(`Destino: ${escHtml(ride.destino_texto || "Destino")}`);
+          pts.push([destinationPoint.lat, destinationPoint.lng]);
         }
-        document.getElementById("driverMapHint").textContent = `Rota ativa: ${ride.origem_texto} → ${ride.destino_texto}`;
-        if (Number.isFinite(oLat) && Number.isFinite(dLat)) {
+        const hint = document.getElementById("driverMapHint");
+        if (hint) hint.textContent = `Rota ativa: ${ride.origem_texto || "Embarque"} → ${ride.destino_texto || "Destino"}`;
+        if (originPoint && destinationPoint) {
           try {
-            const route = await getRoute({ lat: oLat, lng: oLng }, { lat: dLat, lng: dLng });
+            const route = await getRoute(originPoint, destinationPoint);
             driverRouteLayer = L.geoJSON(route.geometry, { style: { color: "#168344", weight: 5, opacity: 0.9 } }).addTo(driverMapInstance);
           } catch {}
         }
@@ -3714,35 +4130,45 @@
     }
 
     function setMapPickMode(mode) {
-      mapPickMode = mode;
-      document.getElementById("mapPickOriginBtn").classList.toggle("selected", mode === "origin");
-      document.getElementById("mapPickDestBtn").classList.toggle("selected", mode === "destination");
+      mapPickMode = mode === "origin" ? "origin" : "destination";
+      document.getElementById("mapPickOriginBtn")?.classList.toggle("selected", mapPickMode === "origin");
+      document.getElementById("mapPickDestBtn")?.classList.toggle("selected", mapPickMode === "destination");
     }
 
     function setRidePoint(type, latlng, label) {
-      const lat = Number(latlng.lat), lng = Number(latlng.lng);
-      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+      const point = getValidMapPoint(latlng?.lat, latlng?.lng);
+      if (!point) return false;
+      if (!mapInstance) initMap();
+      if (!mapInstance || !window.L) {
+        triggerPush("Mapa indisponível", "Não foi possível inicializar o mapa. Recarregue o aplicativo e tente novamente.");
+        return false;
+      }
+      const ll = L.latLng(point.lat, point.lng);
       if (type === "origin") {
-        passengerCoords = { lat, lng };
-        document.getElementById("rideOrigin").value = label || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-        if (mapOriginMarker) mapOriginMarker.setLatLng(latlng);
-        else mapOriginMarker = L.marker(latlng).addTo(mapInstance).bindPopup("Embarque");
+        passengerCoords = point;
+        const input = document.getElementById("rideOrigin");
+        if (input) input.value = label || `${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}`;
+        if (mapOriginMarker) mapOriginMarker.setLatLng(ll);
+        else mapOriginMarker = L.marker(ll).addTo(mapInstance).bindPopup("Embarque");
       } else {
-        document.getElementById("rideDest").value = label || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-        if (mapDestMarker) mapDestMarker.setLatLng(latlng);
-        else mapDestMarker = L.marker(latlng).addTo(mapInstance).bindPopup("Destino");
+        const input = document.getElementById("rideDest");
+        if (input) input.value = label || `${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}`;
+        if (mapDestMarker) mapDestMarker.setLatLng(ll);
+        else mapDestMarker = L.marker(ll).addTo(mapInstance).bindPopup("Destino");
       }
       if (mapOriginMarker && mapDestMarker) {
         mapInstance.fitBounds(L.latLngBounds([mapOriginMarker.getLatLng(), mapDestMarker.getLatLng()]), { padding: [28, 28] });
       } else {
-        mapInstance?.setView(latlng, 16);
+        mapInstance.setView(ll, 16);
       }
+      refreshNearbyDrivers();
+      return true;
     }
 
     function clearRideMapPoints() {
-      if (mapOriginMarker) { mapInstance.removeLayer(mapOriginMarker); mapOriginMarker = null; }
-      if (mapDestMarker) { mapInstance.removeLayer(mapDestMarker); mapDestMarker = null; }
-      if (rideRouteLayer) { mapInstance.removeLayer(rideRouteLayer); rideRouteLayer = null; }
+      if (mapOriginMarker) { if (mapInstance) mapInstance.removeLayer(mapOriginMarker); mapOriginMarker = null; }
+      if (mapDestMarker) { if (mapInstance) mapInstance.removeLayer(mapDestMarker); mapDestMarker = null; }
+      if (rideRouteLayer) { if (mapInstance) mapInstance.removeLayer(rideRouteLayer); rideRouteLayer = null; }
       passengerCoords = null;
       lastRideRoute = null;
       document.getElementById("rideOrigin").value = "";
@@ -3750,19 +4176,37 @@
       document.getElementById("routeSummaryCard").style.display = "none";
     }
 
+    async function reverseGeocodeRideAddress(point) {
+      const data = await fetchJSONTimeout(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=pt-BR&lat=${encodeURIComponent(point.lat)}&lon=${encodeURIComponent(point.lng)}`);
+      const a = data?.address || {};
+      const street = [a.road, a.house_number].filter(Boolean).join(", ");
+      const area = a.suburb || a.neighbourhood || a.village || a.town || a.city || a.municipality;
+      return [street, area].filter(Boolean).join(" - ") || data?.name || "";
+    }
+
     function useMyLocationForOrigin() {
+      if (!window.isSecureContext) return triggerPush("GPS exige HTTPS", "Abra o aplicativo pelo endereço HTTPS para liberar a localização.");
       if (!navigator.geolocation) return triggerPush("GPS indisponível", "Seu navegador não suporta geolocalização.");
       navigator.geolocation.getCurrentPosition(async pos => {
-        const pt = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        setRidePoint("origin", pt, "Minha localização atual");
+        const point = getValidMapPoint(pos.coords.latitude, pos.coords.longitude);
+        if (!point) return triggerPush("GPS inválido", "O aparelho não retornou uma coordenada válida.");
+        setRidePoint("origin", point, "Obtendo endereço da sua localização...");
+        let label = `Minha localização (${point.lat.toFixed(5)}, ${point.lng.toFixed(5)})`;
+        try { label = await reverseGeocodeRideAddress(point) || label; } catch {}
+        setRidePoint("origin", point, label);
         await calculatePassengerRoute();
-      }, err => triggerPush("Localização não obtida", err.message || "Verifique a permissão de GPS."));
+      }, err => {
+        const message = err.code === 1 ? "Permita o acesso à localização nas configurações do navegador."
+          : err.code === 2 ? "O aparelho não conseguiu determinar sua posição. Verifique o GPS."
+          : err.code === 3 ? "A localização demorou demais. Tente novamente em local aberto."
+          : (err.message || "Verifique a permissão de GPS.");
+        triggerPush("Localização não obtida", message);
+      }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
     }
 
     async function geocodeRideAddress(q) {
       const query = q.toLowerCase().includes("itamarati") ? q : `${q}, Itamarati, Amazonas, Brasil`;
-      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&q=${encodeURIComponent(query)}`);
-      const data = await res.json();
+      const data = await fetchJSONTimeout(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&q=${encodeURIComponent(query)}`);
       if (!data.length) throw new Error("Endereço não localizado no mapa.");
       return { lat: Number(data[0].lat), lng: Number(data[0].lon), label: data[0].display_name.split(",")[0] };
     }
@@ -3781,8 +4225,10 @@
     }
 
     async function getRoute(from, to) {
-      const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${from.lng},${from.lat};${to.lng},${to.lat}?overview=full&geometries=geojson`);
-      const data = await res.json();
+      const a = getValidMapPoint(from?.lat, from?.lng);
+      const b = getValidMapPoint(to?.lat, to?.lng);
+      if (!a || !b) throw new Error("Coordenadas de origem ou destino inválidas.");
+      const data = await fetchJSONTimeout(`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`);
       if (data.code !== "Ok" || !data.routes?.length) throw new Error("Trajeto indisponível.");
       return data.routes[0];
     }
@@ -3820,6 +4266,7 @@
         return triggerPush("Entre na sua conta", "Faça cadastro rápido para solicitar um moto táxi.");
       }
 
+      if (activeRideId) return triggerPush("Corrida em andamento", "Você já tem uma corrida ativa. Cancele-a antes de pedir outra.");
       const btn = document.getElementById("requestRideBtn");
       btn.disabled = true;
       btn.textContent = "Chamando moto táxi...";
@@ -3828,9 +4275,19 @@
         if (!mapOriginMarker) { try { const g = await geocodeRideAddress(orig); setRidePoint("origin", g, orig); } catch {} }
         if (!mapDestMarker) { try { const g = await geocodeRideAddress(dest); setRidePoint("destination", g, dest); } catch {} }
 
-        const o = mapOriginMarker?.getLatLng() || { lat: ITAMARATI_CENTER[0], lng: ITAMARATI_CENTER[1] };
-        const d = mapDestMarker?.getLatLng() || { lat: -6.4420, lng: -67.4190 };
-        const oferta = offerRaw ? Number(offerRaw) : null;
+        if (!mapOriginMarker || !mapDestMarker) {
+          return triggerPush("Local não encontrado", "Não consegui localizar o embarque ou o destino. Toque no mapa para marcar os pontos.");
+        }
+        const o = mapOriginMarker.getLatLng();
+        const d = mapDestMarker.getLatLng();
+        let oferta = null;
+        if (offerRaw) {
+          oferta = Number(offerRaw.replace(/[^\d,.-]/g, "").replace(",", "."));
+          if (!Number.isFinite(oferta) || oferta <= 0 || oferta > 500) {
+            return triggerPush("Valor inválido", "Digite uma oferta entre R$ 1,00 e R$ 500,00 (ex.: 10,50).");
+          }
+          oferta = Math.round(oferta * 100) / 100;
+        }
         const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
 
         const basePayload = {
@@ -3846,7 +4303,7 @@
         };
 
         let res = await sb.from("ic_corridas").insert({ ...basePayload, expires_at: expiresAt }).select().single();
-        if (res.error) {
+        if (res.error && /expires_at/i.test(res.error.message || "")) {
           res = await sb.from("ic_corridas").insert(basePayload).select().single();
         }
         if (res.error || !res.data) throw res.error || new Error("Não foi possível registrar a solicitação.");
@@ -4050,27 +4507,76 @@
     // 11. 6-CARD REGISTRATION & AUTHENTICATION
     // =========================================================================
     function openOnboardingModal(mode = "register") {
-      switchOnboardingAuthMode(mode);
+      switchOnboardingMode(mode);
       openModal("modalOnboarding");
     }
 
-    function switchOnboardingAuthMode(mode) {
+    function switchOnboardingMode(mode) {
       const isReg = mode === "register";
-      document.getElementById("onboardingRegisterBlock").style.display = isReg ? "block" : "none";
-      document.getElementById("onboardingLoginBlock").style.display = isReg ? "none" : "block";
-      document.getElementById("tabRegBtn").className = isReg ? "btn btn-primary" : "btn btn-outline";
-      document.getElementById("tabLoginBtn").className = !isReg ? "btn btn-primary" : "btn btn-outline";
-      document.getElementById("onboardingModalTitle").textContent = isReg ? "Criar conta" : "Entrar na conta";
+      const stepRole = document.getElementById("onboardingStepRole");
+      const stepForm = document.getElementById("onboardingStepForm");
+      const stepLogin = document.getElementById("onboardingStepLogin");
+      const titleEl = document.getElementById("onboardingModalTitle");
+
+      if (stepRole) stepRole.style.display = isReg ? "block" : "none";
+      if (stepForm) stepForm.style.display = "none";
+      if (stepLogin) stepLogin.style.display = isReg ? "none" : "block";
+      if (titleEl) {
+        titleEl.textContent = isReg
+          ? "Como você deseja utilizar o Itamarati Conecta?"
+          : "Entrar na sua conta";
+      }
     }
 
-    function selectOnboardingRole(key, cardEl) {
+    const switchOnboardingAuthMode = switchOnboardingMode;
+
+    function selectOnboardingRole(key, labelOrEl) {
       selectedOnboardingRoleKey = key;
-      document.querySelectorAll(".role-card").forEach(c => c.classList.remove("selected"));
-      cardEl?.classList.add("selected");
+
+      document.querySelectorAll(".role-select-card").forEach(c => c.classList.remove("selected"));
+      if (labelOrEl && typeof labelOrEl === "object" && labelOrEl.classList) {
+        labelOrEl.classList.add("selected");
+      }
+
+      const roleTitles = {
+        mototaxi: "Sou moto táxi",
+        entregador: "Quero trabalhar com entregas",
+        prestador: "Quero prestar serviços",
+        shopping: "Tenho uma loja ou comércio",
+        loja: "Tenho um restaurante ou vendo alimentos",
+        fastfood: "Tenho um restaurante ou vendo alimentos",
+        cliente: "Sou passageiro ou cliente"
+      };
+
+      const labelText = typeof labelOrEl === "string"
+        ? labelOrEl
+        : (roleTitles[key] || "Cliente");
+
+      const pill = document.getElementById("selectedRolePill");
+      if (pill) pill.textContent = `Perfil: ${labelText}`;
+
+      const extraBox = document.getElementById("regExtraFields");
+      if (extraBox) {
+        if (["mototaxi", "entregador", "prestador", "loja", "shopping"].includes(key)) {
+          extraBox.innerHTML = `
+            <label class="field-label">Telefone / WhatsApp</label>
+            <input class="input-field" type="tel" id="authPhone" placeholder="(97) 99999-9999" autocomplete="tel" />
+          `;
+        } else {
+          extraBox.innerHTML = "";
+        }
+      }
+
+      const stepRole = document.getElementById("onboardingStepRole");
+      const stepForm = document.getElementById("onboardingStepForm");
+      const titleEl = document.getElementById("onboardingModalTitle");
+      if (stepRole) stepRole.style.display = "none";
+      if (stepForm) stepForm.style.display = "block";
+      if (titleEl) titleEl.textContent = "Concluir cadastro";
     }
 
     function mapOnboardingRole(key) {
-      if (key === "fastfood") return { tipo_perfil: "fastfood", tipo_entregador: null };
+      if (key === "loja" || key === "fastfood") return { tipo_perfil: "loja", tipo_entregador: null };
       if (key === "shopping") return { tipo_perfil: "shopping", tipo_entregador: null };
       if (key === "mototaxi") return { tipo_perfil: "mototaxi", tipo_entregador: null };
       if (key === "entregador") return { tipo_perfil: "entregador", tipo_entregador: "ambos" };
@@ -4079,54 +4585,76 @@
     }
 
     async function handleSignUp() {
-      const nome = document.getElementById("regName").value.trim();
-      const email = document.getElementById("regEmail").value.trim();
-      const password = document.getElementById("regPassword").value;
-      if (!nome || !email || password.length < 6) {
-        return triggerPush("Dados incompletos", "Preencha nome, e-mail válido e senha com no mínimo 6 caracteres.");
+      const nome = document.getElementById("authName")?.value.trim() || "";
+      const email = document.getElementById("authEmail")?.value.trim() || "";
+      const password = document.getElementById("authPass")?.value || "";
+      const telefone = document.getElementById("authPhone")?.value.trim() || "";
+
+      if (!nome || !email || password.length < 8) {
+        return triggerPush("Dados incompletos", "Preencha nome, e-mail válido e senha com no mínimo 8 caracteres.");
       }
-      const mapped = mapOnboardingRole(selectedOnboardingRoleKey);
-      const btn = document.getElementById("regSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "Criando conta...";
+      if (!document.getElementById("authTerms")?.checked) {
+        return triggerPush("Aceite os termos", "Marque que leu os Termos de Uso e a Política de Privacidade.");
+      }
+
+      const mapped = mapOnboardingRole(selectedOnboardingRoleKey || "cliente");
+      const btn = document.getElementById("authSignUpBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Criando conta...";
+      }
 
       try {
         const { data, error } = await sb.auth.signUp({
           email,
           password,
-          options: { data: { nome, tipo_perfil: mapped.tipo_perfil } }
+          options: { data: { nome, telefone, tipo_perfil: mapped.tipo_perfil } }
         });
         if (error) throw error;
         if (!data?.user) throw new Error("Não foi possível concluir o cadastro.");
 
-        await sb.from("perfis").upsert({
+        if (!data.session) {
+          switchOnboardingMode("login");
+          return triggerPush("Confirme seu e-mail", `Enviamos um link de confirmação para ${email}. Depois de confirmar, entre na sua conta.`);
+        }
+
+        const upRes = await sb.from("perfis").upsert({
           id: data.user.id,
           nome,
+          telefone: telefone || null,
           tipo_perfil: mapped.tipo_perfil,
           tipo_entregador: mapped.tipo_entregador
         });
+        if (upRes.error) console.warn("Perfil não salvo:", upRes.error.message);
 
         await syncAuthenticatedUser(data.user);
         updateUserUI();
         closeModal("modalOnboarding");
-        if (mapped.tipo_perfil === "prestador") openModal("modalServiceProvider");
+        if (mapped.tipo_perfil === "prestador") openExploreSub("servicos");
         triggerPush("Conta criada", `Bem-vindo(a), ${nome}!`);
       } catch (err) {
         triggerPush("Erro no cadastro", err?.message || "Tente novamente.");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Concluir Cadastro";
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Concluir Cadastro";
+        }
       }
     }
 
     async function handleLogin() {
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      if (!email || !password) return triggerPush("Informe e-mail e senha", "Preencha os campos para entrar.");
+      const email = document.getElementById("loginEmail")?.value.trim() || "";
+      const password = document.getElementById("loginPass")?.value || "";
 
-      const btn = document.getElementById("loginSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "Entrando...";
+      if (!email || !password) {
+        return triggerPush("Informe e-mail e senha", "Preencha os campos para entrar.");
+      }
+
+      const btn = document.getElementById("authLoginBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Entrando...";
+      }
 
       try {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
@@ -4140,18 +4668,24 @@
       } catch (err) {
         triggerPush("Falha no login", err?.message || "E-mail ou senha incorretos.");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Entrar";
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Entrar no Aplicativo";
+        }
       }
     }
 
-    async function sendPasswordReset() {
-      const email = document.getElementById("loginEmail").value.trim();
-      if (!email) return triggerPush("Digite seu e-mail", "Informe o e-mail cadastrado para receber o link de redefinição.");
+    async function handleResetPassword() {
+      const email = document.getElementById("loginEmail")?.value.trim() || "";
+      if (!email) {
+        return triggerPush("Digite seu e-mail", "Informe o e-mail cadastrado para receber o link de redefinição.");
+      }
       const { error } = await sb.auth.resetPasswordForEmail(email);
       if (error) return triggerPush("Erro ao enviar", error.message);
       triggerPush("E-mail enviado", "Confira sua caixa de entrada para redefinir a senha.");
     }
+
+    const sendPasswordReset = handleResetPassword;
 
     async function logoutUser() {
       stopDriverLocationSharing();
@@ -4168,6 +4702,8 @@
       renderAllViews();
       triggerPush("Conta desconectada", "Você saiu com segurança.");
     }
+
+    const handleLogout = logoutUser;
 
     function openAccountEditModal() {
       if (currentUser.id === "demo-user") return openOnboardingModal("login");
@@ -4189,8 +4725,26 @@
       triggerPush("Perfil atualizado", "Seus dados foram salvos.");
     }
 
+    async function deleteMyAccount() {
+      if (currentUser.id === "demo-user" || !SUPABASE_READY) return;
+      if (!confirm("Excluir sua conta e seus dados? Esta ação não pode ser desfeita.")) return;
+      if (!confirm("Tem certeza? Pedidos e histórico vinculados à sua conta serão removidos.")) return;
+      try {
+        const { error } = await sb.rpc("ic_delete_my_account");
+        if (error) throw error;
+        closeModal("modalPerfil");
+        await logoutUser();
+        triggerPush("Conta excluída", "Seus dados foram removidos.");
+      } catch (err) {
+        triggerPush("Não foi possível excluir", err?.message || "Tente novamente ou fale com o suporte.");
+      }
+    }
+
     async function registerCourier(tipo) {
       if (currentUser.id === "demo-user") return openOnboardingModal("register");
+      if (adminVerified || ["loja", "fastfood", "shopping", "mototaxi", "prestador"].includes(currentUser.tipo_perfil)) {
+        return triggerPush("Troca não permitida", "Sua conta já possui outro perfil. Use outro e-mail para atuar como entregador.");
+      }
       const { error } = await sb.from("perfis").update({ tipo_perfil: "entregador", tipo_entregador: tipo }).eq("id", currentUser.id);
       if (error) return triggerPush("Erro", error.message);
       currentUser.tipo_perfil = "entregador";
@@ -4244,7 +4798,7 @@
       if (!sel) return;
       const isShop = currentUser?.tipo_perfil === "shopping";
       sel.replaceChildren();
-      (isShop ? SHOP_CAT_NAMES : ["Lanches", "Restaurantes", "Mercados", "Bebidas"]).forEach(c => sel.appendChild(new Option(c, c)));
+      (isShop ? SHOP_CAT_NAMES : FOOD_CAT_NAMES).forEach(c => sel.appendChild(new Option(c, c)));
       const mine = getMyStore();
       if (mine) {
         document.getElementById("storeNameInput").value = mine.nome || "";
@@ -4257,25 +4811,49 @@
       }
     }
 
+    async function compressImage(file, maxSide = 1280, quality = 0.82) {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bmp.width * scale);
+      canvas.height = Math.round(bmp.height * scale);
+      canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      if (bmp.close) bmp.close();
+      return await new Promise((resolve, reject) =>
+        canvas.toBlob(b => b ? resolve(b) : reject(new Error("Falha ao processar a imagem.")), "image/jpeg", quality));
+    }
+
     async function handleImageUpload(input, tipo) {
       const file = input.files?.[0];
       if (!file) return;
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        input.value = "";
+        return triggerPush("Formato inválido", "Envie uma imagem JPG, PNG ou WebP.");
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        input.value = "";
+        return triggerPush("Imagem muito grande", "Escolha uma foto de até 15 MB.");
+      }
       const previewId = tipo === "cover" ? "previewCover" : tipo === "logo" ? "previewLogo" : "previewProd";
       const preview = document.getElementById(previewId);
       preview.src = URL.createObjectURL(file);
       preview.style.display = "block";
 
       if (currentUser.id === "demo-user" || !SUPABASE_READY) return;
-      const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-      const path = `${currentUser.id}/${tipo}-${Date.now()}.${ext}`;
-      const { error } = await sb.storage.from("imagens-lojas").upload(path, file, { contentType: file.type });
-      if (error) return triggerPush("Erro no envio da foto", error.message);
-      const { data } = sb.storage.from("imagens-lojas").getPublicUrl(path);
-      if (data?.publicUrl) {
-        if (tipo === "cover") uploadedCoverUrl = data.publicUrl;
-        if (tipo === "logo") uploadedLogoUrl = data.publicUrl;
-        if (tipo === "produto") uploadedProdUrl = data.publicUrl;
-        triggerPush("Imagem salva", "Foto enviada com sucesso.");
+      try {
+        const blob = await compressImage(file);
+        const path = `${currentUser.id}/${tipo}-${Date.now()}.jpg`;
+        const { error } = await sb.storage.from("imagens-lojas").upload(path, blob, { contentType: "image/jpeg" });
+        if (error) throw error;
+        const { data } = sb.storage.from("imagens-lojas").getPublicUrl(path);
+        if (data?.publicUrl) {
+          if (tipo === "cover") uploadedCoverUrl = data.publicUrl;
+          if (tipo === "logo") uploadedLogoUrl = data.publicUrl;
+          if (tipo === "produto") uploadedProdUrl = data.publicUrl;
+          triggerPush("Imagem salva", "Foto enviada com sucesso.");
+        }
+      } catch (err) {
+        triggerPush("Erro no envio da foto", err?.message || "Tente novamente.");
       }
     }
 
@@ -4342,6 +4920,8 @@ ${window.location.href}`;
       const preco_original = Number(document.getElementById("prodOldPriceInput").value || 0) || null;
       const descricao = document.getElementById("prodDescInput")?.value.trim() || "";
       if (!nome || preco <= 0) return triggerPush("Dados inválidos", "Informe nome e preço válido.");
+      if (preco_original && preco_original <= preco) return triggerPush("Preço antigo inválido", "O preço antigo precisa ser maior que o preço atual.");
+      if (editingProductId) return saveProductEdit({ nome, preco, preco_original, descricao });
 
       const baseProd = {
         estabelecimento_id: mine.id,
@@ -4361,15 +4941,55 @@ ${window.location.href}`;
       const savedProd = { ...res.data, descricao: res.data.descricao || descricao };
       productsData.unshift(savedProd);
 
-      document.getElementById("prodNameInput").value = "";
-      document.getElementById("prodPriceInput").value = "";
-      document.getElementById("prodOldPriceInput").value = "";
-      if (document.getElementById("prodDescInput")) document.getElementById("prodDescInput").value = "";
-      document.getElementById("previewProd").style.display = "none";
-      uploadedProdUrl = "";
+      resetProductForm();
       renderAllViews();
       renderMerchantProducts();
       triggerPush("Item adicionado", `${nome} entrou no catálogo.`);
+    }
+
+    let editingProductId = null;
+
+    function resetProductForm() {
+      editingProductId = null;
+      ["prodNameInput", "prodPriceInput", "prodOldPriceInput", "prodDescInput"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+      const pv = document.getElementById("previewProd"); if (pv) pv.style.display = "none";
+      uploadedProdUrl = "";
+      document.getElementById("prodSaveBtn").textContent = "Adicionar ao Catálogo";
+      document.getElementById("prodCancelBtn").style.display = "none";
+    }
+
+    function editMerchantProduct(id) {
+      const myIds = new Set(getMyStores().map(s => String(s.id)));
+      const p = productsData.find(x => String(x.id) === String(id) && myIds.has(String(x.estabelecimento_id)));
+      if (!p) return;
+      editingProductId = p.id;
+      document.getElementById("prodNameInput").value = p.nome || "";
+      document.getElementById("prodPriceInput").value = p.preco ?? "";
+      document.getElementById("prodOldPriceInput").value = p.preco_original ?? "";
+      document.getElementById("prodDescInput").value = p.descricao || "";
+      const pv = document.getElementById("previewProd");
+      if (pv && p.foto_url) { pv.src = safeImageUrl(p.foto_url, DEFAULT_PROD_IMG); pv.style.display = "block"; }
+      uploadedProdUrl = "";
+      document.getElementById("prodSaveBtn").textContent = "Salvar alterações";
+      document.getElementById("prodCancelBtn").style.display = "block";
+      document.getElementById("prodNameInput").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function cancelProductEdit() { resetProductForm(); }
+
+    async function saveProductEdit(v) {
+      const p = productsData.find(x => String(x.id) === String(editingProductId));
+      const myIds = getMyStores().map(s => s.id);
+      if (!p || !myIds.map(String).includes(String(p.estabelecimento_id))) return resetProductForm();
+      const patch = { nome: v.nome, preco: v.preco, preco_original: v.preco_original, foto_url: uploadedProdUrl || p.foto_url || "" };
+      let res = await sb.from("produtos").update({ ...patch, descricao: v.descricao }).eq("id", p.id).in("estabelecimento_id", myIds).select().single();
+      if (res.error) res = await sb.from("produtos").update(patch).eq("id", p.id).in("estabelecimento_id", myIds).select().single();
+      if (res.error || !res.data) return triggerPush("Erro ao salvar", res.error?.message || "Tente novamente.");
+      Object.assign(p, res.data, { descricao: res.data.descricao ?? v.descricao });
+      resetProductForm();
+      renderAllViews();
+      renderMerchantProducts();
+      triggerPush("Item atualizado", `${v.nome} foi salvo.`);
     }
 
     function renderMerchantProducts() {
@@ -4394,7 +5014,10 @@ ${window.location.href}`;
               <span style="font-size:12px; color:var(--primary-text); font-weight:700;">${money(p.preco)}</span>
             </div>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" onclick="deleteMerchantProduct('${escHtml(p.id)}')">Excluir</button>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="editMerchantProduct('${escHtml(p.id)}')">Editar</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="deleteMerchantProduct('${escHtml(p.id)}')">Excluir</button>
+          </div>
         `;
         container.appendChild(card);
       });
@@ -4402,6 +5025,7 @@ ${window.location.href}`;
 
     async function deleteMerchantProduct(prodId) {
       if (!prodId) return;
+      if (!confirm("Excluir este item do catálogo?")) return;
       if (SUPABASE_READY && !String(prodId).startsWith("p-")) {
         const { error } = await sb.from("produtos").delete().eq("id", prodId);
         if (error) return triggerPush("Erro ao excluir", error.message);
@@ -4419,12 +5043,8 @@ ${window.location.href}`;
 
       if (fetchFresh && SUPABASE_READY) {
         try {
-          const { data, error } = await sb.from("pedidos").select("*").order("created_at", { ascending: false });
-          if (!error && Array.isArray(data)) {
-            const remoteIds = new Set(data.map(p => String(p.id)));
-            const localOnly = safeReadJSON("ic_orders_local", []).filter(o => !remoteIds.has(String(o.id)));
-            ordersData = [...data, ...localOnly];
-          }
+          const data = await fetchMyOrders();
+          if (data) ordersData = data;
         } catch {}
       }
 
@@ -4447,7 +5067,7 @@ ${window.location.href}`;
               acceptLabel: "📋 VER PEDIDO AGORA",
               onAccept: () => {
                 switchNav("perfil");
-                document.getElementById("partnerWorkspaceContent").style.display = "block";
+                switchNav("parceiro");
                 switchMerchantTab("pedidos");
                 setMerchantOrderFilter("active");
               }
@@ -4505,7 +5125,6 @@ ${window.location.href}`;
       }
       const ord = ordersData.find(o => String(o.id) === String(orderId));
       if (ord) ord.status = status;
-      persistLocal("ic_orders_local", ordersData);
       await renderMerchantOrders(false);
       triggerPush(
         status === "entregue" ? "Pedido concluído" : "Status atualizado",
@@ -4577,23 +5196,91 @@ ${window.location.href}`;
       }
     }
 
-    function startDriverLocationSharing() {
-      if (!navigator.geolocation || driverLocationWatchId !== null) return;
-      driverLocationWatchId = navigator.geolocation.watchPosition(async pos => {
-        driverCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy };
-        document.getElementById("driverGpsStatus").textContent = `GPS ativo (${Math.round(pos.coords.accuracy)} m)`;
-        document.getElementById("driverLocationBtn").style.display = "none";
-        document.getElementById("driverLocationStopBtn").style.display = "inline-flex";
-        refreshDriverMapView();
-        await sb.from("ic_mototaxi_locations").upsert({
+    async function publishDriverLocation() {
+      if (driverLocationPublishBusy || !driverCoords || currentUser?.tipo_perfil !== "mototaxi" || !SUPABASE_READY) return;
+      if (Date.now() - lastLocationUpload < 5000) return;
+      driverLocationPublishBusy = true;
+      lastLocationUpload = Date.now();
+      try {
+        const { error } = await sb.from("ic_mototaxi_locations").upsert({
           mototaxi_id: currentUser.id, lat: driverCoords.lat, lng: driverCoords.lng, accuracy: driverCoords.accuracy, updated_at: new Date().toISOString()
         });
-      }, () => {}, { enableHighAccuracy: true, maximumAge: 4000, timeout: 20000 });
+        const status = document.getElementById("driverGpsStatus");
+        if (error) {
+          if (status) status.textContent = `GPS ligado, mas a posição não foi publicada: ${error.message}`;
+        } else if (status) {
+          status.textContent = `GPS compartilhado • precisão de ${Math.round(driverCoords.accuracy || 0)} m`;
+        }
+      } catch (err) {
+        const status = document.getElementById("driverGpsStatus");
+        if (status) status.textContent = `Falha ao publicar GPS: ${err?.message || "erro de conexão"}`;
+      } finally {
+        driverLocationPublishBusy = false;
+      }
+    }
+
+    function startDriverLocationSharing() {
+      if (!window.isSecureContext) return triggerPush("GPS exige HTTPS", "Publique o aplicativo em HTTPS para permitir o compartilhamento da localização.");
+      if (!navigator.geolocation) return triggerPush("GPS indisponível", "Este navegador não oferece geolocalização.");
+      if (driverLocationWatchId !== null) return;
+      const status = document.getElementById("driverGpsStatus");
+      if (status) status.textContent = "Solicitando permissão de localização...";
+      try {
+        driverLocationWatchId = navigator.geolocation.watchPosition(async pos => {
+          const point = getValidMapPoint(pos.coords.latitude, pos.coords.longitude);
+          if (!point) {
+            if (status) status.textContent = "GPS retornou coordenadas inválidas.";
+            return;
+          }
+          driverCoords = { ...point, accuracy: pos.coords.accuracy };
+          if (status) status.textContent = `GPS ativo (${Math.round(pos.coords.accuracy)} m)`;
+          const startBtn = document.getElementById("driverLocationBtn");
+          const stopBtn = document.getElementById("driverLocationStopBtn");
+          if (startBtn) startBtn.style.display = "none";
+          if (stopBtn) stopBtn.style.display = "inline-flex";
+          refreshDriverMapView();
+
+          // A tabela atual é específica de mototáxi. Não publica entregadores nela para não marcá-los como moto táxi.
+          if (currentUser?.tipo_perfil !== "mototaxi") {
+            if (status) status.textContent = "GPS ativo neste aparelho. O rastreamento público de entregadores precisa de uma tabela própria.";
+            return;
+          }
+          if (!SUPABASE_READY) {
+            if (status) status.textContent = "GPS ativo, mas sem conexão com o Supabase para compartilhar a posição.";
+            return;
+          }
+          await publishDriverLocation();
+          // Mantém updated_at recente mesmo quando o motorista está parado e o GPS não dispara outro evento.
+          if (!driverLocationHeartbeatTimer) {
+            driverLocationHeartbeatTimer = setInterval(() => publishDriverLocation(), 30000);
+          }
+        }, err => {
+          driverLocationWatchId = null;
+          const startBtn = document.getElementById("driverLocationBtn");
+          const stopBtn = document.getElementById("driverLocationStopBtn");
+          if (startBtn) startBtn.style.display = "inline-flex";
+          if (stopBtn) stopBtn.style.display = "none";
+          const message = err.code === 1 ? "Permissão de localização negada. Libere o GPS nas configurações do navegador."
+            : err.code === 2 ? "O aparelho não conseguiu determinar a localização. Verifique o GPS."
+            : err.code === 3 ? "O GPS demorou demais para responder. Tente novamente."
+            : (err.message || "Não foi possível obter a localização.");
+          if (status) status.textContent = message;
+          triggerPush("Falha no GPS", message);
+        }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 20000 });
+      } catch (err) {
+        driverLocationWatchId = null;
+        if (status) status.textContent = err?.message || "Não foi possível iniciar o GPS.";
+        triggerPush("Falha no GPS", err?.message || "Não foi possível iniciar o GPS.");
+      }
     }
 
     function stopDriverLocationSharing() {
       if (driverLocationWatchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(driverLocationWatchId);
       driverLocationWatchId = null;
+      if (driverLocationHeartbeatTimer) {
+        clearInterval(driverLocationHeartbeatTimer);
+        driverLocationHeartbeatTimer = null;
+      }
       driverCoords = null;
       document.getElementById("driverLocationBtn").style.display = "inline-flex";
       document.getElementById("driverLocationStopBtn").style.display = "none";
@@ -4987,7 +5674,7 @@ ${window.location.href}`;
 
     async function toggleStoreApproval(id) {
       const s = storesData.find(x => String(x.id) === String(id));
-      if (!s || String(s.id).startsWith("loja-")) return;
+      if (!s) return;
       const next = !s.aprovada;
       const { error } = await sb.from("estabelecimentos").update({ aprovada: next }).eq("id", s.id);
       if (error) return triggerPush("Erro", error.message);
@@ -5099,6 +5786,29 @@ ${window.location.href}`;
         } else localStorage.removeItem("ic_active_package");
       }
     }
+
+    function invalidateRidePointFromInput(type) {
+      if (type === "origin" && mapOriginMarker) {
+        if (mapInstance) mapInstance.removeLayer(mapOriginMarker);
+        mapOriginMarker = null;
+        passengerCoords = null;
+      }
+      if (type === "destination" && mapDestMarker) {
+        if (mapInstance) mapInstance.removeLayer(mapDestMarker);
+        mapDestMarker = null;
+      }
+      if (rideRouteLayer) {
+        if (mapInstance) mapInstance.removeLayer(rideRouteLayer);
+        rideRouteLayer = null;
+      }
+      lastRideRoute = null;
+      const summary = document.getElementById("routeSummaryCard");
+      if (summary) summary.style.display = "none";
+    }
+
+    // Evita solicitar a corrida com coordenadas antigas depois de editar o texto do endereço manualmente.
+    document.getElementById("rideOrigin")?.addEventListener("input", () => invalidateRidePointFromInput("origin"));
+    document.getElementById("rideDest")?.addEventListener("input", () => invalidateRidePointFromInput("destination"));
 
     if (window.isSecureContext && "serviceWorker" in navigator) {
       window.addEventListener("load", () => {
