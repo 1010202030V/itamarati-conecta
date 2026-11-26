@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#168344" />
-  <meta name="ic-build" content="IC-SUPERAPP-2026.11.23-R3" />
+  <meta name="ic-build" content="IC-SUPERAPP-2026.11.26-R5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="application-name" content="Itamarati Conecta" />
@@ -1266,48 +1266,57 @@
         max-height: 86vh;
       }
     }
-    /* ===== Parceiro / Comida estilo 99 / Comércio estilo AliExpress ===== */
-    .f99-pills,.f99-row,.ax-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
-    .f99-pill{flex-shrink:0;background:rgba(255,212,0,.18);border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;border:0;color:inherit}
-    .f99-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 4px;margin:10px 0 12px}
-    .f99-cat{background:none;border:0;text-align:center;font-size:11.5px;font-weight:600;color:inherit;padding:0}
-    .f99-cat i{display:flex;width:54px;height:54px;margin:0 auto 4px;border-radius:50%;background:rgba(255,212,0,.2);align-items:center;justify-content:center;font-style:normal;font-size:26px}
-    .f99-cat.on i{outline:3px solid #ffd400}
-    .f99-banner{border-radius:16px;padding:16px;background:linear-gradient(100deg,#ffd400,#ffe566);color:#111;font-weight:900;font-size:19px;line-height:1.15;margin-bottom:6px}
-    .f99-banner small{display:block;font-size:12px;font-weight:600;margin-top:4px}
-    .f99-h{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px}
-    .f99-h h3{font-size:19px;font-weight:900}.f99-h span{font-size:12.5px;color:var(--muted)}
-    .f99-card{flex:0 0 150px;cursor:pointer}.f99-card.big{flex-basis:220px}
-    .f99-img{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:rgba(128,128,128,.15)}
-    .f99-card.big .f99-img{aspect-ratio:1.35}
+    /* ===== Vitrines premium (tema do app) ===== */
+    .f99-pills,.f99-row,.ax-row,.bn-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px;margin:0 -2px;scroll-snap-type:x proximity}
+    .f99-pill{flex-shrink:0;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13px;color:var(--text);box-shadow:var(--shadow-sm)}
+    .f99-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 4px;margin:12px 0 14px}
+    .f99-cat{background:none;border:0;text-align:center;font-size:11px;min-width:0;font-weight:600;color:var(--text);padding:0}
+    .f99-cat i{display:flex;width:56px;height:56px;margin:0 auto 5px;border-radius:50%;background:var(--primary-soft);align-items:center;justify-content:center;font-style:normal;font-size:26px;border:2px solid transparent;transition:.15s}
+    .f99-cat.on{color:var(--primary-text);font-weight:800}.f99-cat.on i{border-color:var(--primary);box-shadow:var(--shadow-lg)}
+    .bn-slide{flex:0 0 88%;scroll-snap-align:center;position:relative;min-height:150px;border-radius:var(--radius-lg);overflow:hidden;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,.25),transparent 42%),linear-gradient(120deg,var(--primary-dark),var(--primary));color:#fff;box-shadow:0 4px 10px rgba(23,35,27,.14);display:flex;align-items:flex-end}
+    .bn-slide.solo{flex-basis:100%}.bn-slide[onclick]{cursor:pointer}
+    .bn-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .bn-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,.04) 72%)}
+    .bn-txt{position:relative;z-index:1;padding:16px}.bn-txt b{display:block;font-size:20px;font-weight:900;line-height:1.15}.bn-txt span{font-size:12.5px;opacity:.92}
+    .f99-h,.ax-h{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px;gap:8px}
+    .f99-h h3,.ax-h h3{font-size:19px;font-weight:800;letter-spacing:-.2px}.f99-h span{font-size:12.5px;color:var(--muted)}
+    .f99-card{flex:0 0 152px;cursor:pointer}.f99-card.big{flex-basis:230px}
+    .f99-img{position:relative;aspect-ratio:1;border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-alt);box-shadow:0 4px 10px rgba(23,35,27,.1)}
+    .f99-card.big .f99-img{aspect-ratio:1.4}
     .f99-img img{width:100%;height:100%;object-fit:cover}
-    .f99-off{position:absolute;left:6px;bottom:6px;background:#1db954;color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:8px}
-    .f99-plus{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:12px;background:#ffd400;border:0;font-size:22px;font-weight:900;color:#111}
-    .f99-img .f99-logo{position:absolute;left:8px;top:8px;width:34px;height:34px;border-radius:50%;border:2px solid #fff;object-fit:cover}
-    .f99-t{font-weight:800;font-size:14.5px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .f99-m{font-size:12.5px;color:var(--muted)}.f99-m b{color:#1db954}
-    .f99-old{text-decoration:line-through;color:var(--muted);font-size:11.5px;margin-left:4px;font-weight:600}
-    .f99-brand{flex:0 0 78px;text-align:center;cursor:pointer}
-    .f99-brand img{width:78px;height:78px;border-radius:20px;object-fit:cover;background:#111}
-    .f99-brand span{display:inline-block;margin-top:4px;background:#e6f8ec;color:#138a43;font-weight:800;font-size:11px;padding:2px 8px;border-radius:8px}
-    .ax-h{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px;gap:8px}
-    .ax-h h3{font-size:21px;font-weight:900}
-    .ax-pill{background:#ffe9ed;color:#e60023;font-weight:800;font-size:12px;padding:5px 11px;border-radius:999px;white-space:nowrap}
-    .ax-card{flex:0 0 148px;cursor:pointer}
-    .ax-img{aspect-ratio:1;border-radius:8px;overflow:hidden;background:rgba(128,128,128,.15)}
-    .ax-img img{width:100%;height:100%;object-fit:cover}
-    .ax-price{font-size:20px;font-weight:900;margin-top:6px;color:#e60023}
-    .ax-old{font-size:12.5px;color:var(--muted);text-decoration:line-through;font-weight:600;margin-left:4px}
-    .ax-off{display:inline-block;background:#e60023;color:#fff;font-weight:800;font-size:13px;padding:3px 8px;margin-top:4px}
-    .ax-tag{display:inline-block;background:#ffe9ed;color:#e60023;font-weight:700;font-size:12px;padding:4px 8px;border-radius:6px;margin-top:6px}
+    .f99-off{position:absolute;left:8px;bottom:8px;background:var(--primary);color:#fff;font-weight:800;font-size:11.5px;padding:4px 9px;border-radius:8px}
+    .f99-plus{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:12px;background:var(--primary);border:0;font-size:22px;font-weight:700;color:#fff;box-shadow:var(--shadow-md)}
+    .f99-img .f99-logo{position:absolute;left:10px;top:10px;width:36px;height:36px;border-radius:50%;border:2px solid var(--surface);object-fit:cover}
+    .f99-t{font-weight:700;font-size:14.5px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .f99-m{font-size:12.5px;color:var(--muted);margin-top:2px}.f99-m b{color:var(--primary-text)}
+    .f99-old,.ax-old{text-decoration:line-through;color:var(--muted);font-size:11.5px;margin-left:5px;font-weight:600}
+    .f99-brand{flex:0 0 80px;text-align:center;cursor:pointer}
+    .f99-brand img{width:80px;height:80px;border-radius:22px;object-fit:cover;background:var(--surface-alt);box-shadow:0 4px 10px rgba(23,35,27,.1)}
+    .f99-brand span{display:inline-block;margin-top:6px;background:var(--primary-soft);color:var(--primary-text);font-weight:800;font-size:11px;padding:3px 9px;border-radius:8px}
+    .ax-pill{background:var(--primary-soft);color:var(--primary-text);font-weight:700;font-size:12px;padding:5px 11px;border-radius:999px;white-space:nowrap}
+    .ax-card{flex:0 0 150px;cursor:pointer}
+    .ax-img{aspect-ratio:1;border-radius:var(--radius-lg);overflow:hidden;background:var(--surface-alt);box-shadow:0 4px 10px rgba(23,35,27,.1)}.ax-img img{width:100%;height:100%;object-fit:cover}
+    .ax-price{font-size:17px;font-weight:800;margin-top:8px;color:var(--text)}
+    .ax-off{display:inline-block;background:var(--primary);color:#fff;font-weight:800;font-size:11.5px;padding:3px 8px;border-radius:7px}
+    .ax-tag{display:inline-block;background:var(--primary-soft);color:var(--primary-text);font-weight:700;font-size:11.5px;padding:3px 8px;border-radius:7px}
     .ax-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
-    .ax-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-    .ax-box{border-top:1px solid rgba(128,128,128,.25);padding-top:8px}.ax-box h4{font-size:17px;font-weight:900}
-    .ax-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-    .ax-mini div{font-size:12px;font-weight:800;color:#e60023;cursor:pointer}
-    .ax-mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
-    .pt-hero{border-radius:18px;padding:18px;background:linear-gradient(120deg,#ffd400,#ff9f1a);color:#111;margin-bottom:12px}
-    .pt-hero h2{font-size:22px;font-weight:900}.pt-hero ul{margin:8px 0 0 18px;font-size:13.5px;line-height:1.6}
+    .products-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .prod-card{border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-md)}
+    .prod-card-body{padding:10px 12px 12px}
+    .pt-hero{border-radius:var(--radius-lg);padding:20px;background:linear-gradient(120deg,var(--primary-dark),var(--primary));color:#fff;margin-bottom:14px;box-shadow:var(--shadow-lg)}
+    .pt-hero h2{font-size:22px;font-weight:900}.pt-hero ul{margin:8px 0 0 18px;font-size:13.5px;line-height:1.7}
+    .rv-box{margin:4px 0 18px}
+    .rv-sum{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;box-shadow:var(--shadow-sm)}
+    .rv-avg{font-size:34px;font-weight:900;line-height:1;color:var(--text)}
+    .rv-stars{color:#f5a623;letter-spacing:1px;font-size:15px}
+    .rv-form{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px}
+    .rv-pick{display:flex;gap:4px;margin:6px 0 10px}
+    .rv-star{background:none;border:0;font-size:32px;line-height:1;color:var(--border);padding:0 2px}
+    .rv-star.on{color:#f5a623}
+    .rv-text{width:100%;min-height:76px;border:1px solid var(--border);border-radius:var(--radius-md);padding:10px;font:inherit;font-size:14px;background:var(--surface-alt);color:var(--text);resize:vertical;margin-bottom:10px}
+    .rv-item{padding:12px 0;border-bottom:1px solid var(--border)}.rv-item:last-child{border:0}
+    .rv-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .loc-map{height:230px;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);margin-top:6px}
   </style>
 </head>
 <body>
@@ -1497,14 +1506,10 @@
       <div id="explore-comercio" style="display:none;">
         <div class="chips-row" id="shopCategoryChips"></div>
         <div id="shopHeroBox"></div>
-        <div class="sec-head" style="margin-top:6px;">
-          <h3>Lojas da Cidade</h3>
-        </div>
-        <div id="shopStoresContainer"></div>
-        <div class="sec-head">
-          <h3>Produtos em Destaque</h3>
-        </div>
+        <div class="ax-h"><h3>Produtos para você</h3></div>
         <div id="shopProductsGrid" class="products-grid"></div>
+        <div class="ax-h"><h3>Lojas da cidade</h3></div>
+        <div id="shopStoresContainer"></div>
       </div>
 
       <!-- SUB 2C: PRESTADORES DE SERVIÇOS -->
@@ -1586,7 +1591,6 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="clearRideMapPoints()">Limpar pontos</button>
             </div>
             <div id="map"></div>
-            <div class="status-line"><span class="dot-online"></span><span id="nearbyDriversStatus">Os mototaxistas online próximos aparecerão aqui quando compartilharem o GPS.</span></div>
             <div id="routeSummaryCard" class="route-pill-box">
               <strong style="font-size:13.5px; display:block;" id="routeSummaryTitle">Trajeto estimado</strong>
               <span style="font-size:12px;" id="routeSummaryText"></span>
@@ -1830,6 +1834,11 @@
                   </div>
                 </div>
 
+                <label class="field-label">Localização no mapa</label>
+                <div id="storeLocMap" class="loc-map"></div>
+                <button type="button" class="btn btn-soft btn-sm btn-full" style="margin-top:8px;" onclick="useMyLocationForPicker('store')">📍 Estou no local — usar minha localização</button>
+                <div id="storeLocText" class="ax-meta" style="margin-bottom:8px;">Toque no mapa para marcar onde fica o seu negócio.</div>
+
                 <label class="field-label">Foto de capa</label>
                 <label class="upload-box" for="storeCoverFile">Escolher foto de capa</label>
                 <input type="file" id="storeCoverFile" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'cover')" />
@@ -2043,6 +2052,9 @@
         <h3>Catálogo e Cardápio</h3>
       </div>
       <div id="modalStoreProductsGrid" class="products-grid"></div>
+
+      <div class="sec-head"><h3>Avaliações</h3></div>
+      <div id="storeReviewsBox" class="rv-box"></div>
     </div>
 
     <div class="bag-bar">
@@ -2269,11 +2281,30 @@
   <div id="modalAdmin" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3>Aprovações Administrativas</h3>
+        <h3>Painel do Administrador</h3>
         <button type="button" class="icon-btn" onclick="closeModal('modalAdmin')" aria-label="Fechar">
           <span style="font-size:17px; font-weight:800; line-height:1;">✕</span>
         </button>
       </div>
+      <div class="card">
+        <h3 style="font-size:15px; margin-bottom:6px;">Banners das vitrines</h3>
+        <label class="field-label">Onde aparece</label>
+        <select class="input-field" id="bnLocal"><option value="alimentacao">Restaurantes (Alimentação)</option><option value="comercio">Comércio</option></select>
+        <label class="field-label">Título</label>
+        <input class="input-field" id="bnTitle" maxlength="60" placeholder="Ex: Frete grátis no fim de semana" />
+        <label class="field-label">Subtítulo</label>
+        <input class="input-field" id="bnSub" maxlength="90" placeholder="Ex: Em lojas selecionadas" />
+        <label class="field-label">Ao tocar, abrir a loja (opcional)</label>
+        <select class="input-field" id="bnStore"></select>
+        <label class="field-label">Imagem do banner</label>
+        <label class="upload-box" for="bnImgFile">Escolher imagem (ideal 1280×600)</label>
+        <input type="file" id="bnImgFile" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'banner')" />
+        <img id="previewBanner" class="upload-preview" alt="Prévia do banner" />
+        <button type="button" id="bnSaveBtn" class="btn btn-primary btn-full" onclick="saveBanner()">Adicionar banner</button>
+        <button type="button" id="bnCancelBtn" class="btn btn-outline btn-full" style="display:none;" onclick="resetBannerForm()">Cancelar edição</button>
+      </div>
+      <div id="adminBannersList"></div>
+      <div class="sec-head"><h3>Aprovação de lojas</h3></div>
       <div id="adminStoresList"></div>
     </div>
   </div>
@@ -2337,6 +2368,8 @@
         <strong style="font-size:12px; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:4px;">Descrição</strong>
         <p id="prodDetailDesc" style="font-size:13.5px; line-height:1.5; color:var(--text);">Sem descrição adicional.</p>
       </div>
+      <strong style="font-size:14px; display:block; margin-bottom:6px;">Avaliações do produto</strong>
+      <div id="prodReviewsBox" class="rv-box"></div>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px;">
         <div class="qty-stepper">
           <button type="button" onclick="adjustProdDetailQty(-1)">−</button>
@@ -2427,14 +2460,6 @@
     const DEFAULT_PROD_IMG = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&q=80";
     const ITAMARATI_CENTER = [-6.4408, -68.2414]; // Itamarati-AM (IBGE)
 
-    function getValidMapPoint(latValue, lngValue) {
-      if (latValue === null || latValue === undefined || latValue === "" ||
-          lngValue === null || lngValue === undefined || lngValue === "") return null;
-      const lat = Number(latValue), lng = Number(lngValue);
-      if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-      return { lat, lng };
-    }
-
     async function fetchJSONTimeout(url, ms = 8000) {
       const ctl = new AbortController();
       const timer = setTimeout(() => ctl.abort(), ms);
@@ -2502,9 +2527,6 @@
     let lastRideRoute = null;
     let mapPickMode = "destination";
     let passengerCoords = null;
-    let nearbyDriversLayer = null;
-    let nearbyDriversPollTimer = null;
-    let nearbyDriversFetchBusy = false;
 
     // Pilot Map (Ponto 2) & City Stores Map (Ponto 10)
     let driverMapInstance = null;
@@ -2518,8 +2540,6 @@
 
     let driverCoords = null;
     let driverLocationWatchId = null;
-    let driverLocationHeartbeatTimer = null;
-    let driverLocationPublishBusy = false;
     let isDriverOnline = false;
     let lastEtaUpdate = 0;
     let lastLocationUpload = 0;
@@ -2807,6 +2827,17 @@
         ]);
         if (!lojasRes.error && Array.isArray(lojasRes.data)) storesData = lojasRes.data;
         if (!prodsRes.error && Array.isArray(prodsRes.data)) productsData = prodsRes.data;
+        try {
+          const bn = await sb.from("ic_banners").select("*").order("ordem", { ascending: true });
+          if (!bn.error && Array.isArray(bn.data)) bannersData = bn.data;
+        } catch {}
+        try {
+          const rv = await sb.from("ic_avaliacoes").select("alvo_tipo,alvo_id,nota").limit(5000);
+          if (!rv.error && Array.isArray(rv.data)) {
+            Object.keys(ratingStats).forEach(k => delete ratingStats[k]);
+            rv.data.forEach(r => { const k = `${r.alvo_tipo}:${r.alvo_id}`; const s = ratingStats[k] || (ratingStats[k] = { sum: 0, count: 0 }); s.sum += Number(r.nota) || 0; s.count++; });
+          }
+        } catch {}
         const myOrders = await fetchMyOrders();
         if (myOrders) {
           ordersData = myOrders;
@@ -2866,9 +2897,7 @@
       });
       if (sub === "mapa") {
         initMap();
-        const motoPanel = document.getElementById("panel-mototaxi");
-        if (motoPanel && motoPanel.style.display !== "none") startNearbyDriversPolling();
-        setTimeout(() => { mapInstance?.invalidateSize(true); cityStoresMapInstance?.invalidateSize(true); refreshNearbyDrivers(); }, 200);
+        setTimeout(() => { mapInstance?.invalidateSize(true); cityStoresMapInstance?.invalidateSize(true); }, 200);
       }
     }
 
@@ -2903,16 +2932,12 @@
       if (bPkg) bPkg.className = isPkg ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
 
       if (isStores) {
-        stopNearbyDriversPolling();
         initCityStoresMap();
         renderCityStoresMarkers();
         setTimeout(() => cityStoresMapInstance?.invalidateSize(true), 220);
       } else if (isMoto) {
         initMap();
-        startNearbyDriversPolling();
-        setTimeout(() => { mapInstance?.invalidateSize(true); refreshNearbyDrivers(); }, 220);
-      } else {
-        stopNearbyDriversPolling();
+        setTimeout(() => mapInstance?.invalidateSize(true), 220);
       }
     }
 
@@ -3139,12 +3164,17 @@
           <input class="input-field" id="ptPhone" type="tel" maxlength="20" placeholder="(97) 99999-9999" value="${escHtml(currentUser.telefone || "")}" />
           <label class="field-label">Endereço (rua e bairro)</label>
           <input class="input-field" id="ptAddr" maxlength="160" placeholder="Rua, número e bairro" />
+          <label class="field-label">Localização no mapa *</label>
+          <div id="ptLocMap" class="loc-map"></div>
+          <button type="button" class="btn btn-soft btn-sm btn-full" style="margin-top:8px;" onclick="useMyLocationForPicker('pt')">📍 Estou no local — usar minha localização</button>
+          <div id="ptLocText" class="ax-meta" style="margin-bottom:8px;">Toque no mapa para marcar onde fica o seu negócio.</div>
           <label class="field-label">Taxa de entrega (R$)</label>
           <input class="input-field" id="ptFee" type="number" step="0.5" min="0" value="4" />
           <button type="button" id="ptSubmit" class="btn btn-primary btn-full" onclick="registerPartner()">Enviar cadastro</button>
           <p style="font-size:12px; color:var(--muted); margin-top:8px;">Depois do envio, seu negócio passa por aprovação. Você já pode cadastrar os produtos.</p>
         </div>`;
         partnerTypeChange();
+        setTimeout(() => mountLocPicker("pt", "ptLocMap"), 150);
       }
     }
 
@@ -3156,6 +3186,7 @@
       if (nome.length < 3) return triggerPush("Nome obrigatório", "Digite o nome do seu negócio.");
       if (tel.replace(/\D/g, "").length < 10) return triggerPush("WhatsApp inválido", "Informe o WhatsApp com DDD.");
       if (end.length < 5) return triggerPush("Endereço obrigatório", "Informe a rua e o bairro do negócio.");
+      if (locPick.pt?.lat == null) return triggerPush("Marque no mapa", "Toque no mapa para marcar onde fica o seu negócio.");
       const fee = Math.max(0, Number(g("ptFee") || 0));
       const btn = document.getElementById("ptSubmit");
       btn.disabled = true; btn.textContent = "Enviando...";
@@ -3166,8 +3197,10 @@
         persistLocal("ic_user", currentUser);
         const base = { dono_id: currentUser.id, nome, categoria: cat, taxa_entrega: fee, pedido_minimo: 15, pedido_minimo_frete_gratis: 50,
           capa_url: "", logo_url: "", tempo_entrega: "30-45 min", avaliacao: 5.0, aberto: true, aprovada: false };
-        let res = await sb.from("estabelecimentos").insert({ ...base, telefone: tel, endereco: end }).select().single();
-        if (res.error) res = await sb.from("estabelecimentos").insert(base).select().single();
+        const loc = locPick.pt;
+        const attempts = [{ ...base, telefone: tel, endereco: end, latitude: loc.lat, longitude: loc.lng }, { ...base, latitude: loc.lat, longitude: loc.lng }, { ...base, telefone: tel, endereco: end }, base];
+        let res = { error: true };
+        for (const body of attempts) { res = await sb.from("estabelecimentos").insert(body).select().single(); if (!res.error) break; }
         activeMerchantTab = "produtos";
         if (res.error || !res.data) {
           updateUserUI();
@@ -3236,6 +3269,115 @@
     const FOOD_GRID = [["Pizza","🍕"],["Lanches","🍔"],["Japonesa","🍣"],["Doces e bolos","🍰"],["Restaurantes","🍛"],["Mercados","🛒"],["Bebidas","🥤"],["Açaí","🍇"],["Grátis","🛵","Entrega grátis"],["Todos","⭐"]];
     const discPct = p => (Number(p.preco_original) > Number(p.preco) && Number(p.preco) > 0) ? Math.round((1 - Number(p.preco) / Number(p.preco_original)) * 100) : 0;
     const feeHtml = s => Number(s.taxa_entrega || 0) === 0 ? "<b>Grátis</b>" : money(s.taxa_entrega);
+    // ===================== AVALIAÇÕES (estrelas + comentários) =====================
+    const ratingStats = {};
+    const reviewDraft = {};
+    const ratingAvg = (tipo, id) => { const s = ratingStats[`${tipo}:${id}`]; return s && s.count ? s.sum / s.count : 0; };
+    const ratingText = (tipo, id) => { const s = ratingStats[`${tipo}:${id}`]; return s && s.count ? `★ ${(s.sum / s.count).toFixed(1)} (${s.count})` : "Novo"; };
+    const starsStr = n => "★".repeat(Math.round(n)) + "☆".repeat(5 - Math.round(n));
+    const reviewBoxId = tipo => tipo === "loja" ? "storeReviewsBox" : "prodReviewsBox";
+
+    function reviewTargetStore(tipo, id) {
+      if (tipo === "loja") return storesData.find(s => String(s.id) === String(id));
+      const p = productsData.find(x => String(x.id) === String(id));
+      return p ? storesData.find(s => String(s.id) === String(p.estabelecimento_id)) : null;
+    }
+
+    async function loadReviews(tipo, id) {
+      const box = document.getElementById(reviewBoxId(tipo));
+      if (!box) return;
+      box.innerHTML = `<div class="ax-meta">Carregando avaliações...</div>`;
+      let list = [];
+      if (SUPABASE_READY) {
+        const { data, error } = await sb.from("ic_avaliacoes").select("*").eq("alvo_tipo", tipo).eq("alvo_id", String(id)).order("created_at", { ascending: false }).limit(50);
+        if (error) { box.innerHTML = `<div class="ax-meta">Avaliações indisponíveis no momento.</div>`; return; }
+        list = data || [];
+        if (list.length < 50) ratingStats[`${tipo}:${id}`] = { sum: list.reduce((a, r) => a + Number(r.nota || 0), 0), count: list.length };
+      }
+      renderReviews(tipo, id, list);
+    }
+
+    function renderReviews(tipo, id, list) {
+      const box = document.getElementById(reviewBoxId(tipo));
+      if (!box) return;
+      const key = `${tipo}:${id}`;
+      const guest = currentUser.id === "demo-user";
+      const mine = guest ? null : list.find(r => String(r.usuario_id) === String(currentUser.id));
+      const owner = reviewTargetStore(tipo, id);
+      const isOwner = !guest && owner && String(owner.dono_id || "") === String(currentUser.id);
+      if (reviewDraft[key] === undefined) reviewDraft[key] = mine?.nota || 0;
+      const avg = list.length ? list.reduce((a, r) => a + Number(r.nota || 0), 0) / list.length : 0;
+      const sid = escHtml(String(id));
+
+      let html = list.length
+        ? `<div class="rv-sum"><div class="rv-avg">${avg.toFixed(1)}</div><div><div class="rv-stars">${starsStr(avg)}</div><div class="ax-meta">${list.length} ${list.length === 1 ? "avaliação" : "avaliações"}</div></div></div>`
+        : `<div class="rv-sum"><div><strong>Ainda sem avaliações</strong><div class="ax-meta">Seja o primeiro a avaliar.</div></div></div>`;
+
+      if (guest) {
+        html += `<button type="button" class="btn btn-outline btn-full" style="margin-top:12px;" onclick="openOnboardingModal('login')">Entre para avaliar</button>`;
+      } else if (isOwner) {
+        html += `<div class="ax-meta" style="margin-top:10px;">Você não pode avaliar o seu próprio negócio.</div>`;
+      } else {
+        html += `<div class="rv-form"><strong style="font-size:14px;">${mine ? "Sua avaliação" : "Deixe sua avaliação"}</strong>
+          <div class="rv-pick">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rv-star ${n <= reviewDraft[key] ? "on" : ""}" data-n="${n}" onclick="pickReviewStar('${tipo}', '${sid}', ${n})" aria-label="${n} estrelas">★</button>`).join("")}</div>
+          <textarea class="rv-text" maxlength="400" placeholder="Conte como foi (opcional)">${escHtml(mine?.comentario || "")}</textarea>
+          <button type="button" class="btn btn-primary btn-full" onclick="submitReview('${tipo}', '${sid}')">${mine ? "Atualizar avaliação" : "Enviar avaliação"}</button></div>`;
+      }
+
+      if (list.length) {
+        html += `<div style="margin-top:8px;">` + list.map(r => {
+          const canDel = !guest && (String(r.usuario_id) === String(currentUser.id) || isCurrentUserAdmin());
+          const date = r.created_at ? new Date(r.created_at).toLocaleDateString("pt-BR") : "";
+          return `<div class="rv-item"><div class="rv-head"><div><strong style="font-size:13.5px;">${escHtml(r.usuario_nome || "Cliente")}</strong> <span class="rv-stars" style="font-size:12px;">${starsStr(Number(r.nota) || 0)}</span></div>
+            <span class="ax-meta">${escHtml(date)}${canDel ? ` • <a href="#" style="color:var(--danger);" onclick="deleteReview('${tipo}', '${sid}', '${escHtml(r.id)}'); return false;">Excluir</a>` : ""}</span></div>
+            ${r.comentario ? `<p style="font-size:13.5px; line-height:1.45; margin-top:4px;">${escHtml(r.comentario)}</p>` : ""}</div>`;
+        }).join("") + `</div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function pickReviewStar(tipo, id, n) {
+      reviewDraft[`${tipo}:${id}`] = n;
+      document.getElementById(reviewBoxId(tipo))?.querySelectorAll(".rv-star").forEach(b => b.classList.toggle("on", Number(b.dataset.n) <= n));
+    }
+
+    function refreshRatingsUI() {
+      if (activeStore) document.getElementById("modalStoreRating").textContent = ratingText("loja", activeStore.id);
+      renderAllViews();
+    }
+
+    async function submitReview(tipo, id) {
+      if (currentUser.id === "demo-user") return openOnboardingModal("login");
+      const key = `${tipo}:${id}`;
+      const nota = reviewDraft[key] || 0;
+      if (nota < 1 || nota > 5) return triggerPush("Escolha as estrelas", "Toque nas estrelas para dar sua nota.");
+      const comentario = (document.getElementById(reviewBoxId(tipo))?.querySelector(".rv-text")?.value || "").trim().slice(0, 400);
+      const nome = (currentUser.nome || "Cliente").trim().split(/\s+/)[0];
+      const { error } = await sb.from("ic_avaliacoes").upsert(
+        { alvo_tipo: tipo, alvo_id: String(id), usuario_id: currentUser.id, usuario_nome: nome, nota, comentario },
+        { onConflict: "usuario_id,alvo_tipo,alvo_id" });
+      if (error) return triggerPush("Erro ao enviar avaliação", /ic_avaliacoes|relation|does not exist/i.test(error.message || "") ? "Crie a tabela de avaliações (veja o LEIA-ME)." : error.message);
+      triggerPush("Obrigado!", "Sua avaliação foi publicada.");
+      await loadReviews(tipo, id);
+      refreshRatingsUI();
+    }
+
+    async function deleteReview(tipo, id, reviewId) {
+      if (!confirm("Excluir esta avaliação?")) return;
+      const { error } = await sb.from("ic_avaliacoes").delete().eq("id", reviewId);
+      if (error) return triggerPush("Erro ao excluir", error.message);
+      delete reviewDraft[`${tipo}:${id}`];
+      await loadReviews(tipo, id);
+      refreshRatingsUI();
+    }
+
+    let bannersData = [];
+    function bannerStrip(local) {
+      const list = bannersData.filter(b => b.local === local && b.ativo !== false);
+      const defs = { alimentacao: ["Peça mais, pague menos", "Os melhores restaurantes de Itamarati"], comercio: ["Compre no comércio local", "Moda, casa, eletrônicos e muito mais"] };
+      const items = list.length ? list : [{ titulo: defs[local][0], subtitulo: defs[local][1] }];
+      return `<div class="bn-row">` + items.map(b => `<div class="bn-slide ${items.length === 1 ? "solo" : ""}" ${b.loja_id ? `onclick="openStoreById('${escHtml(b.loja_id)}')"` : ""}>${b.imagem_url ? `<img loading="lazy" src="${safeImageUrl(b.imagem_url)}" alt="" />` : ""}<div class="bn-txt"><b>${escHtml(b.titulo || "")}</b><span>${escHtml(b.subtitulo || "")}</span></div></div>`).join("") + `</div>`;
+    }
     function setFoodCat(cat) { activeFoodCat = cat; renderFoodStores(); }
 
     function foodStoreCard(s, off) {
@@ -3263,7 +3405,7 @@
       const maxOff = deals.length ? discPct(deals[0]) : 0;
       let html = head;
       if (!globalSearchQuery) {
-        html += `<div class="f99-banner">Peça mais, pague menos<small>Ofertas dos restaurantes de Itamarati</small></div>`;
+        html += bannerStrip("alimentacao");
         if (deals.length) {
           html += `<div class="f99-h"><h3>Até ${maxOff}% off</h3><span>Clique e peça</span></div><div class="f99-row">` + deals.map(p => {
             const st = storesData.find(x => String(x.id) === String(p.estabelecimento_id)) || {};
@@ -3273,8 +3415,8 @@
         }
         const fast = list.filter(s => parseInt((String(s.tempo_entrega || "").match(/\d+/) || [99])[0], 10) <= 30);
         if (fast.length) html += `<div class="f99-h"><h3>Pra Já</h3><span>Seu pedido em até 30 min</span></div><div class="f99-row">${fast.slice(0, 10).map(s => foodStoreCard(s, storeOff(s.id))).join("")}</div>`;
-        const brands = list.filter(s => s.logo_url).sort((a, b) => Number(b.avaliacao || 0) - Number(a.avaliacao || 0)).slice(0, 8);
-        if (brands.length) html += `<div class="f99-h"><h3>Marcas famosas</h3></div><div class="f99-row">${brands.map(s => `<div class="f99-brand" onclick="openStoreById('${escHtml(s.id)}')"><img loading="lazy" src="${safeImageUrl(s.logo_url)}" alt="${escHtml(s.nome)}" /><br><span>${storeOff(s.id) ? `Até ${storeOff(s.id)}%` : `★ ${Number(s.avaliacao || 5).toFixed(1)}`}</span></div>`).join("")}</div>`;
+        const brands = list.filter(s => s.logo_url).sort((a, b) => ratingAvg("loja", b.id) - ratingAvg("loja", a.id)).slice(0, 8);
+        if (brands.length) html += `<div class="f99-h"><h3>Marcas famosas</h3></div><div class="f99-row">${brands.map(s => `<div class="f99-brand" onclick="openStoreById('${escHtml(s.id)}')"><img loading="lazy" src="${safeImageUrl(s.logo_url)}" alt="${escHtml(s.nome)}" /><br><span>${storeOff(s.id) ? `Até ${storeOff(s.id)}%` : `${ratingText("loja", s.id)}`}</span></div>`).join("")}</div>`;
         html += `<div class="f99-h"><h3>Últimas lojas</h3></div><div class="f99-row">${list.slice(0, 10).map(s => foodStoreCard(s, 0).replace("f99-card big", "f99-card")).join("")}</div>`;
         html += `<div class="f99-h"><h3>Todas as lojas</h3></div>`;
       }
@@ -3318,22 +3460,19 @@
 
       const hero = document.getElementById("shopHeroBox");
       if (hero) {
-        hero.innerHTML = "";
-        const withOff = shopProdsAll => shopProdsAll.filter(discPct).sort((a, b) => discPct(b) - discPct(a)).slice(0, 10);
         const ids0 = new Set(shopStores.map(s => String(s.id)));
         const all0 = productsData.filter(p => ids0.has(String(p.estabelecimento_id)));
-        const deals = withOff(all0);
-        let h = "";
+        const deals = all0.filter(discPct).sort((a, b) => discPct(b) - discPct(a)).slice(0, 10);
+        let h = globalSearchQuery ? "" : bannerStrip("comercio");
         if (!globalSearchQuery && deals.length) {
-          h += `<div class="ax-h"><h3>SuperOfertas</h3><span class="ax-pill">🔥 até ${discPct(deals[0])}% off por tempo limitado</span></div><div class="ax-row">` + deals.map(p =>
+          h += `<div class="ax-h"><h3>Ofertas da semana</h3><span class="ax-pill">até ${discPct(deals[0])}% off</span></div><div class="ax-row">` + deals.map(p =>
             `<div class="ax-card" onclick="openProductDetail('${escHtml(p.id)}', true)"><div class="ax-img"><img loading="lazy" src="${safeImageUrl(p.foto_url, DEFAULT_PROD_IMG)}" alt="${escHtml(p.nome)}" /></div>
-             <div class="ax-price" style="color:inherit;">${money(p.preco)}</div><span class="ax-off">${discPct(p)}% OFF</span></div>`).join("") + `</div>`;
+             <div class="ax-price">${money(p.preco)}<span class="ax-old">${money(p.preco_original)}</span></div><span class="ax-off">-${discPct(p)}%</span></div>`).join("") + `</div>`;
         }
-        if (!globalSearchQuery && shopStores.length) {
-          const top = [...shopStores].sort((a, b) => Number(b.avaliacao || 0) - Number(a.avaliacao || 0)).slice(0, 4);
-          const cheap = [...all0].sort((a, b) => Number(a.preco) - Number(b.preco)).slice(0, 4);
-          h += `<div class="ax-two"><div class="ax-box"><h4>Top Lojas</h4><span class="ax-pill">Cupons exclusivos</span><div class="ax-mini">${top.map(s => `<div onclick="openStoreById('${escHtml(s.id)}')"><img loading="lazy" src="${safeImageUrl(s.logo_url || s.capa_url)}" alt="${escHtml(s.nome)}" /></div>`).join("")}</div></div>
-            <div class="ax-box"><h4>Melhor Preço</h4><span class="ax-pill">Menores preços</span><div class="ax-mini">${cheap.map(p => `<div onclick="openProductDetail('${escHtml(p.id)}', true)"><img loading="lazy" src="${safeImageUrl(p.foto_url, DEFAULT_PROD_IMG)}" alt="${escHtml(p.nome)}" />${money(p.preco)}</div>`).join("")}</div></div></div>`;
+        const feat = shopStores.filter(s => s.logo_url || s.capa_url).sort((a, b) => ratingAvg("loja", b.id) - ratingAvg("loja", a.id)).slice(0, 8);
+        if (!globalSearchQuery && feat.length) {
+          h += `<div class="ax-h"><h3>Lojas em destaque</h3></div><div class="f99-row">` + feat.map(s =>
+            `<div class="f99-brand" onclick="openStoreById('${escHtml(s.id)}')"><img loading="lazy" src="${safeImageUrl(s.logo_url || s.capa_url)}" alt="${escHtml(s.nome)}" /><br><span>${ratingText("loja", s.id)}</span></div>`).join("") + `</div>`;
         }
         hero.innerHTML = h;
       }
@@ -3355,7 +3494,7 @@
             <div class="prod-card-body">
               <div class="ax-price" style="margin-top:0;">${money(p.preco)}${d ? `<span class="ax-old">${money(p.preco_original)}</span>` : ""}</div>
               <div style="font-size:12.5px; font-weight:600; margin:3px 0;">${escHtml(p.nome)}</div>
-              <div class="ax-meta">★ ${Number(st.avaliacao || 5).toFixed(1)} • ${escHtml(st.nome || "")}</div>
+              <div class="ax-meta">${ratingText("produto", p.id)} • ${escHtml(st.nome || "")}</div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
                 <div>${d ? `<span class="ax-off">${d}% OFF</span>` : Number(st.taxa_entrega || 0) === 0 ? `<span class="ax-tag">Entrega grátis</span>` : `<span class="ax-tag">Oferta da loja</span>`}</div>
                 <button type="button" class="fav-icon-btn ${fav ? "active" : ""}" onclick="event.stopPropagation(); toggleProductFavorite('${escHtml(p.id)}')" aria-label="Favoritar">${fav ? "♥" : "♡"}</button>
@@ -3386,9 +3525,13 @@
       renderCityStoresMarkers();
     }
 
-    function getStoreCoordinates(store) {
-      // Nunca inventa posição para uma loja: sem latitude/longitude reais, ela fica apenas na lista.
-      return getValidMapPoint(store?.lat ?? store?.latitude, store?.lng ?? store?.longitude);
+    function getStoreCoordinates(store, index) {
+      const lat = Number(store.lat || store.latitude);
+      const lng = Number(store.lng || store.longitude);
+      if (Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) > 0.1) {
+        return { lat, lng };
+      }
+      return null;
     }
 
     function renderCityStoresMarkers() {
@@ -3411,19 +3554,16 @@
       }
 
       const bounds = [];
-      let storesWithoutCoords = 0;
-      visibleStores.forEach(s => {
-        const pt = getStoreCoordinates(s);
-        if (listContainer) listContainer.appendChild(createStoreCardElement(s));
-        if (!pt) { storesWithoutCoords++; return; }
-
+      visibleStores.forEach((s, idx) => {
+        const pt = getStoreCoordinates(s, idx);
+        if (!pt) { if (listContainer) listContainer.appendChild(createStoreCardElement(s)); return; }
         bounds.push([pt.lat, pt.lng]);
         const isShop = isShoppingStore(s);
         const emoji = isShop ? "🛍️" : "🍔";
         const statusLabel = s.aberto === false ? "Fechado" : "Aberto agora";
         const pinIcon = L.divIcon({
           className: "",
-          html: `<div style="background:${s.aberto === false ? "#64748B" : "#168344"}; color:#fff; border:2px solid #fff; border-radius:999px; padding:4px 9px; font-size:12px; font-weight:800; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.25);">${emoji} ${escHtml(String(s.nome || "Loja").slice(0, 16))}</div>`,
+          html: `<div style="background:${s.aberto === false ? "#64748B" : "#168344"}; color:#fff; border:2px solid #fff; border-radius:999px; padding:4px 9px; font-size:12px; font-weight:800; white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,0.25);">${emoji} ${escHtml(s.nome.slice(0, 16))}</div>`,
           iconSize: [120, 30],
           iconAnchor: [60, 15]
         });
@@ -3436,20 +3576,16 @@
             <button type="button" onclick="openStoreById('${escHtml(s.id)}')" style="margin-top:8px; width:100%; background:#168344; color:#fff; border:none; border-radius:8px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer;">Ver Loja / Cardápio</button>
           </div>
         `);
+
+        if (listContainer) {
+          listContainer.appendChild(createStoreCardElement(s));
+        }
       });
 
       if (bounds.length > 1) {
         cityStoresMapInstance.fitBounds(L.latLngBounds(bounds), { padding: [32, 32], maxZoom: 16 });
       } else if (bounds.length === 1) {
         cityStoresMapInstance.setView(bounds[0], 16);
-      } else {
-        cityStoresMapInstance.setView(ITAMARATI_CENTER, 15);
-      }
-      if (storesWithoutCoords && listContainer) {
-        const note = document.createElement("div");
-        note.className = "status-line";
-        note.textContent = `${storesWithoutCoords} estabelecimento(s) ainda não têm localização GPS cadastrada e, por isso, não aparecem como marcador.`;
-        listContainer.appendChild(note);
       }
     }
 
@@ -3480,7 +3616,8 @@
       document.getElementById("modalStoreLogo").src = safeImageUrl(store.logo_url);
       document.getElementById("modalStoreName").textContent = store.nome;
       document.getElementById("modalStoreMeta").textContent = `Pedido mínimo ${money(store.pedido_minimo || 15)} • ${store.tempo_entrega || "Entrega local"}`;
-      document.getElementById("modalStoreRating").textContent = `${store.avaliacao || "4.9"} ★`;
+      document.getElementById("modalStoreRating").textContent = ratingText("loja", store.id);
+      loadReviews("loja", store.id);
       document.getElementById("modalStoreFeeText").textContent = store.aberto === false ? "Fechado agora" : Number(store.taxa_entrega || 0) === 0 ? "Entrega Grátis" : `Entrega ${money(store.taxa_entrega)}`;
       document.getElementById("couponFreeShipText").textContent = `Frete grátis acima de ${money(store.pedido_minimo_frete_gratis || 50)}`;
 
@@ -3563,6 +3700,7 @@
       document.getElementById("prodDetailDesc").textContent = String(p.descricao || "").trim()
         || "Produto disponível no estabelecimento local de Itamarati. Selecione a quantidade desejada para adicionar à sua sacola.";
       document.getElementById("prodDetailQty").textContent = "1";
+      loadReviews("produto", p.id);
 
       const addBtn = document.getElementById("prodDetailAddBtn");
       if (store?.aberto === false) {
@@ -3935,97 +4073,12 @@
         maxZoom: 19,
         attribution: "© OpenStreetMap"
       }).addTo(mapInstance);
-      nearbyDriversLayer = L.layerGroup().addTo(mapInstance);
-      startNearbyDriversPolling();
 
       mapInstance.on("click", async e => {
         if (mapPickMode === "origin") setRidePoint("origin", e.latlng, "Embarque marcado no mapa");
         else setRidePoint("destination", e.latlng, "Destino marcado no mapa");
         await calculatePassengerRoute();
       });
-    }
-
-    function calculateMapDistanceKm(a, b) {
-      const rad = value => value * Math.PI / 180;
-      const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
-      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
-      return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
-    }
-
-    async function refreshNearbyDrivers() {
-      if (!SUPABASE_READY || !mapInstance || !nearbyDriversLayer || nearbyDriversFetchBusy) return;
-      nearbyDriversFetchBusy = true;
-      const status = document.getElementById("nearbyDriversStatus");
-      try {
-        const { data, error } = await sb.from("ic_mototaxi_locations")
-          .select("mototaxi_id,lat,lng,updated_at")
-          .order("updated_at", { ascending: false })
-          .limit(100);
-        if (error) throw error;
-
-        const cutoff = Date.now() - 120000; // posição precisa ter sido atualizada nos últimos 2 minutos
-        const base = passengerCoords || { lat: ITAMARATI_CENTER[0], lng: ITAMARATI_CENTER[1] };
-        const rows = (data || []).filter(row => {
-          const point = getValidMapPoint(row.lat, row.lng);
-          const updated = Date.parse(row.updated_at || "");
-          return point && row.mototaxi_id && row.mototaxi_id !== currentUser?.id &&
-            Number.isFinite(updated) && updated >= cutoff && calculateMapDistanceKm(base, point) <= 15;
-        });
-
-        const ids = [...new Set(rows.map(row => row.mototaxi_id))];
-        let profiles = new Map();
-        if (ids.length) {
-          const profileRes = await sb.from("perfis").select("id,nome,tipo_perfil").in("id", ids);
-          if (!profileRes.error) {
-            profiles = new Map((profileRes.data || []).map(profile => [String(profile.id), profile]));
-          }
-        }
-
-        nearbyDriversLayer.clearLayers();
-        let shown = 0;
-        rows.forEach(row => {
-          const profile = profiles.get(String(row.mototaxi_id));
-          if (profile?.tipo_perfil && profile.tipo_perfil !== "mototaxi") return;
-          const point = getValidMapPoint(row.lat, row.lng);
-          if (!point) return;
-          const marker = L.marker([point.lat, point.lng], {
-            icon: L.divIcon({
-              className: "",
-              html: '<div style="width:38px;height:38px;border-radius:50%;background:#168344;border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;font-size:20px;">🏍️</div>',
-              iconSize: [38, 38],
-              iconAnchor: [19, 19]
-            })
-          }).addTo(nearbyDriversLayer);
-          marker.bindPopup("<strong>Mototaxista online</strong><br><span>Última posição recebida recentemente</span>");
-          shown++;
-        });
-        if (status) status.textContent = shown
-          ? `${shown} mototaxista(s) online com GPS atualizado nas proximidades.`
-          : "Nenhum mototaxista online com GPS atualizado próximo neste momento.";
-      } catch (err) {
-        if (status) status.textContent = "Não foi possível carregar os motoristas próximos. Verifique a permissão de leitura da tabela de localização no Supabase.";
-        console.warn("Falha ao consultar mototaxistas próximos:", err?.message || err);
-      } finally {
-        nearbyDriversFetchBusy = false;
-      }
-    }
-
-    function startNearbyDriversPolling() {
-      refreshNearbyDrivers();
-      if (nearbyDriversPollTimer) return;
-      nearbyDriversPollTimer = setInterval(() => {
-        const mapView = document.getElementById("explore-mapa");
-        const motoPanel = document.getElementById("panel-mototaxi");
-        if (document.visibilityState !== "hidden" && mapView && mapView.style.display !== "none" &&
-            motoPanel && motoPanel.style.display !== "none") refreshNearbyDrivers();
-      }, 15000);
-    }
-
-    function stopNearbyDriversPolling() {
-      if (nearbyDriversPollTimer) {
-        clearInterval(nearbyDriversPollTimer);
-        nearbyDriversPollTimer = null;
-      }
     }
 
     // Ponto 2: Mapa dedicado do Piloto / Entregador
@@ -4089,21 +4142,20 @@
       }
 
       if (ride) {
-        const originPoint = getValidMapPoint(ride.origem_lat, ride.origem_lng);
-        const destinationPoint = getValidMapPoint(ride.destino_lat, ride.destino_lng);
-        if (originPoint) {
-          driverPickupMarker = L.marker([originPoint.lat, originPoint.lng]).addTo(driverMapInstance).bindPopup(`Embarque: ${escHtml(ride.origem_texto || "Local de embarque")}`);
-          pts.push([originPoint.lat, originPoint.lng]);
+        const oLat = Number(ride.origem_lat), oLng = Number(ride.origem_lng);
+        const dLat = Number(ride.destino_lat), dLng = Number(ride.destino_lng);
+        if (Number.isFinite(oLat) && Number.isFinite(oLng)) {
+          driverPickupMarker = L.marker([oLat, oLng]).addTo(driverMapInstance).bindPopup(`Embarque: ${escHtml(ride.origem_texto)}`);
+          pts.push([oLat, oLng]);
         }
-        if (destinationPoint) {
-          driverDropoffMarker = L.marker([destinationPoint.lat, destinationPoint.lng]).addTo(driverMapInstance).bindPopup(`Destino: ${escHtml(ride.destino_texto || "Destino")}`);
-          pts.push([destinationPoint.lat, destinationPoint.lng]);
+        if (Number.isFinite(dLat) && Number.isFinite(dLng)) {
+          driverDropoffMarker = L.marker([dLat, dLng]).addTo(driverMapInstance).bindPopup(`Destino: ${escHtml(ride.destino_texto)}`);
+          pts.push([dLat, dLng]);
         }
-        const hint = document.getElementById("driverMapHint");
-        if (hint) hint.textContent = `Rota ativa: ${ride.origem_texto || "Embarque"} → ${ride.destino_texto || "Destino"}`;
-        if (originPoint && destinationPoint) {
+        document.getElementById("driverMapHint").textContent = `Rota ativa: ${ride.origem_texto} → ${ride.destino_texto}`;
+        if (Number.isFinite(oLat) && Number.isFinite(dLat)) {
           try {
-            const route = await getRoute(originPoint, destinationPoint);
+            const route = await getRoute({ lat: oLat, lng: oLng }, { lat: dLat, lng: dLng });
             driverRouteLayer = L.geoJSON(route.geometry, { style: { color: "#168344", weight: 5, opacity: 0.9 } }).addTo(driverMapInstance);
           } catch {}
         }
@@ -4130,45 +4182,35 @@
     }
 
     function setMapPickMode(mode) {
-      mapPickMode = mode === "origin" ? "origin" : "destination";
-      document.getElementById("mapPickOriginBtn")?.classList.toggle("selected", mapPickMode === "origin");
-      document.getElementById("mapPickDestBtn")?.classList.toggle("selected", mapPickMode === "destination");
+      mapPickMode = mode;
+      document.getElementById("mapPickOriginBtn").classList.toggle("selected", mode === "origin");
+      document.getElementById("mapPickDestBtn").classList.toggle("selected", mode === "destination");
     }
 
     function setRidePoint(type, latlng, label) {
-      const point = getValidMapPoint(latlng?.lat, latlng?.lng);
-      if (!point) return false;
-      if (!mapInstance) initMap();
-      if (!mapInstance || !window.L) {
-        triggerPush("Mapa indisponível", "Não foi possível inicializar o mapa. Recarregue o aplicativo e tente novamente.");
-        return false;
-      }
-      const ll = L.latLng(point.lat, point.lng);
+      const lat = Number(latlng.lat), lng = Number(latlng.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
       if (type === "origin") {
-        passengerCoords = point;
-        const input = document.getElementById("rideOrigin");
-        if (input) input.value = label || `${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}`;
-        if (mapOriginMarker) mapOriginMarker.setLatLng(ll);
-        else mapOriginMarker = L.marker(ll).addTo(mapInstance).bindPopup("Embarque");
+        passengerCoords = { lat, lng };
+        document.getElementById("rideOrigin").value = label || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        if (mapOriginMarker) mapOriginMarker.setLatLng(latlng);
+        else mapOriginMarker = L.marker(latlng).addTo(mapInstance).bindPopup("Embarque");
       } else {
-        const input = document.getElementById("rideDest");
-        if (input) input.value = label || `${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}`;
-        if (mapDestMarker) mapDestMarker.setLatLng(ll);
-        else mapDestMarker = L.marker(ll).addTo(mapInstance).bindPopup("Destino");
+        document.getElementById("rideDest").value = label || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        if (mapDestMarker) mapDestMarker.setLatLng(latlng);
+        else mapDestMarker = L.marker(latlng).addTo(mapInstance).bindPopup("Destino");
       }
       if (mapOriginMarker && mapDestMarker) {
         mapInstance.fitBounds(L.latLngBounds([mapOriginMarker.getLatLng(), mapDestMarker.getLatLng()]), { padding: [28, 28] });
       } else {
-        mapInstance.setView(ll, 16);
+        mapInstance?.setView(latlng, 16);
       }
-      refreshNearbyDrivers();
-      return true;
     }
 
     function clearRideMapPoints() {
-      if (mapOriginMarker) { if (mapInstance) mapInstance.removeLayer(mapOriginMarker); mapOriginMarker = null; }
-      if (mapDestMarker) { if (mapInstance) mapInstance.removeLayer(mapDestMarker); mapDestMarker = null; }
-      if (rideRouteLayer) { if (mapInstance) mapInstance.removeLayer(rideRouteLayer); rideRouteLayer = null; }
+      if (mapOriginMarker) { mapInstance.removeLayer(mapOriginMarker); mapOriginMarker = null; }
+      if (mapDestMarker) { mapInstance.removeLayer(mapDestMarker); mapDestMarker = null; }
+      if (rideRouteLayer) { mapInstance.removeLayer(rideRouteLayer); rideRouteLayer = null; }
       passengerCoords = null;
       lastRideRoute = null;
       document.getElementById("rideOrigin").value = "";
@@ -4176,32 +4218,13 @@
       document.getElementById("routeSummaryCard").style.display = "none";
     }
 
-    async function reverseGeocodeRideAddress(point) {
-      const data = await fetchJSONTimeout(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=pt-BR&lat=${encodeURIComponent(point.lat)}&lon=${encodeURIComponent(point.lng)}`);
-      const a = data?.address || {};
-      const street = [a.road, a.house_number].filter(Boolean).join(", ");
-      const area = a.suburb || a.neighbourhood || a.village || a.town || a.city || a.municipality;
-      return [street, area].filter(Boolean).join(" - ") || data?.name || "";
-    }
-
     function useMyLocationForOrigin() {
-      if (!window.isSecureContext) return triggerPush("GPS exige HTTPS", "Abra o aplicativo pelo endereço HTTPS para liberar a localização.");
       if (!navigator.geolocation) return triggerPush("GPS indisponível", "Seu navegador não suporta geolocalização.");
       navigator.geolocation.getCurrentPosition(async pos => {
-        const point = getValidMapPoint(pos.coords.latitude, pos.coords.longitude);
-        if (!point) return triggerPush("GPS inválido", "O aparelho não retornou uma coordenada válida.");
-        setRidePoint("origin", point, "Obtendo endereço da sua localização...");
-        let label = `Minha localização (${point.lat.toFixed(5)}, ${point.lng.toFixed(5)})`;
-        try { label = await reverseGeocodeRideAddress(point) || label; } catch {}
-        setRidePoint("origin", point, label);
+        const pt = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        setRidePoint("origin", pt, "Minha localização atual");
         await calculatePassengerRoute();
-      }, err => {
-        const message = err.code === 1 ? "Permita o acesso à localização nas configurações do navegador."
-          : err.code === 2 ? "O aparelho não conseguiu determinar sua posição. Verifique o GPS."
-          : err.code === 3 ? "A localização demorou demais. Tente novamente em local aberto."
-          : (err.message || "Verifique a permissão de GPS.");
-        triggerPush("Localização não obtida", message);
-      }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+      }, err => triggerPush("Localização não obtida", err.message || "Verifique a permissão de GPS."));
     }
 
     async function geocodeRideAddress(q) {
@@ -4225,10 +4248,7 @@
     }
 
     async function getRoute(from, to) {
-      const a = getValidMapPoint(from?.lat, from?.lng);
-      const b = getValidMapPoint(to?.lat, to?.lng);
-      if (!a || !b) throw new Error("Coordenadas de origem ou destino inválidas.");
-      const data = await fetchJSONTimeout(`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`);
+      const data = await fetchJSONTimeout(`https://router.project-osrm.org/route/v1/driving/${from.lng},${from.lat};${to.lng},${to.lat}?overview=full&geometries=geojson`);
       if (data.code !== "Ok" || !data.routes?.length) throw new Error("Trajeto indisponível.");
       return data.routes[0];
     }
@@ -4767,6 +4787,49 @@
       });
       if (tab === "pedidos") renderMerchantOrders(true);
       if (tab === "produtos") renderMerchantProducts();
+      if (tab === "loja") setTimeout(() => { const m = getMyStore(); mountLocPicker("store", "storeLocMap", m?.latitude ?? m?.lat, m?.longitude ?? m?.lng); }, 100);
+    }
+
+    const locPick = {};
+    function mountLocPicker(key, elId, lat, lng) {
+      const el = document.getElementById(elId);
+      if (!el || typeof L === "undefined") return;
+      let p = locPick[key];
+      if (!p || p.el !== el) {
+        if (p?.map) { try { p.map.remove(); } catch {} }
+        const map = L.map(el).setView(ITAMARATI_CENTER, 15);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+        p = locPick[key] = { el, map, marker: null, lat: null, lng: null, textId: elId.replace(/Map$/, "Text") };
+        map.on("click", e => setLocPick(key, e.latlng.lat, e.latlng.lng));
+      }
+      if (lat != null && lng != null && Number.isFinite(Number(lat)) && Math.abs(Number(lat)) > 0.1) setLocPick(key, Number(lat), Number(lng));
+      setTimeout(() => p.map.invalidateSize(true), 150);
+    }
+
+    function setLocPick(key, lat, lng) {
+      const p = locPick[key];
+      if (!p) return;
+      p.lat = lat; p.lng = lng;
+      if (!p.marker) {
+        p.marker = L.marker([lat, lng], { draggable: true }).addTo(p.map);
+        p.marker.on("dragend", () => { const ll = p.marker.getLatLng(); p.lat = ll.lat; p.lng = ll.lng; updateLocText(key); });
+      } else p.marker.setLatLng([lat, lng]);
+      p.map.setView([lat, lng], Math.max(p.map.getZoom(), 16));
+      updateLocText(key);
+    }
+
+    function updateLocText(key) {
+      const p = locPick[key];
+      const el = p && document.getElementById(p.textId);
+      if (el) el.textContent = p.lat == null ? "Toque no mapa para marcar o local." : `📍 Local marcado (${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}). Arraste o pino para ajustar.`;
+    }
+
+    function useMyLocationForPicker(key) {
+      if (!navigator.geolocation) return triggerPush("GPS indisponível", "Toque no mapa para marcar o local.");
+      navigator.geolocation.getCurrentPosition(
+        pos => setLocPick(key, pos.coords.latitude, pos.coords.longitude),
+        () => triggerPush("Sem permissão de localização", "Toque no mapa para marcar o local."),
+        { enableHighAccuracy: true, timeout: 12000 });
     }
 
     function setMerchantOrderFilter(filter) {
@@ -4834,7 +4897,7 @@
         input.value = "";
         return triggerPush("Imagem muito grande", "Escolha uma foto de até 15 MB.");
       }
-      const previewId = tipo === "cover" ? "previewCover" : tipo === "logo" ? "previewLogo" : "previewProd";
+      const previewId = tipo === "cover" ? "previewCover" : tipo === "logo" ? "previewLogo" : tipo === "banner" ? "previewBanner" : "previewProd";
       const preview = document.getElementById(previewId);
       preview.src = URL.createObjectURL(file);
       preview.style.display = "block";
@@ -4850,6 +4913,7 @@
           if (tipo === "cover") uploadedCoverUrl = data.publicUrl;
           if (tipo === "logo") uploadedLogoUrl = data.publicUrl;
           if (tipo === "produto") uploadedProdUrl = data.publicUrl;
+          if (tipo === "banner") uploadedBannerUrl = data.publicUrl;
           triggerPush("Imagem salva", "Foto enviada com sucesso.");
         }
       } catch (err) {
@@ -4895,9 +4959,17 @@ ${window.location.href}`;
         aprovada: existing?.aprovada ?? false
       };
 
-      const res = existing
-        ? await sb.from("estabelecimentos").update(payload).eq("id", existing.id).eq("dono_id", currentUser.id).select().single()
-        : await sb.from("estabelecimentos").insert(payload).select().single();
+      const pick = locPick.store;
+      if (pick?.lat != null) { payload.latitude = pick.lat; payload.longitude = pick.lng; }
+      const doSave = p => existing
+        ? sb.from("estabelecimentos").update(p).eq("id", existing.id).eq("dono_id", currentUser.id).select().single()
+        : sb.from("estabelecimentos").insert(p).select().single();
+      let res = await doSave(payload);
+      if (res.error && /latitude|longitude/i.test(res.error.message || "")) {
+        delete payload.latitude; delete payload.longitude;
+        res = await doSave(payload);
+        if (!res.error) triggerPush("Localização não salva", "Faltam as colunas latitude/longitude no banco (veja o LEIA-ME).");
+      }
 
       if (res.error || !res.data) return triggerPush("Erro ao salvar", res.error?.message || "Tente novamente.");
       if (existing) Object.assign(existing, res.data);
@@ -5196,91 +5268,25 @@ ${window.location.href}`;
       }
     }
 
-    async function publishDriverLocation() {
-      if (driverLocationPublishBusy || !driverCoords || currentUser?.tipo_perfil !== "mototaxi" || !SUPABASE_READY) return;
-      if (Date.now() - lastLocationUpload < 5000) return;
-      driverLocationPublishBusy = true;
-      lastLocationUpload = Date.now();
-      try {
-        const { error } = await sb.from("ic_mototaxi_locations").upsert({
+    function startDriverLocationSharing() {
+      if (!navigator.geolocation || driverLocationWatchId !== null) return;
+      driverLocationWatchId = navigator.geolocation.watchPosition(async pos => {
+        driverCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy };
+        document.getElementById("driverGpsStatus").textContent = `GPS ativo (${Math.round(pos.coords.accuracy)} m)`;
+        document.getElementById("driverLocationBtn").style.display = "none";
+        document.getElementById("driverLocationStopBtn").style.display = "inline-flex";
+        refreshDriverMapView();
+        if (Date.now() - lastLocationUpload < 5000) return;
+        lastLocationUpload = Date.now();
+        await sb.from("ic_mototaxi_locations").upsert({
           mototaxi_id: currentUser.id, lat: driverCoords.lat, lng: driverCoords.lng, accuracy: driverCoords.accuracy, updated_at: new Date().toISOString()
         });
-        const status = document.getElementById("driverGpsStatus");
-        if (error) {
-          if (status) status.textContent = `GPS ligado, mas a posição não foi publicada: ${error.message}`;
-        } else if (status) {
-          status.textContent = `GPS compartilhado • precisão de ${Math.round(driverCoords.accuracy || 0)} m`;
-        }
-      } catch (err) {
-        const status = document.getElementById("driverGpsStatus");
-        if (status) status.textContent = `Falha ao publicar GPS: ${err?.message || "erro de conexão"}`;
-      } finally {
-        driverLocationPublishBusy = false;
-      }
-    }
-
-    function startDriverLocationSharing() {
-      if (!window.isSecureContext) return triggerPush("GPS exige HTTPS", "Publique o aplicativo em HTTPS para permitir o compartilhamento da localização.");
-      if (!navigator.geolocation) return triggerPush("GPS indisponível", "Este navegador não oferece geolocalização.");
-      if (driverLocationWatchId !== null) return;
-      const status = document.getElementById("driverGpsStatus");
-      if (status) status.textContent = "Solicitando permissão de localização...";
-      try {
-        driverLocationWatchId = navigator.geolocation.watchPosition(async pos => {
-          const point = getValidMapPoint(pos.coords.latitude, pos.coords.longitude);
-          if (!point) {
-            if (status) status.textContent = "GPS retornou coordenadas inválidas.";
-            return;
-          }
-          driverCoords = { ...point, accuracy: pos.coords.accuracy };
-          if (status) status.textContent = `GPS ativo (${Math.round(pos.coords.accuracy)} m)`;
-          const startBtn = document.getElementById("driverLocationBtn");
-          const stopBtn = document.getElementById("driverLocationStopBtn");
-          if (startBtn) startBtn.style.display = "none";
-          if (stopBtn) stopBtn.style.display = "inline-flex";
-          refreshDriverMapView();
-
-          // A tabela atual é específica de mototáxi. Não publica entregadores nela para não marcá-los como moto táxi.
-          if (currentUser?.tipo_perfil !== "mototaxi") {
-            if (status) status.textContent = "GPS ativo neste aparelho. O rastreamento público de entregadores precisa de uma tabela própria.";
-            return;
-          }
-          if (!SUPABASE_READY) {
-            if (status) status.textContent = "GPS ativo, mas sem conexão com o Supabase para compartilhar a posição.";
-            return;
-          }
-          await publishDriverLocation();
-          // Mantém updated_at recente mesmo quando o motorista está parado e o GPS não dispara outro evento.
-          if (!driverLocationHeartbeatTimer) {
-            driverLocationHeartbeatTimer = setInterval(() => publishDriverLocation(), 30000);
-          }
-        }, err => {
-          driverLocationWatchId = null;
-          const startBtn = document.getElementById("driverLocationBtn");
-          const stopBtn = document.getElementById("driverLocationStopBtn");
-          if (startBtn) startBtn.style.display = "inline-flex";
-          if (stopBtn) stopBtn.style.display = "none";
-          const message = err.code === 1 ? "Permissão de localização negada. Libere o GPS nas configurações do navegador."
-            : err.code === 2 ? "O aparelho não conseguiu determinar a localização. Verifique o GPS."
-            : err.code === 3 ? "O GPS demorou demais para responder. Tente novamente."
-            : (err.message || "Não foi possível obter a localização.");
-          if (status) status.textContent = message;
-          triggerPush("Falha no GPS", message);
-        }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 20000 });
-      } catch (err) {
-        driverLocationWatchId = null;
-        if (status) status.textContent = err?.message || "Não foi possível iniciar o GPS.";
-        triggerPush("Falha no GPS", err?.message || "Não foi possível iniciar o GPS.");
-      }
+      }, () => {}, { enableHighAccuracy: true, maximumAge: 4000, timeout: 20000 });
     }
 
     function stopDriverLocationSharing() {
       if (driverLocationWatchId !== null && navigator.geolocation) navigator.geolocation.clearWatch(driverLocationWatchId);
       driverLocationWatchId = null;
-      if (driverLocationHeartbeatTimer) {
-        clearInterval(driverLocationHeartbeatTimer);
-        driverLocationHeartbeatTimer = null;
-      }
       driverCoords = null;
       document.getElementById("driverLocationBtn").style.display = "inline-flex";
       document.getElementById("driverLocationStopBtn").style.display = "none";
@@ -5409,7 +5415,7 @@ ${window.location.href}`;
         card.className = "card card-highlight";
         card.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="color:var(--primary-text);">Corrida em atendimento</strong>
+            <div><strong style="color:var(--primary-text);">Corrida em atendimento</strong><button type="button" class="btn btn-outline btn-sm" style="margin-left:8px; padding:2px 10px; font-size:11px;" onclick="releaseStuckCall('corrida', '${escHtml(activeRide.id)}')">Liberar</button></div>
             <span class="role-badge">${escHtml(statusPt[activeRide.status] || activeRide.status)}</span>
           </div>
           <p style="font-size:12.5px; color:var(--muted); margin:8px 0 10px;">${escHtml(activeRide.origem_texto)} → ${escHtml(activeRide.destino_texto)}${activeRide.oferta ? ` • Oferta ${money(activeRide.oferta)}` : ""}</p>
@@ -5419,7 +5425,6 @@ ${window.location.href}`;
           </div>
         `;
         container.appendChild(card);
-        return;
       }
 
       if (activeDeliv) {
@@ -5435,7 +5440,7 @@ ${window.location.href}`;
         card.className = "card card-highlight";
         card.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="color:var(--primary-text);">Entrega em andamento</strong>
+            <div><strong style="color:var(--primary-text);">Entrega em andamento</strong><button type="button" class="btn btn-outline btn-sm" style="margin-left:8px; padding:2px 10px; font-size:11px;" onclick="releaseStuckCall('entrega', '${escHtml(activeDeliv.id)}')">Liberar</button></div>
             <span class="role-badge">${escHtml(statusPt[activeDeliv.status] || activeDeliv.status)}</span>
           </div>
           <p style="font-size:12.5px; color:var(--muted); margin:8px 0 10px;">${escHtml(activeDeliv.retirada_texto)} → ${escHtml(activeDeliv.entrega_texto)}${activeDeliv.descricao ? ` • ${escHtml(activeDeliv.descricao)}` : ""}</p>
@@ -5445,7 +5450,6 @@ ${window.location.href}`;
           </div>
         `;
         container.appendChild(card);
-        return;
       }
 
       const declined = new Set((decRes.data || []).map(x => `${x.tipo_chamado}:${x.chamado_id}`));
@@ -5535,6 +5539,23 @@ ${window.location.href}`;
     }
 
     // Ponto 2: Botão de aceitar corrida desbloqueado + abertura automática do mapa do piloto
+    function acceptErrText(error) {
+      const m = String(error?.message || "");
+      if (/ocupad/i.test(m)) return "O banco ainda bloqueia motoristas ocupados. Rode o SQL de liberação (seção 6 do LEIA-ME).";
+      return m || "Sem permissão no banco de dados.";
+    }
+
+    async function releaseStuckCall(tipo, id) {
+      if (!confirm("Liberar este atendimento e voltar a receber chamados?")) return;
+      const table = tipo === "entrega" ? "ic_entregas" : "ic_corridas";
+      const { error } = await sb.from(table).update({ status: "cancelada" }).eq("id", id).eq("mototaxi_id", currentUser.id);
+      if (error) return triggerPush("Não foi possível liberar", error.message);
+      if (tipo === "entrega") { activePackageId = null; activePackageRecord = null; localStorage.removeItem("ic_active_package"); }
+      else { activeRideId = null; activeRideRecord = null; localStorage.removeItem("ic_active_ride"); }
+      await renderIncomingRideRequests(false);
+      triggerPush("Liberado", "Você já pode receber novos chamados.");
+    }
+
     async function acceptRideRequest(id, btnEl = null) {
       const key = `corrida:${id}`;
       if (__icCallAcceptBusy.has(key)) return;
@@ -5555,7 +5576,7 @@ ${window.location.href}`;
           .maybeSingle();
 
         if (error) {
-          return triggerPush("Erro ao aceitar corrida", error.message || "Sem permissão no banco de dados.");
+          return triggerPush("Erro ao aceitar corrida", acceptErrText(error));
         }
 
         let rideData = data;
@@ -5607,7 +5628,7 @@ ${window.location.href}`;
           .maybeSingle();
 
         if (error) {
-          return triggerPush("Erro ao aceitar entrega", error.message || "Sem permissão no banco de dados.");
+          return triggerPush("Erro ao aceitar entrega", acceptErrText(error));
         }
 
         let delivData = data;
@@ -5669,7 +5690,101 @@ ${window.location.href}`;
         `;
         box.appendChild(div);
       });
+      renderAdminBanners();
       openModal("modalAdmin");
+    }
+
+    let editingBannerId = null, uploadedBannerUrl = "";
+    const BN_LOCAL = { alimentacao: "Restaurantes", comercio: "Comércio" };
+
+    function resetBannerForm() {
+      editingBannerId = null; uploadedBannerUrl = "";
+      ["bnTitle", "bnSub", "bnStore"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+      const pv = document.getElementById("previewBanner"); if (pv) pv.style.display = "none";
+      document.getElementById("bnSaveBtn").textContent = "Adicionar banner";
+      document.getElementById("bnCancelBtn").style.display = "none";
+    }
+
+    function renderAdminBanners() {
+      if (!isCurrentUserAdmin()) return;
+      const sel = document.getElementById("bnStore");
+      if (sel && sel.options.length <= 1) {
+        sel.replaceChildren(new Option("— Nenhuma —", ""));
+        storesData.forEach(s => sel.appendChild(new Option(s.nome, s.id)));
+      }
+      const box = document.getElementById("adminBannersList");
+      box.replaceChildren();
+      if (!bannersData.length) { box.innerHTML = `<div class="empty-box">Nenhum banner criado. As vitrines mostram o banner padrão.</div>`; return; }
+      bannersData.forEach(b => {
+        const d = document.createElement("div");
+        d.className = "card";
+        d.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px;";
+        d.innerHTML = `<div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <img src="${safeImageUrl(b.imagem_url, DEFAULT_PROD_IMG)}" alt="" style="width:56px; height:40px; border-radius:8px; object-fit:cover; flex-shrink:0;" />
+            <div style="min-width:0;"><strong style="font-size:13px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHtml(b.titulo)}</strong>
+            <span style="font-size:11.5px; color:var(--muted);">${BN_LOCAL[b.local] || b.local} • ${b.ativo === false ? "Pausado" : "Ativo"}</span></div></div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="editBanner('${escHtml(b.id)}')">Editar</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleBanner('${escHtml(b.id)}')">${b.ativo === false ? "Ativar" : "Pausar"}</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="deleteBanner('${escHtml(b.id)}')">✕</button>
+          </div>`;
+        box.appendChild(d);
+      });
+    }
+
+    function editBanner(id) {
+      const b = bannersData.find(x => String(x.id) === String(id));
+      if (!b) return;
+      editingBannerId = b.id; uploadedBannerUrl = "";
+      document.getElementById("bnLocal").value = b.local || "alimentacao";
+      document.getElementById("bnTitle").value = b.titulo || "";
+      document.getElementById("bnSub").value = b.subtitulo || "";
+      document.getElementById("bnStore").value = b.loja_id || "";
+      const pv = document.getElementById("previewBanner");
+      if (b.imagem_url) { pv.src = safeImageUrl(b.imagem_url); pv.style.display = "block"; }
+      document.getElementById("bnSaveBtn").textContent = "Salvar banner";
+      document.getElementById("bnCancelBtn").style.display = "block";
+      document.getElementById("bnTitle").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function saveBanner() {
+      if (!isCurrentUserAdmin()) return;
+      const titulo = document.getElementById("bnTitle").value.trim();
+      if (titulo.length < 3) return triggerPush("Título obrigatório", "Digite o título do banner.");
+      const old = bannersData.find(x => String(x.id) === String(editingBannerId));
+      const payload = {
+        local: document.getElementById("bnLocal").value,
+        titulo, subtitulo: document.getElementById("bnSub").value.trim(),
+        imagem_url: uploadedBannerUrl || old?.imagem_url || "",
+        loja_id: document.getElementById("bnStore").value || null,
+        ativo: old?.ativo ?? true,
+        ordem: old?.ordem ?? (Math.max(0, ...bannersData.map(b => Number(b.ordem) || 0)) + 1)
+      };
+      const res = old
+        ? await sb.from("ic_banners").update(payload).eq("id", old.id).select().single()
+        : await sb.from("ic_banners").insert(payload).select().single();
+      if (res.error || !res.data) return triggerPush("Erro ao salvar banner", res.error?.message || "Crie a tabela ic_banners (veja o LEIA-ME).");
+      if (old) Object.assign(old, res.data); else bannersData.push(res.data);
+      bannersData.sort((a, b) => (Number(a.ordem) || 0) - (Number(b.ordem) || 0));
+      resetBannerForm(); renderAdminBanners(); renderAllViews();
+      triggerPush("Banner salvo", "A vitrine já foi atualizada.");
+    }
+
+    async function toggleBanner(id) {
+      const b = bannersData.find(x => String(x.id) === String(id));
+      if (!b) return;
+      const next = b.ativo === false;
+      const { error } = await sb.from("ic_banners").update({ ativo: next }).eq("id", b.id);
+      if (error) return triggerPush("Erro", error.message);
+      b.ativo = next; renderAdminBanners(); renderAllViews();
+    }
+
+    async function deleteBanner(id) {
+      if (!confirm("Excluir este banner?")) return;
+      const { error } = await sb.from("ic_banners").delete().eq("id", id);
+      if (error) return triggerPush("Erro ao excluir", error.message);
+      bannersData = bannersData.filter(x => String(x.id) !== String(id));
+      renderAdminBanners(); renderAllViews();
     }
 
     async function toggleStoreApproval(id) {
@@ -5786,29 +5901,6 @@ ${window.location.href}`;
         } else localStorage.removeItem("ic_active_package");
       }
     }
-
-    function invalidateRidePointFromInput(type) {
-      if (type === "origin" && mapOriginMarker) {
-        if (mapInstance) mapInstance.removeLayer(mapOriginMarker);
-        mapOriginMarker = null;
-        passengerCoords = null;
-      }
-      if (type === "destination" && mapDestMarker) {
-        if (mapInstance) mapInstance.removeLayer(mapDestMarker);
-        mapDestMarker = null;
-      }
-      if (rideRouteLayer) {
-        if (mapInstance) mapInstance.removeLayer(rideRouteLayer);
-        rideRouteLayer = null;
-      }
-      lastRideRoute = null;
-      const summary = document.getElementById("routeSummaryCard");
-      if (summary) summary.style.display = "none";
-    }
-
-    // Evita solicitar a corrida com coordenadas antigas depois de editar o texto do endereço manualmente.
-    document.getElementById("rideOrigin")?.addEventListener("input", () => invalidateRidePointFromInput("origin"));
-    document.getElementById("rideDest")?.addEventListener("input", () => invalidateRidePointFromInput("destination"));
 
     if (window.isSecureContext && "serviceWorker" in navigator) {
       window.addEventListener("load", () => {
