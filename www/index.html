@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#168344" />
-  <meta name="ic-build" content="IC-SUPERAPP-2026.11.26-R5" />
+  <meta name="ic-build" content="IC-SUPERAPP-2026.11.27-R7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="application-name" content="Itamarati Conecta" />
@@ -1316,7 +1316,17 @@
     .rv-text{width:100%;min-height:76px;border:1px solid var(--border);border-radius:var(--radius-md);padding:10px;font:inherit;font-size:14px;background:var(--surface-alt);color:var(--text);resize:vertical;margin-bottom:10px}
     .rv-item{padding:12px 0;border-bottom:1px solid var(--border)}.rv-item:last-child{border:0}
     .rv-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .loc-map{height:230px;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);margin-top:6px}
+    .leaflet-container{position:relative;z-index:0;isolation:isolate}
+    .cart-fab{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:90;width:58px;height:58px;border-radius:50%;border:0;background:var(--primary);color:#fff;font-size:25px;align-items:center;justify-content:center;box-shadow:var(--shadow-lg)}
+    .cart-fab span{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;border-radius:11px;background:#e5484d;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+    .cart-count{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--primary);color:#fff;font-size:12px;font-weight:800;text-align:center;margin-left:4px}
+    .cart-group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+    .cart-line{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--border)}
+    .cart-line img{width:70px;height:70px;border-radius:12px;object-fit:cover;flex-shrink:0}
+    .cart-qty{display:inline-flex;align-items:center;gap:12px;background:var(--surface-alt);border-radius:999px;padding:3px}
+    .cart-qty button{width:28px;height:28px;border-radius:50%;border:0;background:var(--surface);font-weight:800;font-size:16px;color:var(--text)}
+    .cart-add-btn{width:34px;height:34px;border-radius:10px;border:0;background:var(--primary);color:#fff;font-size:16px}
+    .loc-map{position:relative;z-index:0;isolation:isolate;height:230px;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);margin-top:6px}
   </style>
 </head>
 <body>
@@ -1504,6 +1514,9 @@
 
       <!-- SUB 2B: COMÉRCIO LOCAL & SHOPPING -->
       <div id="explore-comercio" style="display:none;">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openCart()">🛒 Meu carrinho <span class="cart-count" data-cart-count>0</span></button>
+        </div>
         <div class="chips-row" id="shopCategoryChips"></div>
         <div id="shopHeroBox"></div>
         <div class="ax-h"><h3>Produtos para você</h3></div>
@@ -2043,7 +2056,8 @@
         <h2 style="font-size:18px; font-weight:800;" id="modalStoreName">Estabelecimento</h2>
         <div style="font-size:12.5px; color:var(--muted); margin-top:4px;" id="modalStoreMeta">Mínimo R$ 15,00 • 30-45 min</div>
         <div style="font-size:12.5px; font-weight:700; margin-top:6px;">
-          <span id="modalStoreRating">4.9</span> • <span id="modalStoreFeeText" style="color:var(--primary-text);">Entrega R$ 4,00</span>
+          <a href="#" id="modalStoreRating" style="color:inherit; text-decoration:underline;" onclick="document.getElementById('storeReviewsBox').scrollIntoView({behavior:'smooth', block:'start'}); return false;">Novo</a>
+          <a href="#" style="color:var(--primary-text); font-weight:800;" onclick="document.getElementById('storeReviewsBox').scrollIntoView({behavior:'smooth', block:'start'}); return false;">• Avaliar</a> • <span id="modalStoreFeeText" style="color:var(--primary-text);">Entrega R$ 4,00</span>
         </div>
         <div style="font-size:11.5px; color:var(--primary-text); font-weight:600; margin-top:6px;" id="couponFreeShipText">Frete grátis disponível</div>
       </div>
@@ -2189,6 +2203,20 @@
   </div>
 
   <!-- ==================== MODAL: CHECKOUT ==================== -->
+  <button type="button" id="cartFab" class="cart-fab" style="display:none;" onclick="openCart()" aria-label="Abrir carrinho">🛒<span data-cart-count>0</span></button>
+
+  <div id="modalCart" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Meu carrinho</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('modalCart')" aria-label="Fechar">
+          <span style="font-size:17px; font-weight:800; line-height:1;">✕</span>
+        </button>
+      </div>
+      <div id="cartBody"></div>
+    </div>
+  </div>
+
   <div id="modalCheckout" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -2248,6 +2276,7 @@
       <button type="button" class="btn btn-primary btn-full" onclick="saveProfile()">Salvar Alterações</button>
       <button type="button" class="btn btn-outline btn-full" onclick="openLegal('privacy')">Política de Privacidade</button>
       <button type="button" class="btn btn-outline btn-full" style="color:var(--danger); border-color:var(--danger);" onclick="deleteMyAccount()">Excluir minha conta</button>
+      <div class="ax-meta" style="text-align:center; margin-top:10px;">Itamarati Conecta • versão 2026.11.27-R7</div>
     </div>
   </div>
 
@@ -2360,6 +2389,7 @@
         <h2 id="prodDetailName" style="font-size:19px; font-weight:800;">Produto</h2>
         <span id="prodDetailBadge" class="role-badge" style="display:none;">-0%</span>
       </div>
+      <a href="#" id="prodDetailRating" style="display:inline-block; font-size:13px; font-weight:700; color:var(--primary-text); margin-bottom:8px;" onclick="document.getElementById('prodReviewsBox').scrollIntoView({behavior:'smooth', block:'center'}); return false;">Novo • Avaliar</a>
       <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:10px;">
         <span id="prodDetailPrice" style="font-size:20px; font-weight:800; color:var(--primary-text);">R$ 0,00</span>
         <span id="prodDetailOldPrice" style="font-size:13px; color:var(--muted); text-decoration:line-through; display:none;">R$ 0,00</span>
@@ -2885,6 +2915,7 @@
       if (tab === "atividade") renderActivity();
       if (tab === "perfil") updateUserUI();
       if (tab === "parceiro") renderPartnerView();
+      updateCartUI();
     }
 
     function openExploreSub(sub) {
@@ -2895,6 +2926,7 @@
         const el = document.getElementById(`explore-${name}`);
         if (el) el.style.display = name === sub ? "block" : "none";
       });
+      updateCartUI();
       if (sub === "mapa") {
         initMap();
         setTimeout(() => { mapInstance?.invalidateSize(true); cityStoresMapInstance?.invalidateSize(true); }, 200);
@@ -3290,7 +3322,7 @@
       let list = [];
       if (SUPABASE_READY) {
         const { data, error } = await sb.from("ic_avaliacoes").select("*").eq("alvo_tipo", tipo).eq("alvo_id", String(id)).order("created_at", { ascending: false }).limit(50);
-        if (error) { box.innerHTML = `<div class="ax-meta">Avaliações indisponíveis no momento.</div>`; return; }
+        if (error) { box.innerHTML = `<div class="ax-meta">${/ic_avaliacoes|schema cache|does not exist/i.test(error.message || "") && isCurrentUserAdmin() ? "Falta criar a tabela de avaliações no Supabase (rode o arquivo SQL)." : "Avaliações indisponíveis no momento."}</div>`; return; }
         list = data || [];
         if (list.length < 50) ratingStats[`${tipo}:${id}`] = { sum: list.reduce((a, r) => a + Number(r.nota || 0), 0), count: list.length };
       }
@@ -3343,6 +3375,7 @@
 
     function refreshRatingsUI() {
       if (activeStore) document.getElementById("modalStoreRating").textContent = ratingText("loja", activeStore.id);
+      if (detailModalProduct) document.getElementById("prodDetailRating").textContent = ratingText("produto", detailModalProduct.id) + " • Avaliar";
       renderAllViews();
     }
 
@@ -3426,6 +3459,7 @@
     }
 
     function renderShoppingSection() {
+      updateCartUI();
       const chipsRow = document.getElementById("shopCategoryChips");
       if (chipsRow) {
         chipsRow.replaceChildren();
@@ -3497,7 +3531,8 @@
               <div class="ax-meta">${ratingText("produto", p.id)} • ${escHtml(st.nome || "")}</div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
                 <div>${d ? `<span class="ax-off">${d}% OFF</span>` : Number(st.taxa_entrega || 0) === 0 ? `<span class="ax-tag">Entrega grátis</span>` : `<span class="ax-tag">Oferta da loja</span>`}</div>
-                <button type="button" class="fav-icon-btn ${fav ? "active" : ""}" onclick="event.stopPropagation(); toggleProductFavorite('${escHtml(p.id)}')" aria-label="Favoritar">${fav ? "♥" : "♡"}</button>
+                <div style="display:flex; gap:6px;"><button type="button" class="cart-add-btn" onclick="event.stopPropagation(); addToCart('${escHtml(p.id)}')" aria-label="Adicionar ao carrinho">🛒</button>
+                <button type="button" class="fav-icon-btn ${fav ? "active" : ""}" onclick="event.stopPropagation(); toggleProductFavorite('${escHtml(p.id)}')" aria-label="Favoritar">${fav ? "♥" : "♡"}</button></div>
               </div>
             </div>`;
           prodsGrid.appendChild(card);
@@ -3700,6 +3735,7 @@
       document.getElementById("prodDetailDesc").textContent = String(p.descricao || "").trim()
         || "Produto disponível no estabelecimento local de Itamarati. Selecione a quantidade desejada para adicionar à sua sacola.";
       document.getElementById("prodDetailQty").textContent = "1";
+      document.getElementById("prodDetailRating").textContent = ratingText("produto", p.id) + " • Avaliar";
       loadReviews("produto", p.id);
 
       const addBtn = document.getElementById("prodDetailAddBtn");
@@ -3708,7 +3744,7 @@
         addBtn.textContent = "Estabelecimento Fechado";
       } else {
         addBtn.disabled = false;
-        addBtn.textContent = `+ Adicionar (${money(price)})`;
+        addBtn.textContent = isCommerceProduct(p) ? `🛒 Adicionar ao carrinho (${money(price)})` : `+ Adicionar (${money(price)})`;
       }
 
       updateProductDetailFavBtn(p.id);
@@ -3729,7 +3765,7 @@
       detailModalQty = Math.max(1, Math.min(20, detailModalQty + delta));
       document.getElementById("prodDetailQty").textContent = String(detailModalQty);
       const total = Number(detailModalProduct.preco || 0) * detailModalQty;
-      document.getElementById("prodDetailAddBtn").textContent = `+ Adicionar (${money(total)})`;
+      document.getElementById("prodDetailAddBtn").textContent = isCommerceProduct(detailModalProduct) ? `🛒 Adicionar ao carrinho (${money(total)})` : `+ Adicionar (${money(total)})`;
     }
 
     function confirmAddFromDetailModal() {
@@ -3744,6 +3780,7 @@
       }
 
       closeModal("modalProductDetail");
+      if (isCommerceProduct(p)) return addToCart(p.id, qty);
 
       if (detailModalOpenStoreAfter || !activeStore || String(activeStore.id) !== String(storeId)) {
         openStoreById(storeId, true);
@@ -3767,7 +3804,114 @@
       document.getElementById("drawerFavStoreBtn").style.color = isFav ? "#F43F5E" : "#FFFFFF";
     }
 
+    // =========================================================================
+    // CARRINHO DO COMÉRCIO (salvo no aparelho, vários itens, quantidades)
+    // =========================================================================
+    let cartItems = (() => {
+      const a = safeReadJSON("ic_cart", []);
+      return Array.isArray(a) ? a.filter(x => x && x.id && Number(x.qty) > 0).map(x => ({ id: String(x.id), qty: Math.min(20, Math.max(1, Number(x.qty) || 1)) })) : [];
+    })();
+
+    function saveCart() { persistLocal("ic_cart", cartItems); }
+    function storeOfProduct(p) { return p ? storesData.find(s => String(s.id) === String(p.estabelecimento_id)) : null; }
+    function isCommerceProduct(p) { const st = storeOfProduct(p); return !!st && isShoppingStore(st); }
+
+    function cartLines() {
+      return cartItems.map(i => {
+        const p = productsData.find(x => String(x.id) === String(i.id));
+        const st = storeOfProduct(p);
+        return p && st ? { p, st, qty: i.qty } : null;
+      }).filter(Boolean);
+    }
+    const cartQty = () => cartLines().reduce((a, l) => a + l.qty, 0);
+
+    function addToCart(prodId, qty = 1) {
+      const p = productsData.find(x => String(x.id) === String(prodId));
+      const st = storeOfProduct(p);
+      if (!p || !st) return;
+      if (st.aberto === false) return triggerPush("Loja fechada", "Este local não está aceitando pedidos no momento.");
+      const line = cartItems.find(i => String(i.id) === String(p.id));
+      if (line) line.qty = Math.min(20, line.qty + qty);
+      else cartItems.push({ id: String(p.id), qty: Math.min(20, qty) });
+      saveCart(); updateCartUI();
+      triggerPush("Adicionado ao carrinho", `${p.nome} está no seu carrinho.`);
+    }
+
+    function changeCartQty(prodId, d) {
+      const line = cartItems.find(i => String(i.id) === String(prodId));
+      if (!line) return;
+      line.qty = Math.min(20, line.qty + d);
+      if (line.qty < 1) cartItems = cartItems.filter(i => i !== line);
+      saveCart(); updateCartUI();
+    }
+    function removeFromCart(prodId) { cartItems = cartItems.filter(i => String(i.id) !== String(prodId)); saveCart(); updateCartUI(); }
+    function clearCart() { if (!confirm("Esvaziar o carrinho?")) return; cartItems = []; saveCart(); updateCartUI(); }
+
+    function removeOrderedFromCart(orderedProducts) {
+      const counts = {};
+      orderedProducts.forEach(p => { counts[String(p.id)] = (counts[String(p.id)] || 0) + 1; });
+      cartItems = cartItems.map(i => ({ ...i, qty: i.qty - (counts[i.id] || 0) })).filter(i => i.qty > 0);
+      saveCart(); updateCartUI();
+    }
+
+    function updateCartUI() {
+      const n = cartQty();
+      document.querySelectorAll("[data-cart-count]").forEach(el => { el.textContent = String(n); });
+      const fab = document.getElementById("cartFab");
+      if (fab) {
+        const onShop = document.getElementById("view-explorar")?.classList.contains("active") && activeExploreSub === "comercio";
+        fab.style.display = (n > 0 && onShop) ? "flex" : "none";
+      }
+      if (document.getElementById("modalCart")?.classList.contains("open")) renderCart();
+      if (activeStore && isShoppingStore(activeStore)) updateBagBar();
+    }
+
+    function openCart() { renderCart(); openModal("modalCart"); }
+
+    function renderCart() {
+      const body = document.getElementById("cartBody");
+      if (!body) return;
+      const lines = cartLines();
+      if (!lines.length) {
+        body.innerHTML = `<div class="empty-box">Seu carrinho está vazio.<br>Toque no 🛒 dos produtos do comércio para adicionar.</div>
+          <button type="button" class="btn btn-primary btn-full" onclick="closeModal('modalCart')">Continuar comprando</button>`;
+        return;
+      }
+      const groups = {};
+      lines.forEach(l => { const k = String(l.st.id); (groups[k] = groups[k] || { st: l.st, lines: [] }).lines.push(l); });
+      body.innerHTML = Object.values(groups).map(g => {
+        const sub = g.lines.reduce((a, l) => a + Number(l.p.preco || 0) * l.qty, 0);
+        const fee = sub >= Number(g.st.pedido_minimo_frete_gratis || 50) ? 0 : Number(g.st.taxa_entrega || 0);
+        const min = Number(g.st.pedido_minimo || 0);
+        const closed = g.st.aberto === false;
+        const warn = closed ? "Loja fechada no momento" : (sub < min ? `Pedido mínimo ${money(min)} (faltam ${money(min - sub)})` : "");
+        return `<div class="cart-group"><strong style="font-size:15px;">🏬 ${escHtml(g.st.nome)}</strong>
+          ${g.lines.map(l => `<div class="cart-line"><img src="${safeImageUrl(l.p.foto_url, DEFAULT_PROD_IMG)}" alt="" />
+            <div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:14px;">${escHtml(l.p.nome)}</div>
+              <div class="ax-price" style="margin-top:2px; font-size:16px;">${money(l.p.preco)}</div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px;">
+                <div class="cart-qty"><button type="button" onclick="changeCartQty('${escHtml(l.p.id)}', -1)" aria-label="Menos">−</button><b>${l.qty}</b><button type="button" onclick="changeCartQty('${escHtml(l.p.id)}', 1)" aria-label="Mais">+</button></div>
+                <a href="#" style="color:var(--danger); font-size:12.5px;" onclick="removeFromCart('${escHtml(l.p.id)}'); return false;">Remover</a>
+              </div></div></div>`).join("")}
+          <div class="ax-meta" style="margin-top:8px;">Subtotal: ${money(sub)} • Entrega: ${fee ? money(fee) : "Grátis"}</div>
+          ${warn ? `<div class="ax-meta" style="color:var(--danger); font-weight:700;">${warn}</div>` : ""}
+          <button type="button" class="btn btn-primary btn-full" style="margin-top:10px;" ${(closed || sub < min) ? "disabled" : ""} onclick="checkoutCartStore('${escHtml(String(g.st.id))}')">Finalizar pedido • ${money(sub + fee)}</button></div>`;
+      }).join("") + `<button type="button" class="btn btn-outline btn-full" onclick="clearCart()">Esvaziar carrinho</button>`;
+    }
+
+    function checkoutCartStore(storeId) {
+      const lines = cartLines().filter(l => String(l.st.id) === String(storeId));
+      if (!lines.length) return;
+      const st = lines[0].st;
+      if (st.aberto === false) return triggerPush("Loja fechada", "Este local não está aceitando pedidos no momento.");
+      activeStore = st;
+      bag = lines.flatMap(l => Array(l.qty).fill(l.p));
+      closeModal("modalCart");
+      finalizeOrder();
+    }
+
     function addToBag(prodId) {
+      if (activeStore && isShoppingStore(activeStore)) return addToCart(prodId);
       if (activeStore?.aberto === false) {
         return triggerPush("Estabelecimento fechado", "Este local não está aceitando pedidos no momento.");
       }
@@ -3779,6 +3923,17 @@
     }
 
     function updateBagBar() {
+      const bagBtn = document.querySelector(".bag-bar .btn");
+      if (activeStore && isShoppingStore(activeStore)) {
+        const mine = cartLines().filter(l => String(l.st.id) === String(activeStore.id));
+        const sub = mine.reduce((a, l) => a + Number(l.p.preco || 0) * l.qty, 0);
+        const rem = Math.max(0, Number(activeStore.pedido_minimo_frete_gratis || 50) - sub);
+        document.getElementById("bagTotalText").textContent = `Carrinho: ${money(sub)} (${mine.reduce((a, l) => a + l.qty, 0)} itens)`;
+        document.getElementById("freeShipProgressText").textContent = rem === 0 ? "Frete grátis liberado" : `Faltam ${money(rem)} para frete grátis`;
+        if (bagBtn) { bagBtn.textContent = "Ver carrinho"; bagBtn.onclick = openCart; }
+        return;
+      }
+      if (bagBtn) { bagBtn.textContent = "Finalizar Pedido"; bagBtn.onclick = finalizeOrder; }
       const subtotal = bag.reduce((s, p) => s + Number(p.preco || 0), 0);
       const goal = Number(activeStore?.pedido_minimo_frete_gratis || 50);
       const rem = Math.max(0, goal - subtotal);
@@ -3864,6 +4019,7 @@
 
         closeModal("modalCheckout");
         closeStoreCatalog();
+        removeOrderedFromCart(items);
         bag = [];
         updateBagBar();
 
