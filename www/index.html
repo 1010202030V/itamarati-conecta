@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#168344" />
-  <meta name="ic-build" content="IC-SUPERAPP-2026.11.27-R7" />
+  <meta name="ic-build" content="IC-SUPERAPP-2026.11.29-PRELAUNCH-2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="application-name" content="Itamarati Conecta" />
@@ -1339,6 +1339,44 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
 .ride-live-card{padding:0;overflow:hidden;border:1px solid var(--border);border-radius:26px}.ride-live-map-head{padding:17px 17px 12px}.ride-live-map{height:225px;background:var(--surface-alt);border-block:1px solid var(--border)}.ride-live-content{padding:17px}.ride-live-status{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.ride-live-status strong{font-family:'Plus Jakarta Sans',sans-serif;font-size:19px}.ride-driver-row{display:flex;align-items:center;gap:12px;padding:13px;background:var(--surface-alt);border-radius:17px;margin-top:12px}.ride-driver-avatar{width:54px;height:54px;border-radius:17px;object-fit:cover;background:var(--border)}.ride-driver-meta{min-width:0;flex:1}.ride-driver-meta strong,.ride-driver-meta span{display:block}.ride-driver-meta strong{font-size:14px}.ride-driver-meta span{color:var(--muted);font-size:11.5px;margin-top:3px}.ride-vehicle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}.ride-vehicle-plate{font-size:22px;font-weight:900;letter-spacing:.06em}.ride-actions{display:grid;grid-template-columns:1fr 54px;gap:9px;margin-top:14px}.ride-action-call{border:0;border-radius:15px;background:var(--surface-alt);color:var(--text);font-size:20px}
 @media(min-width:520px){.service-grid{grid-template-columns:repeat(3,1fr)}.ride-live-map{height:270px}}
 
+
+/* ===== Catálogo premium, variações, perfil editável e pedidos ===== */
+.product-gallery-main{position:relative;width:100%;aspect-ratio:1.12;border-radius:20px;overflow:hidden;background:var(--surface-alt);margin-bottom:10px}
+.product-gallery-main img{width:100%;height:100%;object-fit:cover;display:block}
+.product-gallery-thumbs{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 10px;scrollbar-width:none}
+.product-gallery-thumbs::-webkit-scrollbar{display:none}
+.product-gallery-thumb{width:66px;height:66px;flex:0 0 66px;border:2px solid transparent;border-radius:13px;padding:0;overflow:hidden;background:var(--surface-alt)}
+.product-gallery-thumb.active{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.product-gallery-thumb img{width:100%;height:100%;object-fit:cover}
+.variant-section{border:1px solid var(--border);background:var(--surface);border-radius:17px;padding:13px;margin:12px 0}
+.variant-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;font-weight:800;margin-bottom:9px}
+.variant-options{display:flex;gap:8px;flex-wrap:wrap}
+.variant-chip{min-width:38px;min-height:36px;padding:7px 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface-alt);color:var(--text);font-size:12px;font-weight:800}
+.variant-chip.selected{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-text);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 12%,transparent)}
+.variant-chip.color-chip{display:flex;align-items:center;gap:7px}
+.variant-swatch{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block;flex:0 0 15px}
+.product-image-preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.product-image-preview-item{height:76px;border-radius:12px;overflow:hidden;position:relative;background:var(--surface-alt)}
+.product-image-preview-item img{width:100%;height:100%;object-fit:cover}
+.product-image-preview-item button{position:absolute;top:4px;right:4px;width:23px;height:23px;border:0;border-radius:50%;background:rgba(10,20,14,.78);color:#fff;font-size:14px;font-weight:800}
+.product-admin-row{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--border);border-radius:17px;background:var(--surface);margin-bottom:9px}
+.product-admin-row img{width:62px;height:62px;flex:0 0 62px;border-radius:13px;object-fit:cover;background:var(--surface-alt)}
+.product-available-pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary-text);font-size:10px;font-weight:800}
+.product-available-pill.off{background:rgba(217,56,58,.12);color:var(--danger)}
+.profile-banner-preview{width:100%;height:116px;object-fit:cover;border-radius:15px;background:var(--surface-alt);display:none;margin-top:8px}
+.profile-photo-preview{width:74px;height:74px;object-fit:cover;border-radius:19px;background:var(--surface-alt);display:none;margin-top:8px}
+.service-edit-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.order-progress{display:flex;gap:0;overflow-x:auto;padding:13px 0 5px;scrollbar-width:none}
+.order-progress-step{flex:1;min-width:74px;position:relative;text-align:center;font-size:10px;color:var(--muted);font-weight:700}
+.order-progress-step:before{content:"";display:block;width:11px;height:11px;border-radius:50%;background:var(--border);margin:0 auto 7px;position:relative;z-index:1}
+.order-progress-step:after{content:"";position:absolute;top:5px;left:50%;width:100%;height:2px;background:var(--border)}
+.order-progress-step:last-child:after{display:none}
+.order-progress-step.done{color:var(--primary-text)}.order-progress-step.done:before,.order-progress-step.done:after{background:var(--primary)}
+.order-mode-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 9px;background:var(--primary-soft);color:var(--primary-text);font-size:10px;font-weight:800}
+.service-banner-profile{height:178px;width:100%;object-fit:cover;border-radius:20px;background:var(--surface-alt);display:block}
+.service-profile-avatar{object-fit:cover}
+@media(min-width:520px){.product-gallery-main{aspect-ratio:1.35}.product-image-preview-grid{grid-template-columns:repeat(5,1fr)}}
+
   </style>
 </head>
 <body>
@@ -1800,14 +1838,27 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
                   </div>
                 </div>
 
-                <label class="field-label">Descrição / Ingredientes (opcional)</label>
-                <textarea class="input-field" id="prodDescInput" rows="2" maxlength="300" placeholder="Ex: Acompanha canela, leite condensado e castanha..."></textarea>
-
-                <label class="field-label">Foto do produto</label>
-                <label class="upload-box" for="prodImgFile">Escolher foto do produto</label>
-                <input type="file" id="prodImgFile" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'produto')" />
+                <label class="field-label">Categoria do produto</label>
+                <select class="input-field" id="prodCategoryInput" onchange="toggleProductVariantsForm()"><option value="">Usar categoria da loja</option><option value="Moda">Roupas / Moda</option><option value="Calçados">Calçados</option><option value="Infantil">Infantil</option><option value="Acessórios">Acessórios</option><option value="Beleza">Beleza</option><option value="Eletrônicos">Eletrônicos</option><option value="Casa">Casa</option><option value="Outros">Outros</option></select>
+                <label class="field-label">Descrição do produto</label>
+                <textarea class="input-field" id="prodDescInput" rows="2" maxlength="500" placeholder="Descreva o produto, material, detalhes ou ingredientes..."></textarea>
+                <label class="field-label">Fotos do produto (até 8 imagens)</label>
+                <label class="upload-box" for="prodImgFile">Adicionar fotos e mostrar variedades</label>
+                <input type="file" id="prodImgFile" accept="image/jpeg,image/png,image/webp" multiple style="display:none;" onchange="handleProductGalleryUpload(this)" />
+                <div id="productPhotoPreviewGrid" class="product-image-preview-grid"></div>
                 <img id="previewProd" class="upload-preview" alt="Prévia do produto" />
-
+                <div id="productVariantsForm" class="variant-section" style="display:none;">
+                  <div class="variant-heading"><span>Disponibilidade e variações</span><span class="product-available-pill">Moda / Vestuário</span></div>
+                  <label class="field-label" style="margin-top:4px;">Tamanhos disponíveis</label>
+                  <input class="input-field" id="prodSizesInput" placeholder="Ex.: PP, P, M, G, GG, XG" maxlength="120" />
+                  <label class="field-label">Cores disponíveis</label>
+                  <input class="input-field" id="prodColorsInput" placeholder="Ex.: Preto, Branco, Azul, Rosa" maxlength="160" />
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <div><label class="field-label">Estoque total (opcional)</label><input class="input-field" id="prodStockInput" type="number" min="0" step="1" placeholder="Ex.: 15" /></div>
+                    <div><label class="field-label">Disponibilidade</label><select class="input-field" id="prodAvailableInput"><option value="true">Disponível</option><option value="false">Indisponível</option></select></div>
+                  </div>
+                  <p style="font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.45;">Separe tamanhos e cores por vírgula. O cliente escolherá as opções antes de adicionar ao carrinho.</p>
+                </div>
                 <button type="button" id="prodSaveBtn" class="btn btn-primary btn-full" onclick="addProduct()">Adicionar ao Catálogo</button>
                 <button type="button" id="prodCancelBtn" class="btn btn-outline btn-full" style="display:none;" onclick="cancelProductEdit()">Cancelar edição</button>
               </div>
@@ -1894,6 +1945,13 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
               <div id="driverMapHint" style="font-size:11.5px; color:var(--muted); margin-top:6px;">Fique online e ative o GPS para acompanhar sua posição e a rota do chamado.</div>
             </div>
 
+            <div class="card" id="driverVehicleCard">
+              <h3 style="font-size:15px;margin-bottom:4px;">Dados da motocicleta</h3>
+              <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Essas informações aparecem para o passageiro quando você aceitar uma corrida.</p>
+              <label class="field-label">Modelo da moto</label><input class="input-field" id="driverVehicleModelInput" maxlength="80" placeholder="Ex.: Honda CG 160 Titan" />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div><label class="field-label">Cor</label><input class="input-field" id="driverVehicleColorInput" maxlength="40" placeholder="Ex.: Prata" /></div><div><label class="field-label">Placa</label><input class="input-field" id="driverVehiclePlateInput" maxlength="10" placeholder="ABC1D23" style="text-transform:uppercase;" /></div></div>
+              <button type="button" class="btn btn-primary btn-full" onclick="saveDriverVehicle()">Salvar dados da moto</button>
+            </div>
             <div class="sec-head">
               <h3>Chamados Disponíveis</h3>
               <button type="button" class="btn btn-soft btn-sm" onclick="renderIncomingRideRequests(true)">↻ Buscar</button>
@@ -2382,7 +2440,9 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
           <button type="button" class="modal-close-x" onclick="closeModal('modalProductDetail')" aria-label="Fechar">✕</button>
         </div>
       </div>
-      <img id="prodDetailImg" class="prod-detail-img" src="" alt="Produto" />
+      <div class="product-gallery-main"><img id="prodDetailImg" src="" alt="Produto" /></div>
+      <div id="prodDetailGallery" class="product-gallery-thumbs"></div>
+      <div id="prodVariantSelector"></div>
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:6px;">
         <h2 id="prodDetailName" style="font-size:19px; font-weight:800;">Produto</h2>
         <span id="prodDetailBadge" class="role-badge" style="display:none;">-0%</span>
@@ -2555,6 +2615,11 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
     let lastRideRoute = null;
     let mapPickMode = "destination";
     let passengerCoords = null;
+    let passengerRideMapInstance = null;
+    let passengerRidePickupMarker = null;
+    let passengerRideDestinationMarker = null;
+    let passengerRideDriverMarker = null;
+    let passengerRideDriverRoute = null;
 
     // Pilot Map (Ponto 2) & City Stores Map (Ponto 10)
     let driverMapInstance = null;
@@ -2575,7 +2640,12 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
     let uploadedCoverUrl = "";
     let uploadedLogoUrl = "";
     let uploadedProdUrl = "";
+    let uploadedProductPhotos = [];
+    let productEditingPhotos = [];
+    let detailModalVariant = { tamanho: "", cor: "" };
+    let detailModalPhotoIndex = 0;
     let uploadedServicePhotoUrl = "";
+    let uploadedServiceBannerUrl = "";
     let activeServiceCategory = "Todos";
     let selectedOnboardingRoleKey = "cliente";
 
@@ -2592,6 +2662,123 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
     // =========================================================================
     // 3. HELPERS & IN-APP SOUND / VIBRATION / BIG ALERT (PONTO 4)
     // =========================================================================
+
+    // Metadados versionados no campo descricao: compatibilidade com bases antigas.
+    function encodeICMeta(description, meta) {
+      const clean = String(description || "").replace(/\n?<!--IC_META_V1:[A-Za-z0-9+/=]+-->$/, "").trim();
+      let marker = "";
+      try { marker = btoa(unescape(encodeURIComponent(JSON.stringify(meta || {})))); } catch {}
+      return marker ? `${clean}${clean ? "\n\n" : ""}<!--IC_META_V1:${marker}-->` : clean;
+    }
+    function decodeICMeta(description) {
+      const raw = String(description || "");
+      const match = raw.match(/(?:\n\n)?<!--IC_META_V1:([A-Za-z0-9+/=]+)-->$/);
+      if (!match) return { description: raw, meta: {} };
+      try {
+        const json = decodeURIComponent(escape(atob(match[1])));
+        return { description: raw.slice(0, match.index).trim(), meta: JSON.parse(json) || {} };
+      } catch { return { description: raw, meta: {} }; }
+    }
+    function normalizeProductRow(row) {
+      const d = decodeICMeta(row?.descricao || "");
+      return { ...row, descricao: d.description, fotos: Array.isArray(row?.fotos) && row.fotos.length ? row.fotos : (Array.isArray(d.meta.fotos) ? d.meta.fotos : []), variantes: (row?.variantes && (Array.isArray(row.variantes.tamanhos) || Array.isArray(row.variantes.cores))) ? row.variantes : (d.meta.variantes || {}), disponivel: row?.disponivel !== false && d.meta.disponivel !== false, estoque: row?.estoque ?? d.meta.estoque ?? null, categoria: row?.categoria || d.meta.categoria || "" };
+    }
+    function normalizeServiceProviderRow(row) {
+      const d = decodeICMeta(row?.descricao || "");
+      return { ...row, descricao: d.description, foto_url: row?.foto_url || d.meta.foto_url || "", banner_url: row?.banner_url || d.meta.banner_url || "", servicos: row?.servicos || d.meta.servicos || "" };
+    }
+    function productPhotos(product) {
+      const list = Array.isArray(product?.fotos) ? product.fotos.filter(Boolean) : [];
+      if (product?.foto_url && !list.includes(product.foto_url)) list.unshift(product.foto_url);
+      return [...new Set(list)].slice(0, 8);
+    }
+    function productHasVariants(product) {
+      const v = product?.variantes || {};
+      return (Array.isArray(v.tamanhos) && v.tamanhos.length > 0) || (Array.isArray(v.cores) && v.cores.length > 0);
+    }
+    function parseCsvOptions(value) {
+      return [...new Set(String(value || "").split(/[,;\n]/).map(x => x.trim()).filter(Boolean))].slice(0, 30);
+    }
+    function isVariantCategory(category) {
+      return ["moda", "roupas", "calçados", "infantil", "vestuário", "vestuario"].includes(String(category || "").trim().toLowerCase());
+    }
+    function toggleProductVariantsForm() {
+      const cat = document.getElementById("prodCategoryInput")?.value || getMyStore()?.categoria || "";
+      const box = document.getElementById("productVariantsForm");
+      if (box) box.style.display = isVariantCategory(cat) ? "block" : "none";
+    }
+    function renderProductPhotoPreviews() {
+      const box = document.getElementById("productPhotoPreviewGrid");
+      if (!box) return;
+      box.innerHTML = productEditingPhotos.map((url,i)=>`<div class="product-image-preview-item"><img src="${safeImageUrl(url,DEFAULT_PROD_IMG)}" alt="Foto ${i+1}"/><button type="button" onclick="removeProductPhoto(${i})" aria-label="Remover foto">×</button></div>`).join("");
+      const primary = document.getElementById("previewProd");
+      if (primary && productEditingPhotos.length) { primary.src = safeImageUrl(productEditingPhotos[0],DEFAULT_PROD_IMG); primary.style.display="block"; }
+      else if (primary) primary.style.display="none";
+    }
+    function removeProductPhoto(index) { productEditingPhotos.splice(index,1); uploadedProductPhotos = [...productEditingPhotos]; uploadedProdUrl = productEditingPhotos[0] || ""; renderProductPhotoPreviews(); }
+    async function handleProductGalleryUpload(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      if (productEditingPhotos.length + files.length > 8) { input.value=""; return triggerPush("Limite de fotos","Cada produto pode ter até 8 fotos."); }
+      for (const f of files) {
+        if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 15*1024*1024) { input.value=""; return triggerPush("Foto inválida","Use JPG, PNG ou WebP com até 15 MB por foto."); }
+      }
+      const btn = input;
+      btn.disabled = true;
+      try {
+        for (const file of files) {
+          if (SUPABASE_READY && currentUser.id !== "demo-user") {
+            const blob = await compressImage(file, 1500, .84);
+            const path = `${currentUser.id}/produto-galeria-${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`;
+            const { error } = await sb.storage.from("imagens-lojas").upload(path, blob, { contentType:"image/jpeg" });
+            if (error) throw error;
+            const { data } = sb.storage.from("imagens-lojas").getPublicUrl(path);
+            if (data?.publicUrl) productEditingPhotos.push(data.publicUrl);
+          } else {
+            productEditingPhotos.push(URL.createObjectURL(file));
+          }
+        }
+        uploadedProductPhotos = [...productEditingPhotos];
+        uploadedProdUrl = productEditingPhotos[0] || "";
+        renderProductPhotoPreviews();
+        triggerPush("Fotos adicionadas", `${files.length} foto(s) incluída(s) na galeria.`);
+      } catch (err) { triggerPush("Erro ao enviar fotos", err?.message || "Verifique o armazenamento do Supabase."); }
+      finally { btn.disabled = false; input.value=""; }
+    }
+    function selectProductGalleryImage(index) {
+      const photos = productPhotos(detailModalProduct);
+      if (!photos[index]) return;
+      detailModalPhotoIndex = index;
+      document.getElementById("prodDetailImg").src = safeImageUrl(photos[index],DEFAULT_PROD_IMG);
+      document.querySelectorAll("#prodDetailGallery .product-gallery-thumb").forEach((el,i)=>el.classList.toggle("active",i===index));
+    }
+    function renderProductDetailGallery(product) {
+      const photos = productPhotos(product);
+      const main = document.getElementById("prodDetailImg");
+      const thumbs = document.getElementById("prodDetailGallery");
+      if (main) main.src = safeImageUrl(photos[0] || product.foto_url,DEFAULT_PROD_IMG);
+      if (thumbs) thumbs.innerHTML = photos.length > 1 ? photos.map((url,i)=>`<button type="button" class="product-gallery-thumb ${i===0?"active":""}" onclick="selectProductGalleryImage(${i})"><img src="${safeImageUrl(url,DEFAULT_PROD_IMG)}" alt="Visualizar foto ${i+1}"/></button>`).join("") : "";
+      detailModalPhotoIndex = 0;
+    }
+    function chooseProductVariant(type, value) {
+      detailModalVariant[type] = value;
+      renderProductVariantSelector(detailModalProduct);
+    }
+    function renderProductVariantSelector(product) {
+      const box = document.getElementById("prodVariantSelector");
+      if (!box) return;
+      const v = product?.variantes || {};
+      const sizes = Array.isArray(v.tamanhos) ? v.tamanhos : [];
+      const colors = Array.isArray(v.cores) ? v.cores : [];
+      if (!sizes.length && !colors.length) { box.innerHTML=""; return; }
+      box.innerHTML = `${sizes.length ? `<div class="variant-section"><div class="variant-heading"><span>Escolha o tamanho</span><span style="color:var(--muted);font-weight:600;">Obrigatório</span></div><div class="variant-options">${sizes.map(x=>`<button type="button" class="variant-chip ${detailModalVariant.tamanho===x?"selected":""}" onclick="chooseProductVariant('tamanho',${JSON.stringify(x).replace(/</g,'\\u003c')})">${escHtml(x)}</button>`).join("")}</div></div>` : ""}${colors.length ? `<div class="variant-section"><div class="variant-heading"><span>Escolha a cor</span><span style="color:var(--muted);font-weight:600;">Obrigatório</span></div><div class="variant-options">${colors.map(x=>`<button type="button" class="variant-chip color-chip ${detailModalVariant.cor===x?"selected":""}" onclick="chooseProductVariant('cor',${JSON.stringify(x).replace(/</g,'\\u003c')})"><span class="variant-swatch" style="background:${colorSwatch(x)}"></span>${escHtml(x)}</button>`).join("")}</div></div>` : ""}`;
+    }
+    function colorSwatch(name) {
+      const n=String(name||"").toLowerCase();
+      const map={preto:"#171717",branco:"#fff",azul:"#2563eb",vermelho:"#dc2626",rosa:"#ec4899",verde:"#16a34a",amarelo:"#eab308",cinza:"#9ca3af",marrom:"#854d0e",roxo:"#9333ea",laranja:"#f97316",bege:"#d6c3a1"};
+      return map[n] || "linear-gradient(135deg,#ddd,#888)";
+    }
+    function selectedVariantLabel(variant) { return [variant?.tamanho && `Tam. ${variant.tamanho}`, variant?.cor && `Cor ${variant.cor}`].filter(Boolean).join(" • "); }
     function escHtml(v) {
       return String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
     }
@@ -2621,15 +2808,35 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
     function getMyStore() {
       return getMyStores()[0] || null;
     }
+    function orderFulfillmentMode(order) {
+      const explicit=String(order?.modalidade||order?.tipo_entrega||"").toLowerCase();
+      if(["pickup","retirada","retirar"].includes(explicit)) return "pickup";
+      if(["delivery","entrega","entregar"].includes(explicit)) return "delivery";
+      const text=String(order?.endereco_entrega||"").toLowerCase();
+      const obs=String(order?.observacoes||"").toLowerCase();
+      return /retirada no local|modalidade: retirada/.test(text+" "+obs)?"pickup":"delivery";
+    }
+    function orderStatusLabel(status) {
+      const map={recebido:"Pedido recebido",preparando:"Preparando",saiu_para_entrega:"Saiu para entrega",pronto_para_retirada:"Pronto para retirada",retirado:"Retirado pelo cliente",entregue:"Entregue",cancelado:"Cancelado",cancelada:"Cancelado"};
+      return map[String(status||"").toLowerCase()]||String(status||"Pedido recebido").replaceAll("_"," ");
+    }
     function isOrderCompletedStatus(status) {
-      const st = String(status || "").toLowerCase();
-      return ["entregue", "concluido", "concluida", "cancelado", "cancelada"].includes(st);
+      const st=String(status||"").toLowerCase();
+      return ["entregue","retirado","concluido","concluida","cancelado","cancelada"].includes(st);
+    }
+    function renderOrderProgress(order) {
+      const mode=orderFulfillmentMode(order);
+      const steps=mode==="pickup"?["recebido","preparando","pronto_para_retirada","retirado"]:["recebido","preparando","saiu_para_entrega","entregue"];
+      const current=steps.indexOf(String(order.status||"recebido").toLowerCase());
+      return `<div class="order-progress">${steps.map((st,i)=>`<div class="order-progress-step ${i<=current?"done":""}">${({recebido:"Recebido",preparando:"Preparando",saiu_para_entrega:"Saiu para entrega",pronto_para_retirada:"Pronto p/ retirar",retirado:"Retirado",entregue:"Entregue"})[st]}</div>`).join("")}</div>`;
     }
     function formatOrderItemsSummary(order) {
       if (Array.isArray(order?.itens) && order.itens.length) {
         const counts = new Map();
         order.itens.forEach(it => {
-          const name = String(it?.nome || "Item");
+          const variant=it?.variacao||{};
+          const suffix=[variant.tamanho&&`Tam. ${variant.tamanho}`,variant.cor&&`Cor ${variant.cor}`].filter(Boolean).join("/");
+          const name = `${String(it?.nome || "Item")}${suffix?` (${suffix})`:""}`;
           const q = Number(it?.qtd || it?.quantidade || 1) || 1;
           counts.set(name, (counts.get(name) || 0) + q);
         });
@@ -2856,7 +3063,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
           sb.from("ic_prestadores_servicos").select("*").order("created_at", { ascending: false })
         ]);
         if (!lojasRes.error && Array.isArray(lojasRes.data)) storesData = lojasRes.data;
-        if (!prodsRes.error && Array.isArray(prodsRes.data)) productsData = prodsRes.data;
+        if (!prodsRes.error && Array.isArray(prodsRes.data)) productsData = prodsRes.data.map(normalizeProductRow);
         try {
           const bn = await sb.from("ic_banners").select("*").order("ordem", { ascending: true });
           if (!bn.error && Array.isArray(bn.data)) bannersData = bn.data;
@@ -2873,7 +3080,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
           ordersData = myOrders;
           ordersData.forEach(o => seenMerchantOrderIds.add(String(o.id)));
         }
-        if (!servRes.error && Array.isArray(servRes.data)) serviceProvidersData = servRes.data;
+        if (!servRes.error && Array.isArray(servRes.data)) serviceProvidersData = servRes.data.map(normalizeServiceProviderRow);
       } catch (err) {
         console.warn("Erro ao carregar dados do Supabase:", err);
       }
@@ -3050,6 +3257,9 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       document.getElementById("profName").value = currentUser?.nome || "";
       document.getElementById("profPhone").value = currentUser?.telefone || "";
       document.getElementById("profPix").value = currentUser?.chave_pix || "";
+      const vm=document.getElementById("driverVehicleModelInput"); if(vm) vm.value=currentUser?.veiculo_modelo||currentUser?.modelo_veiculo||"";
+      const vc=document.getElementById("driverVehicleColorInput"); if(vc) vc.value=currentUser?.veiculo_cor||currentUser?.cor_veiculo||"";
+      const vp=document.getElementById("driverVehiclePlateInput"); if(vp) vp.value=currentUser?.placa||currentUser?.veiculo_placa||"";
       const navLbl = document.getElementById("navPartnerLabel");
       if (navLbl) navLbl.textContent = (!isGuest && isMerchant) ? "Meu negócio" : "Vire parceiro";
       if (document.getElementById("view-parceiro")?.classList.contains("active")) renderPartnerView();
@@ -3106,7 +3316,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
 
       const items = productsData.filter(p => {
         const s = storesData.find(st => String(st.id) === String(p.estabelecimento_id));
-        if (!s || !isStoreVisible(s) || Number(p.preco) <= 0) return false;
+        if (!s || !isStoreVisible(s) || Number(p.preco) <= 0 || p.disponivel === false || (Number.isFinite(Number(p.estoque)) && Number(p.estoque) <= 0)) return false;
         if (!globalSearchQuery) return true;
         return `${p.nome} ${p.categoria} ${s.nome}`.toLowerCase().includes(globalSearchQuery);
       });
@@ -3161,6 +3371,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       const serviceHost = document.getElementById("servicePartnerFormHost");
       if (!land || !host || !serviceHost) return;
       const guest = currentUser.id === "demo-user";
+      const myServiceProfile = serviceProvidersData.find(p => String(p.usuario_id || "") === String(currentUser.id)) || null;
       const role = currentUser?.tipo_perfil || "cliente";
       const isMerchant = !guest && ["loja", "fastfood", "shopping"].includes(role);
       const isDriver = !guest && ["mototaxi", "entregador"].includes(role);
@@ -3178,16 +3389,21 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       const form = `
         <div class="card" id="servicePartnerRegistration" style="margin-top:14px;">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><div class="quick-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg></div><div><strong style="font-size:16px;">Cadastre seu serviço</strong><p style="font-size:12px;color:var(--muted);margin-top:2px;">Crie sua vitrine profissional e seja encontrado.</p></div></div>
-          <label class="field-label">Foto do profissional</label>
-          <label class="service-photo-picker" for="servicePartnerPhoto"><img id="previewServicePhoto" src="" alt="Prévia da foto" style="display:none;" /><span><strong style="display:block;font-size:12.5px;">Adicionar foto de perfil</strong><small style="font-size:11px;color:var(--muted);">JPG, PNG ou WebP • até 15 MB</small></span></label>
+          <label class="field-label">Foto de perfil</label>
+          <label class="service-photo-picker" for="servicePartnerPhoto"><img id="previewServicePhoto" src="${safeImageUrl(myServiceProfile?.foto_url, "https://placehold.co/160x160/e8f4ec/168344?text=Foto")}" alt="Prévia da foto" style="${myServiceProfile?.foto_url ? "display:block;" : "display:none;"}" /><span><strong style="display:block;font-size:12.5px;">Adicionar / trocar foto de perfil</strong><small style="font-size:11px;color:var(--muted);">Foto principal do profissional</small></span></label>
           <input id="servicePartnerPhoto" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handleImageUpload(this,'servico')" />
-          <label class="field-label">Nome profissional</label><input class="input-field" id="serviceProviderName" maxlength="80" placeholder="Como os clientes devem chamar você" />
-          <label class="field-label">Especialidade</label><select class="input-field" id="serviceProviderCategory"><option>Eletricista</option><option>Encanador</option><option>Pedreiro</option><option>Técnico</option><option>Diarista</option><option>Mecânico</option><option>Informática</option><option>Beleza</option><option>Costura</option><option>Aulas particulares</option><option>Outros</option></select>
-          <label class="field-label">Quais serviços você oferece?</label><input class="input-field" id="serviceProviderServices" maxlength="180" placeholder="Ex.: instalação, manutenção, reparos..." />
-          <label class="field-label">WhatsApp para contato</label><input class="input-field" id="serviceProviderPhone" inputmode="tel" maxlength="20" placeholder="(97) 99999-9999" value="${escHtml(currentUser.telefone || "")}" />
-          <label class="field-label">Descrição do seu trabalho</label><textarea class="input-field" id="serviceProviderDescription" rows="4" maxlength="600" placeholder="Conte sua experiência, bairros atendidos, horários e diferenciais."></textarea>
-          <label class="field-label">Bairro / região</label><input class="input-field" id="servNeighborhood" maxlength="80" placeholder="Ex.: Centro, Itamarati" value="Itamarati" />
-          <button type="button" class="btn btn-primary btn-full" onclick="registerServiceProvider()">Publicar meu perfil</button>
+          <label class="field-label">Banner do perfil</label>
+          <label class="upload-box" for="servicePartnerBanner">Adicionar / trocar banner do perfil</label>
+          <input id="servicePartnerBanner" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handleImageUpload(this,'service-banner')" />
+          <img id="previewServiceBanner" class="profile-banner-preview" src="${safeImageUrl(myServiceProfile?.banner_url, "https://placehold.co/900x350/e8f4ec/168344?text=Banner")}" style="${myServiceProfile?.banner_url ? "display:block;" : "display:none;"}" alt="Prévia do banner profissional" />
+          <label class="field-label">Nome profissional</label><input class="input-field" id="serviceProviderName" maxlength="80" placeholder="Como os clientes devem chamar você" value="${escHtml(myServiceProfile?.nome || currentUser.nome || "")}" />
+          <label class="field-label">Especialidade</label><select class="input-field" id="serviceProviderCategory">${["Eletricista","Encanador","Pedreiro","Técnico","Diarista","Mecânico","Informática","Beleza","Costura","Aulas particulares","Outros"].map(v=>`<option value="${v}" ${myServiceProfile?.categoria===v?"selected":""}>${v}</option>`).join("")}</select>
+          <label class="field-label">Quais serviços você oferece?</label><input class="input-field" id="serviceProviderServices" maxlength="180" placeholder="Ex.: instalação, manutenção, reparos..." value="${escHtml(myServiceProfile?.servicos || "")}" />
+          <label class="field-label">WhatsApp para contato</label><input class="input-field" id="serviceProviderPhone" inputmode="tel" maxlength="20" placeholder="(97) 99999-9999" value="${escHtml(myServiceProfile?.whatsapp || currentUser.telefone || "")}" />
+          <label class="field-label">Descrição do seu trabalho</label><textarea class="input-field" id="serviceProviderDescription" rows="4" maxlength="600" placeholder="Conte sua experiência, bairros atendidos, horários e diferenciais.">${escHtml(myServiceProfile?.descricao || "")}</textarea>
+          <label class="field-label">Bairro / região</label><input class="input-field" id="servNeighborhood" maxlength="80" placeholder="Ex.: Centro, Itamarati" value="${escHtml(myServiceProfile?.bairro || "Itamarati")}" />
+          <button type="button" class="btn btn-primary btn-full" onclick="saveServiceProviderProfile()">${myServiceProfile ? "Salvar alterações do perfil" : "Publicar meu perfil"}</button>
+          ${myServiceProfile ? `<p style="font-size:10.5px;color:var(--primary-text);margin-top:8px;text-align:center;">Você já tem um perfil publicado. As alterações serão aplicadas nele.</p>` : ""}
           <p style="font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px;">Seu perfil aparecerá em Explorar → Serviços. Não precisa cadastrar uma loja.</p>
         </div>`;
       const intro = `<div class="pt-hero"><h2>Vire parceiro do Itamarati Conecta</h2><ul><li>Divulgue seu negócio ou seu trabalho</li><li>Conecte-se com clientes da cidade</li><li>Receba contatos e oportunidades pelo celular</li></ul></div>`;
@@ -3429,7 +3645,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       if (!list.length) { c.innerHTML = head + `<div class="empty-box">Nenhum estabelecimento nesta categoria ainda.</div>`; return; }
 
       const ids = new Set(list.map(s => String(s.id)));
-      const prods = productsData.filter(p => ids.has(String(p.estabelecimento_id)));
+      const prods = productsData.filter(p => ids.has(String(p.estabelecimento_id)) && p.disponivel !== false && !(Number.isFinite(Number(p.estoque)) && Number(p.estoque) <= 0));
       const storeOff = id => Math.max(0, ...prods.filter(p => String(p.estabelecimento_id) === String(id)).map(discPct));
       const deals = prods.filter(discPct).sort((a, b) => discPct(b) - discPct(a)).slice(0, 10);
       const maxOff = deals.length ? discPct(deals[0]) : 0;
@@ -3492,7 +3708,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       const hero = document.getElementById("shopHeroBox");
       if (hero) {
         const ids0 = new Set(shopStores.map(s => String(s.id)));
-        const all0 = productsData.filter(p => ids0.has(String(p.estabelecimento_id)));
+        const all0 = productsData.filter(p => ids0.has(String(p.estabelecimento_id)) && p.disponivel !== false && !(Number.isFinite(Number(p.estoque)) && Number(p.estoque) <= 0));
         const deals = all0.filter(discPct).sort((a, b) => discPct(b) - discPct(a)).slice(0, 10);
         let h = globalSearchQuery ? "" : bannerStrip("comercio");
         if (!globalSearchQuery && deals.length) {
@@ -3509,7 +3725,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       }
 
       const shopIds = new Set(shopStores.map(s => String(s.id)));
-      const shopProds = productsData.filter(p => shopIds.has(String(p.estabelecimento_id)));
+      const shopProds = productsData.filter(p => shopIds.has(String(p.estabelecimento_id)) && p.disponivel !== false && !(Number.isFinite(Number(p.estoque)) && Number(p.estoque) <= 0));
       if (!shopProds.length) {
         prodsGrid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">Nenhum produto em destaque nesta categoria.</div>`;
       } else {
@@ -3659,7 +3875,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
 
       const grid = document.getElementById("modalStoreProductsGrid");
       grid.replaceChildren();
-      const prods = productsData.filter(p => String(p.estabelecimento_id) === String(store.id));
+      const prods = productsData.filter(p => String(p.estabelecimento_id) === String(store.id) && p.disponivel !== false && !(Number.isFinite(Number(p.estoque)) && Number(p.estoque) <= 0));
 
       if (!prods.length) {
         grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">Nenhum produto cadastrado neste catálogo ainda.</div>`;
@@ -3709,7 +3925,9 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       detailModalOpenStoreAfter = !!openStoreContext;
 
       document.getElementById("prodDetailStoreName").textContent = store?.nome || "Detalhes do Produto";
-      document.getElementById("prodDetailImg").src = safeImageUrl(p.foto_url, DEFAULT_PROD_IMG);
+      renderProductDetailGallery(p);
+      detailModalVariant = { tamanho: "", cor: "" };
+      renderProductVariantSelector(p);
       document.getElementById("prodDetailName").textContent = p.nome;
 
       const price = Number(p.preco || 0);
@@ -3736,9 +3954,9 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       loadReviews("produto", p.id);
 
       const addBtn = document.getElementById("prodDetailAddBtn");
-      if (store?.aberto === false) {
+      if (store?.aberto === false || p.disponivel === false || (Number.isFinite(Number(p.estoque)) && Number(p.estoque) <= 0)) {
         addBtn.disabled = true;
-        addBtn.textContent = "Estabelecimento Fechado";
+        addBtn.textContent = store?.aberto === false ? "Estabelecimento Fechado" : "Produto indisponível";
       } else {
         addBtn.disabled = false;
         addBtn.textContent = isCommerceProduct(p) ? `🛒 Adicionar ao carrinho (${money(price)})` : `+ Adicionar (${money(price)})`;
@@ -3770,14 +3988,18 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       const p = detailModalProduct;
       const storeId = p.estabelecimento_id;
       const qty = detailModalQty;
+      const variantMeta = p.variantes || {};
+      if ((variantMeta.tamanhos?.length && !detailModalVariant.tamanho) || (variantMeta.cores?.length && !detailModalVariant.cor)) return triggerPush("Escolha as opções", "Selecione o tamanho e a cor antes de adicionar ao carrinho.");
+      const chosenVariant = { tamanho: detailModalVariant.tamanho || "", cor: detailModalVariant.cor || "" };
       const stOpen = storesData.find(s => String(s.id) === String(storeId));
       if (stOpen?.aberto === false) {
         closeModal("modalProductDetail");
         return triggerPush("Estabelecimento fechado", "Este local não está aceitando pedidos no momento.");
       }
+      if (p.disponivel === false || (Number.isFinite(Number(p.estoque)) && Number(p.estoque) <= 0)) return triggerPush("Produto indisponível", "Este item está temporariamente indisponível.");
 
       closeModal("modalProductDetail");
-      if (isCommerceProduct(p)) return addToCart(p.id, qty);
+      if (isCommerceProduct(p)) return addToCart(p.id, qty, chosenVariant);
 
       if (detailModalOpenStoreAfter || !activeStore || String(activeStore.id) !== String(storeId)) {
         openStoreById(storeId, true);
@@ -3806,7 +4028,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
     // =========================================================================
     let cartItems = (() => {
       const a = safeReadJSON("ic_cart", []);
-      return Array.isArray(a) ? a.filter(x => x && x.id && Number(x.qty) > 0).map(x => ({ id: String(x.id), qty: Math.min(20, Math.max(1, Number(x.qty) || 1)) })) : [];
+      return Array.isArray(a) ? a.filter(x => x && x.id && Number(x.qty) > 0).map(x => ({ id:String(x.id), qty:Math.min(20,Math.max(1,Number(x.qty)||1)), variant:x.variant||{} })) : [];
     })();
 
     function saveCart() { persistLocal("ic_cart", cartItems); }
@@ -3817,37 +4039,39 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       return cartItems.map(i => {
         const p = productsData.find(x => String(x.id) === String(i.id));
         const st = storeOfProduct(p);
-        return p && st ? { p, st, qty: i.qty } : null;
+        return p && st ? { p, st, qty:i.qty, variant:i.variant||{} } : null;
       }).filter(Boolean);
     }
     const cartQty = () => cartLines().reduce((a, l) => a + l.qty, 0);
 
-    function addToCart(prodId, qty = 1) {
-      const p = productsData.find(x => String(x.id) === String(prodId));
-      const st = storeOfProduct(p);
-      if (!p || !st) return;
-      if (st.aberto === false) return triggerPush("Loja fechada", "Este local não está aceitando pedidos no momento.");
-      const line = cartItems.find(i => String(i.id) === String(p.id));
-      if (line) line.qty = Math.min(20, line.qty + qty);
-      else cartItems.push({ id: String(p.id), qty: Math.min(20, qty) });
-      saveCart(); updateCartUI();
-      triggerPush("Adicionado ao carrinho", `${p.nome} está no seu carrinho.`);
+    function addToCart(prodId, qty = 1, variant = {}) {
+      const p=productsData.find(x=>String(x.id)===String(prodId));
+      const st=storeOfProduct(p);
+      if(!p||!st) return;
+      if(st.aberto===false) return triggerPush("Loja fechada","Este local não está aceitando pedidos no momento.");
+      if(p.disponivel===false || (Number.isFinite(Number(p.estoque)) && Number(p.estoque)<=0)) return triggerPush("Produto indisponível","Este item está temporariamente indisponível.");
+      const v={tamanho:variant.tamanho||"",cor:variant.cor||""};
+      if((p.variantes?.tamanhos?.length&&!v.tamanho)||(p.variantes?.cores?.length&&!v.cor)) return openProductDetail(p.id,true);
+      const line=cartItems.find(i=>String(i.id)===String(p.id)&&String(i.variant?.tamanho||"")===v.tamanho&&String(i.variant?.cor||"")===v.cor);
+      if(line) line.qty=Math.min(20,line.qty+qty); else cartItems.push({id:String(p.id),qty:Math.min(20,qty),variant:v});
+      saveCart(); updateCartUI(); triggerPush("Adicionado ao carrinho",`${p.nome}${selectedVariantLabel(v)?" • "+selectedVariantLabel(v):""} está no seu carrinho.`);
     }
 
-    function changeCartQty(prodId, d) {
-      const line = cartItems.find(i => String(i.id) === String(prodId));
+    function changeCartQty(prodId, d, variantEncoded = "") {
+      let wanted={}; try{wanted=variantEncoded?JSON.parse(decodeURIComponent(variantEncoded)):{};}catch{}
+      const line = cartItems.find(i => String(i.id) === String(prodId) && String(i.variant?.tamanho||"")===String(wanted.tamanho||"") && String(i.variant?.cor||"")===String(wanted.cor||""));
       if (!line) return;
       line.qty = Math.min(20, line.qty + d);
       if (line.qty < 1) cartItems = cartItems.filter(i => i !== line);
       saveCart(); updateCartUI();
     }
-    function removeFromCart(prodId) { cartItems = cartItems.filter(i => String(i.id) !== String(prodId)); saveCart(); updateCartUI(); }
+    function removeFromCart(prodId, variantEncoded = "") { let wanted={};try{wanted=variantEncoded?JSON.parse(decodeURIComponent(variantEncoded)):{};}catch{} cartItems=cartItems.filter(i=>!(String(i.id)===String(prodId)&&String(i.variant?.tamanho||"")===String(wanted.tamanho||"")&&String(i.variant?.cor||"")===String(wanted.cor||"")));saveCart();updateCartUI(); }
     function clearCart() { if (!confirm("Esvaziar o carrinho?")) return; cartItems = []; saveCart(); updateCartUI(); }
 
     function removeOrderedFromCart(orderedProducts) {
       const counts = {};
-      orderedProducts.forEach(p => { counts[String(p.id)] = (counts[String(p.id)] || 0) + 1; });
-      cartItems = cartItems.map(i => ({ ...i, qty: i.qty - (counts[i.id] || 0) })).filter(i => i.qty > 0);
+      orderedProducts.forEach(p => { const v=p.__variant||{}; const k=`${p.id}|${v.tamanho||""}|${v.cor||""}`; counts[k]=(counts[k]||0)+1; });
+      cartItems = cartItems.map(i => {const v=i.variant||{};const k=`${i.id}|${v.tamanho||""}|${v.cor||""}`;return {...i,qty:i.qty-(counts[k]||0)};}).filter(i=>i.qty>0);
       saveCart(); updateCartUI();
     }
 
@@ -3883,13 +4107,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
         const closed = g.st.aberto === false;
         const warn = closed ? "Loja fechada no momento" : (sub < min ? `Pedido mínimo ${money(min)} (faltam ${money(min - sub)})` : "");
         return `<div class="cart-group"><strong style="font-size:15px;">🏬 ${escHtml(g.st.nome)}</strong>
-          ${g.lines.map(l => `<div class="cart-line"><img src="${safeImageUrl(l.p.foto_url, DEFAULT_PROD_IMG)}" alt="" />
-            <div style="flex:1; min-width:0;"><div style="font-weight:700; font-size:14px;">${escHtml(l.p.nome)}</div>
-              <div class="ax-price" style="margin-top:2px; font-size:16px;">${money(l.p.preco)}</div>
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px;">
-                <div class="cart-qty"><button type="button" onclick="changeCartQty('${escHtml(l.p.id)}', -1)" aria-label="Menos">−</button><b>${l.qty}</b><button type="button" onclick="changeCartQty('${escHtml(l.p.id)}', 1)" aria-label="Mais">+</button></div>
-                <a href="#" style="color:var(--danger); font-size:12.5px;" onclick="removeFromCart('${escHtml(l.p.id)}'); return false;">Remover</a>
-              </div></div></div>`).join("")}
+          ${g.lines.map(l => {const vEnc=encodeURIComponent(JSON.stringify(l.variant||{}));return `<div class="cart-line"><img src="${safeImageUrl(productPhotos(l.p)[0]||l.p.foto_url,DEFAULT_PROD_IMG)}" alt="" /><div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14px;">${escHtml(l.p.nome)}</div>${selectedVariantLabel(l.variant)?`<div style="font-size:11px;color:var(--muted);margin-top:3px;">${escHtml(selectedVariantLabel(l.variant))}</div>`:""}<div class="ax-price" style="margin-top:2px;font-size:16px;">${money(l.p.preco)}</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;"><div class="cart-qty"><button type="button" onclick="changeCartQty('${escHtml(l.p.id)}',-1,'${vEnc}')" aria-label="Menos">−</button><b>${l.qty}</b><button type="button" onclick="changeCartQty('${escHtml(l.p.id)}',1,'${vEnc}')" aria-label="Mais">+</button></div><a href="#" style="color:var(--danger);font-size:12.5px;" onclick="removeFromCart('${escHtml(l.p.id)}','${vEnc}');return false;">Remover</a></div></div></div>`}).join("")}
           <div class="ax-meta" style="margin-top:8px;">Subtotal: ${money(sub)} • Entrega: ${fee ? money(fee) : "Grátis"}</div>
           ${warn ? `<div class="ax-meta" style="color:var(--danger); font-weight:700;">${warn}</div>` : ""}
           <button type="button" class="btn btn-primary btn-full" style="margin-top:10px;" ${(closed || sub < min) ? "disabled" : ""} onclick="checkoutCartStore('${escHtml(String(g.st.id))}')">Finalizar pedido • ${money(sub + fee)}</button></div>`;
@@ -3902,7 +4120,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       const st = lines[0].st;
       if (st.aberto === false) return triggerPush("Loja fechada", "Este local não está aceitando pedidos no momento.");
       activeStore = st;
-      bag = lines.flatMap(l => Array(l.qty).fill(l.p));
+      bag = lines.flatMap(l => Array(l.qty).fill(null).map(()=>({...l.p,__variant:{...(l.variant||{})}})));
       closeModal("modalCart");
       finalizeOrder();
     }
@@ -3914,6 +4132,8 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       }
       const p = productsData.find(x => String(x.id) === String(prodId));
       if (!p) return;
+      if (p.disponivel === false || (Number.isFinite(Number(p.estoque)) && Number(p.estoque) <= 0)) return triggerPush("Produto indisponível", "Este item está temporariamente indisponível.");
+      if (productHasVariants(p)) return openProductDetail(p.id, true);
       bag.push(p);
       updateBagBar();
       triggerPush("Item adicionado", `${p.nome} foi colocado na sacola.`);
@@ -3984,7 +4204,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       for (const b of bag) {
         const prod = productsData.find(x => String(x.id) === String(b.id) && String(x.estabelecimento_id) === String(activeStore.id));
         if (!prod) return triggerPush("Item indisponível", `"${b.nome}" não está mais disponível. Revise a sacola.`);
-        items.push(prod);
+        items.push({ ...prod, __variant: b.__variant || {} });
       }
       const round2 = v => Math.round(v * 100) / 100;
       const subtotal = round2(items.reduce((s, p) => s + Number(p.preco || 0), 0));
@@ -4000,15 +4220,15 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       btn.textContent = "Enviando pedido...";
 
       try {
-        const { data: serverOrder, error } = await sb.from("pedidos").insert({
-          cliente_id: currentUser.id,
-          estabelecimento_id: activeStore.id,
-          itens: items.map(p => ({ produto_id: p.id, nome: p.nome, preco: Number(p.preco), foto_url: p.foto_url || null })),
-          total,
-          endereco_entrega: fullAddr,
-          observacoes: `Pagamento: ${payment}${notes ? " | " + notes : ""}`.slice(0, 400),
-          status: "recebido"
-        }).select().single();
+        const orderPayload = {
+          cliente_id: currentUser.id, estabelecimento_id: activeStore.id,
+          itens: items.map(p => ({ produto_id:p.id,nome:p.nome,preco:Number(p.preco),foto_url:p.foto_url||null,variacao:p.__variant||{} })),
+          total, endereco_entrega:fullAddr, modalidade:mode,
+          observacoes:`Pagamento: ${payment}${notes ? " | " + notes : ""}`.slice(0,400), status:"recebido"
+        };
+        let orderRes = await sb.from("pedidos").insert(orderPayload).select().single();
+        if (orderRes.error && /modalidade|column/i.test(orderRes.error.message||"")) orderRes = await sb.from("pedidos").insert({...orderPayload,observacoes:`Modalidade: ${mode === "pickup" ? "RETIRADA" : "ENTREGA"} | ${orderPayload.observacoes}`}).select().single();
+        const serverOrder=orderRes.data, error=orderRes.error;
         if (error || !serverOrder) throw error || new Error("Pedido não registrado.");
 
         ordersData.unshift(serverOrder);
@@ -4077,7 +4297,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
         favStores.forEach(s => sBox.appendChild(createStoreCardElement(s)));
       }
 
-      const favProds = productsData.filter(p => favoriteProductIds.includes(String(p.id)));
+      const favProds = productsData.filter(p => favoriteProductIds.includes(String(p.id)) && p.disponivel !== false);
       if (!favProds.length) {
         pGrid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">Nenhum item favoritado ainda.</div>`;
       } else {
@@ -4139,10 +4359,12 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
         c.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong>${escHtml(o.loja_nome || store?.nome || "Pedido Local")}</strong>
-            <span class="role-badge">${escHtml(o.status || "recebido")}</span>
+            <span class="role-badge">${escHtml(orderStatusLabel(o.status))}</span>
           </div>
-          <p style="font-size:12.5px; color:var(--muted); margin:5px 0;">${escHtml(formatOrderItemsSummary(o))} • <strong>${money(o.total)}</strong></p>
-          <p style="font-size:11.5px; color:var(--muted);">${escHtml(o.endereco_entrega || "")}</p>
+          <div style="margin-top:8px;"><span class="order-mode-pill">${orderFulfillmentMode(o)==="pickup"?"Retirada no estabelecimento":"Entrega no endereço"}</span></div>
+          <p style="font-size:12.5px;color:var(--muted);margin:7px 0;">${escHtml(formatOrderItemsSummary(o))} • <strong>${money(o.total)}</strong></p>
+          <p style="font-size:11.5px;color:var(--muted);">${escHtml(o.endereco_entrega || "")}</p>
+          ${renderOrderProgress(o)}
         `;
         ordBox.appendChild(c);
       });
@@ -4162,8 +4384,9 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       if (!p) return triggerPush("Perfil não encontrado", "Atualize a lista e tente novamente.");
       const phone = String(p.whatsapp || "").replace(/\D/g, "");
       const photo = p.foto_url || p.foto || "";
+      const banner = p.banner_url || photo;
       const contact = phone.length >= 10 ? `<a class="btn btn-primary btn-full" href="https://wa.me/${phone.startsWith("55") ? phone : "55" + phone}?text=${encodeURIComponent("Olá! Encontrei seu perfil no Itamarati Conecta e gostaria de informações.")}" target="_blank" rel="noopener">Conversar pelo WhatsApp</a>` : `<div class="empty-box">Este profissional ainda não informou um WhatsApp válido.</div>`;
-      document.getElementById("serviceProfileContent").innerHTML = `<div class="service-profile-cover">${photo ? `<img src="${safeImageUrl(photo)}" alt="Foto de ${escHtml(p.nome)}" />` : `<div style="height:100%;display:grid;place-items:center;color:var(--muted);font-size:48px;font-weight:900;">${escHtml((p.nome || "P").slice(0,1).toUpperCase())}</div>`}</div><div style="padding:0 4px 8px;"><img class="service-profile-avatar" src="${safeImageUrl(photo, "https://placehold.co/160x160/e8f4ec/168344?text=IC")}" alt="Foto do profissional" /><div class="service-profile-name">${escHtml(p.nome || "Profissional")}</div><div style="color:var(--primary-text);font-size:12px;font-weight:800;margin-top:4px;">${escHtml(p.categoria || "Prestador de serviços")}</div><div style="font-size:12px;color:var(--muted);margin-top:5px;">${escHtml(p.bairro || "Itamarati")}</div><div class="card" style="margin:14px 0;"><strong style="font-size:13px;">Serviços oferecidos</strong><p style="font-size:13px;line-height:1.55;margin-top:6px;">${escHtml(p.servicos || p.servico || p.categoria || "Consulte o profissional para saber mais.")}</p><div style="height:1px;background:var(--border);margin:12px 0;"></div><strong style="font-size:13px;">Sobre o profissional</strong><p style="font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:6px;white-space:pre-wrap;">${escHtml(p.descricao || "Atendimento local em Itamarati.")}</p></div>${contact}</div>`;
+      document.getElementById("serviceProfileContent").innerHTML = `<img class="service-banner-profile" src="${safeImageUrl(banner, "https://placehold.co/900x350/e8f4ec/168344?text=Perfil+profissional")}" alt="Banner de ${escHtml(p.nome)}" /><div style="padding:0 4px 8px;"><img class="service-profile-avatar" src="${safeImageUrl(photo, "https://placehold.co/160x160/e8f4ec/168344?text=IC")}" alt="Foto do profissional" /><div class="service-profile-name">${escHtml(p.nome || "Profissional")}</div><div style="color:var(--primary-text);font-size:12px;font-weight:800;margin-top:4px;">${escHtml(p.categoria || "Prestador de serviços")}</div><div style="font-size:12px;color:var(--muted);margin-top:5px;">${escHtml(p.bairro || "Itamarati")}</div><div class="card" style="margin:14px 0;"><strong style="font-size:13px;">Serviços oferecidos</strong><p style="font-size:13px;line-height:1.55;margin-top:6px;">${escHtml(p.servicos || p.servico || p.categoria || "Consulte o profissional para saber mais.")}</p><div style="height:1px;background:var(--border);margin:12px 0;"></div><strong style="font-size:13px;">Sobre o profissional</strong><p style="font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:6px;white-space:pre-wrap;">${escHtml(p.descricao || "Atendimento local em Itamarati.")}</p></div>${contact}</div>`;
       openModal("modalServiceProfile");
     }
 
@@ -4189,37 +4412,46 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       });
     }
 
-    async function registerServiceProvider() {
-      if (currentUser.id === "demo-user") { openOnboardingModal("register"); return triggerPush("Entre na sua conta", "Crie sua conta para publicar seu perfil profissional."); }
-      const nome = (document.getElementById("serviceProviderName")?.value || "").trim();
-      const categoria = document.getElementById("serviceProviderCategory")?.value || "Outros";
-      const whatsapp = (document.getElementById("serviceProviderPhone")?.value || "").trim();
-      const bairro = (document.getElementById("servNeighborhood")?.value || "Itamarati").trim();
-      const descricao = (document.getElementById("serviceProviderDescription")?.value || "").trim();
-      const servicos = (document.getElementById("serviceProviderServices")?.value || "").trim();
-      if (!nome || whatsapp.replace(/\D/g, "").length < 10) return triggerPush("Confira os dados", "Informe seu nome e um WhatsApp com DDD.");
-      if (!descricao && !servicos) return triggerPush("Conte sobre seu trabalho", "Adicione uma descrição ou informe os serviços oferecidos.");
-      const base = { usuario_id: currentUser.id, nome, categoria, whatsapp, bairro, descricao, ativo: true };
-      const rich = { ...base, servicos, foto_url: uploadedServicePhotoUrl || null };
-      let saved;
-      if (SUPABASE_READY) {
-        let res = await sb.from("ic_prestadores_servicos").insert(rich).select().single();
-        if (res.error && /servicos|foto_url|column/i.test(res.error.message || "")) res = await sb.from("ic_prestadores_servicos").insert({ ...base, foto_url: uploadedServicePhotoUrl || null }).select().single();
-        if (res.error && /foto_url|column/i.test(res.error.message || "")) res = await sb.from("ic_prestadores_servicos").insert(base).select().single();
-        if (res.error || !res.data) return triggerPush("Não foi possível publicar", res.error?.message || "Tente novamente.");
-        saved = { ...res.data, servicos: res.data.servicos || servicos, foto_url: res.data.foto_url || uploadedServicePhotoUrl };
-      } else saved = { id: `serv-${Date.now()}`, ...rich };
-      serviceProvidersData.unshift(saved);
-      persistLocal("ic_service_providers", serviceProvidersData);
-      ["serviceProviderName","serviceProviderPhone","serviceProviderDescription","serviceProviderServices"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
-      uploadedServicePhotoUrl = "";
-      const preview = document.getElementById("previewServicePhoto"); if (preview) { preview.src = ""; preview.style.display = "none"; }
-      renderServiceProviders();
-      triggerPush("Perfil publicado", "Seu perfil profissional já está na vitrine de serviços.");
-      switchNav("explorar"); openExploreSub("servicos");
+    async function saveServiceProviderProfile() {
+      if(currentUser.id==="demo-user"){openOnboardingModal("register");return triggerPush("Entre na sua conta","Crie sua conta para publicar seu perfil profissional.");}
+      const nome=document.getElementById("serviceProviderName")?.value.trim()||"";
+      const categoria=document.getElementById("serviceProviderCategory")?.value||"Outros";
+      const whatsapp=document.getElementById("serviceProviderPhone")?.value.trim()||"";
+      const bairro=document.getElementById("servNeighborhood")?.value.trim()||"Itamarati";
+      const descricao=document.getElementById("serviceProviderDescription")?.value.trim()||"";
+      const servicos=document.getElementById("serviceProviderServices")?.value.trim()||"";
+      if(!nome||whatsapp.replace(/\D/g,"").length<10) return triggerPush("Confira os dados","Informe seu nome e um WhatsApp com DDD.");
+      if(!descricao&&!servicos) return triggerPush("Conte sobre seu trabalho","Adicione uma descrição ou informe os serviços oferecidos.");
+      const existing=serviceProvidersData.find(p=>String(p.usuario_id||"")===String(currentUser.id));
+      const foto_url=uploadedServicePhotoUrl||existing?.foto_url||"";
+      const banner_url=uploadedServiceBannerUrl||existing?.banner_url||"";
+      const meta={foto_url,banner_url,servicos};
+      const descEncoded=encodeICMeta(descricao,meta);
+      const rich={usuario_id:currentUser.id,nome,categoria,whatsapp,bairro,descricao:descEncoded,servicos,foto_url,banner_url,ativo:true};
+      let result;
+      if(SUPABASE_READY){
+        if(existing){
+          result=await sb.from("ic_prestadores_servicos").update(rich).eq("id",existing.id).select().single();
+          if(result.error&&/(servicos|foto_url|banner_url|column)/i.test(result.error.message||"")) result=await sb.from("ic_prestadores_servicos").update({usuario_id:currentUser.id,nome,categoria,whatsapp,bairro,descricao:descEncoded,ativo:true}).eq("id",existing.id).select().single();
+        } else {
+          result=await sb.from("ic_prestadores_servicos").insert(rich).select().single();
+          if(result.error&&/(servicos|foto_url|banner_url|column)/i.test(result.error.message||"")) result=await sb.from("ic_prestadores_servicos").insert({usuario_id:currentUser.id,nome,categoria,whatsapp,bairro,descricao:descEncoded,ativo:true}).select().single();
+        }
+        if(result.error||!result.data) return triggerPush("Não foi possível salvar perfil",result.error?.message||"Tente novamente.");
+        const normalized=normalizeServiceProviderRow({...result.data,...meta,descricao:descEncoded});
+        if(existing) Object.assign(existing,normalized); else serviceProvidersData.unshift(normalized);
+      } else {
+        const local={...(existing||{}),id:existing?.id||`serv-${Date.now()}`,usuario_id:currentUser.id,nome,categoria,whatsapp,bairro,descricao,...meta,ativo:true};
+        if(existing) Object.assign(existing,local); else serviceProvidersData.unshift(local);
+      }
+      persistLocal("ic_service_providers",serviceProvidersData);
+      uploadedServicePhotoUrl=""; uploadedServiceBannerUrl="";
+      renderServiceProviders(); renderPartnerView();
+      triggerPush(existing?"Perfil atualizado":"Perfil publicado", "Foto de perfil, banner e informações salvos.");
     }
+    async function registerServiceProvider(){return saveServiceProviderProfile();}
 
-    const saveServiceProvider = registerServiceProvider;
+    const saveServiceProvider = saveServiceProviderProfile;
 
     // =========================================================================
     // 10. MOBILITY: LEAFLET MAP, PILOT MAP, GEOCODING, OSRM & REALTIME RIDES
@@ -4518,6 +4750,41 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       }
     }
 
+
+    function initPassengerRideMap(ride) {
+      const el=document.getElementById("passengerRideMap");
+      if(!el||!window.L||!ride) return;
+      const origin=Number.isFinite(Number(ride.origem_lat))&&Number.isFinite(Number(ride.origem_lng))?[Number(ride.origem_lat),Number(ride.origem_lng)]:null;
+      const dest=Number.isFinite(Number(ride.destino_lat))&&Number.isFinite(Number(ride.destino_lng))?[Number(ride.destino_lat),Number(ride.destino_lng)]:null;
+      if(!passengerRideMapInstance){
+        passengerRideMapInstance=L.map(el,{zoomControl:false,scrollWheelZoom:false}).setView(origin||ITAMARATI_CENTER,14);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(passengerRideMapInstance);
+      }
+      if(passengerRidePickupMarker) passengerRideMapInstance.removeLayer(passengerRidePickupMarker);
+      if(passengerRideDestinationMarker) passengerRideMapInstance.removeLayer(passengerRideDestinationMarker);
+      passengerRidePickupMarker=origin?L.marker(origin).addTo(passengerRideMapInstance).bindPopup("Seu ponto de embarque"):null;
+      passengerRideDestinationMarker=dest?L.marker(dest).addTo(passengerRideMapInstance).bindPopup("Destino da corrida"):null;
+      const points=[origin,dest].filter(Boolean);
+      if(points.length>1) passengerRideMapInstance.fitBounds(L.latLngBounds(points),{padding:[24,24]});
+      else if(origin) passengerRideMapInstance.setView(origin,15);
+      setTimeout(()=>passengerRideMapInstance?.invalidateSize(true),220);
+    }
+    async function updatePassengerRideDriverLocation(lat,lng) {
+      if(!passengerRideMapInstance||!window.L||!Number.isFinite(Number(lat))||!Number.isFinite(Number(lng))) return;
+      const pt=[Number(lat),Number(lng)];
+      if(!passengerRideDriverMarker) passengerRideDriverMarker=L.circleMarker(pt,{radius:9,color:"#fff",weight:3,fillColor:"#168344",fillOpacity:1}).addTo(passengerRideMapInstance).bindPopup("Localização do mototaxista");
+      else passengerRideDriverMarker.setLatLng(pt);
+      const ride=activeRideRecord;
+      if(ride?.origem_lat!=null&&ride?.origem_lng!=null){
+        try{
+          const route=await getRoute({lat:Number(lat),lng:Number(lng)},{lat:Number(ride.origem_lat),lng:Number(ride.origem_lng)});
+          if(passengerRideDriverRoute) passengerRideMapInstance.removeLayer(passengerRideDriverRoute);
+          passengerRideDriverRoute=L.geoJSON(route.geometry,{style:{color:"#2563EB",weight:5,opacity:.92}}).addTo(passengerRideMapInstance);
+          passengerRideMapInstance.fitBounds(passengerRideDriverRoute.getBounds(),{padding:[24,24]});
+        }catch{}
+      }
+    }
+
     async function handleRideRealtimeUpdate(ride) {
       if (!ride) return;
       activeRideRecord = ride;
@@ -4528,6 +4795,8 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
         activeRideId = null;
         activeRideRecord = null;
         assignedDriverProfile = null;
+        if(passengerRideDriverMarker&&passengerRideMapInstance){passengerRideMapInstance.removeLayer(passengerRideDriverMarker);passengerRideDriverMarker=null;}
+        if(passengerRideDriverRoute&&passengerRideMapInstance){passengerRideMapInstance.removeLayer(passengerRideDriverRoute);passengerRideDriverRoute=null;}
         localStorage.removeItem("ic_active_ride");
         if (ride.status === "concluida") {
           triggerPush("Corrida concluída", "Sua viagem foi finalizada. Obrigado por usar o Itamarati Conecta!");
@@ -4541,6 +4810,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
         em_andamento: "Em viagem"
       };
       card.style.display = "block";
+      initPassengerRideMap(ride);
       document.getElementById("rideStatusLabel").textContent = statusLabels[ride.status] || ride.status;
       const headline = document.getElementById("rideStatusHeadline");
       if (headline) headline.textContent = ({solicitada:"Procurando um piloto",aceita:"Seu piloto está a caminho",chegou:"Seu piloto chegou!",em_andamento:"Boa viagem!"})[ride.status] || "Sua corrida";
@@ -4558,7 +4828,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
           const verifiedEl = document.getElementById("rideDriverVerified"); if (verifiedEl) verifiedEl.textContent = driver.verificado ? "✓ Motorista verificado" : "Cadastro confirmado";
           const vehicle = document.getElementById("rideVehicleInfo"); if (vehicle) vehicle.style.display = "flex";
           const modelEl = document.getElementById("rideVehicleModel"); if (modelEl) modelEl.textContent = [driver.veiculo_modelo || driver.modelo_veiculo || driver.veiculo, driver.veiculo_cor || driver.cor_veiculo].filter(Boolean).join(" • ") || "Moto cadastrada";
-          const plateEl = document.getElementById("rideVehiclePlate"); if (plateEl) plateEl.textContent = driver.placa || driver.veiculo_placa || "—";
+          const plateEl = document.getElementById("rideVehiclePlate"); if (plateEl) plateEl.textContent = driver.placa || driver.veiculo_placa || "Placa não cadastrada";
         }
         setupAssignedDriverLocationChannel(ride.mototaxi_id);
       } else {
@@ -4593,6 +4863,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       try {
         const { data } = await sb.from("ic_mototaxi_locations").select("*").eq("mototaxi_id", activeRideRecord.mototaxi_id).maybeSingle();
         if (!data) return;
+        await updatePassengerRideDriverLocation(data.lat, data.lng);
         const pPt = passengerCoords || { lat: activeRideRecord.origem_lat, lng: activeRideRecord.origem_lng };
         const route = await getRoute({ lat: data.lat, lng: data.lng }, pPt);
         const mins = Math.max(1, Math.round(route.duration / 60));
@@ -4902,6 +5173,21 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       openModal("modalPerfil");
     }
 
+    async function saveDriverVehicle() {
+      if(currentUser.id==="demo-user") return openOnboardingModal("login");
+      const veiculo_modelo=document.getElementById("driverVehicleModelInput")?.value.trim()||"";
+      const veiculo_cor=document.getElementById("driverVehicleColorInput")?.value.trim()||"";
+      const placa=(document.getElementById("driverVehiclePlateInput")?.value||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");
+      if(!veiculo_modelo||!placa) return triggerPush("Dados incompletos","Informe o modelo da motocicleta e a placa.");
+      if(SUPABASE_READY){
+        let res=await sb.from("perfis").update({veiculo_modelo,veiculo_cor,placa}).eq("id",currentUser.id);
+        if(res.error && /(veiculo_modelo|veiculo_cor|placa|column)/i.test(res.error.message||"")) return triggerPush("Atualize o banco","Execute o SQL de atualização enviado junto com o arquivo para salvar os dados da moto.");
+        if(res.error) return triggerPush("Erro ao salvar moto",res.error.message);
+      }
+      currentUser={...currentUser,veiculo_modelo,veiculo_cor,placa}; persistLocal("ic_user",currentUser);
+      triggerPush("Dados da moto salvos","Modelo e placa serão exibidos quando você aceitar uma corrida.");
+    }
+
     async function saveProfile() {
       const nome = document.getElementById("profName").value.trim() || currentUser.nome;
       const telefone = document.getElementById("profPhone").value.trim();
@@ -5069,12 +5355,16 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
         input.value = "";
         return triggerPush("Imagem muito grande", "Escolha uma foto de até 15 MB.");
       }
-      const previewId = tipo === "cover" ? "previewCover" : tipo === "logo" ? "previewLogo" : tipo === "banner" ? "previewBanner" : tipo === "servico" ? "previewServicePhoto" : "previewProd";
+      const previewId = tipo === "cover" ? "previewCover" : tipo === "logo" ? "previewLogo" : tipo === "banner" ? "previewBanner" : tipo === "servico" ? "previewServicePhoto" : tipo === "service-banner" ? "previewServiceBanner" : "previewProd";
       const preview = document.getElementById(previewId);
-      preview.src = URL.createObjectURL(file);
-      preview.style.display = "block";
+      if (preview) { preview.src = URL.createObjectURL(file); preview.style.display = "block"; }
 
-      if (currentUser.id === "demo-user" || !SUPABASE_READY) return;
+      if (currentUser.id === "demo-user" || !SUPABASE_READY) {
+        if (tipo === "servico") uploadedServicePhotoUrl = preview?.src || "";
+        if (tipo === "service-banner") uploadedServiceBannerUrl = preview?.src || "";
+        if (tipo === "produto") { uploadedProdUrl = preview?.src || ""; productEditingPhotos = [uploadedProdUrl]; }
+        return;
+      }
       try {
         const blob = await compressImage(file);
         const path = `${currentUser.id}/${tipo}-${Date.now()}.jpg`;
@@ -5087,6 +5377,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
           if (tipo === "produto") uploadedProdUrl = data.publicUrl;
           if (tipo === "banner") uploadedBannerUrl = data.publicUrl;
           if (tipo === "servico") uploadedServicePhotoUrl = data.publicUrl;
+          if (tipo === "service-banner") uploadedServiceBannerUrl = data.publicUrl;
           triggerPush("Imagem salva", "Foto enviada com sucesso.");
         }
       } catch (err) {
@@ -5156,39 +5447,34 @@ ${window.location.href}`;
 
     async function addProduct() {
       const mine = getMyStore();
-      if (!mine) {
-        switchMerchantTab("loja");
-        return triggerPush("Configure sua loja primeiro", "Preencha os dados na aba Minha Loja antes de adicionar itens.");
-      }
+      if (!mine) { switchMerchantTab("loja"); return triggerPush("Configure sua loja primeiro", "Preencha os dados na aba Minha Loja antes de adicionar itens."); }
       const nome = document.getElementById("prodNameInput").value.trim();
       const preco = Number(document.getElementById("prodPriceInput").value);
       const preco_original = Number(document.getElementById("prodOldPriceInput").value || 0) || null;
       const descricao = document.getElementById("prodDescInput")?.value.trim() || "";
+      const categoria = document.getElementById("prodCategoryInput")?.value || mine.categoria || "Outros";
+      const disponivel = document.getElementById("prodAvailableInput")?.value !== "false";
+      const estoqueRaw = document.getElementById("prodStockInput")?.value;
+      const estoque = estoqueRaw === "" || estoqueRaw == null ? null : Math.max(0, Number(estoqueRaw));
+      const sizes = parseCsvOptions(document.getElementById("prodSizesInput")?.value || "");
+      const colors = parseCsvOptions(document.getElementById("prodColorsInput")?.value || "");
       if (!nome || preco <= 0) return triggerPush("Dados inválidos", "Informe nome e preço válido.");
       if (preco_original && preco_original <= preco) return triggerPush("Preço antigo inválido", "O preço antigo precisa ser maior que o preço atual.");
-      if (editingProductId) return saveProductEdit({ nome, preco, preco_original, descricao });
-
-      const baseProd = {
-        estabelecimento_id: mine.id,
-        nome,
-        categoria: mine.categoria,
-        preco,
-        preco_original,
-        foto_url: uploadedProdUrl || ""
-      };
-
-      let res = await sb.from("produtos").insert({ ...baseProd, descricao }).select().single();
-      if (res.error) {
-        res = await sb.from("produtos").insert(baseProd).select().single();
-      }
-
+      if (isVariantCategory(categoria) && (!sizes.length || !colors.length)) return triggerPush("Complete as variações", "Informe ao menos um tamanho e uma cor para roupas, calçados ou itens infantis.");
+      const variantes = { tamanhos: sizes, cores: colors };
+      const fotos = [...new Set(productEditingPhotos.filter(Boolean))].slice(0,8);
+      const foto_url = fotos[0] || uploadedProdUrl || "";
+      if (editingProductId) return saveProductEdit({ nome, preco, preco_original, descricao, categoria, variantes, fotos, disponivel, estoque, foto_url });
+      const meta = { fotos, variantes, disponivel, estoque, categoria };
+      const encodedDescription = encodeICMeta(descricao, meta);
+      const baseProd = { estabelecimento_id: mine.id, nome, categoria, preco, preco_original, foto_url, descricao: encodedDescription };
+      const richProd = { ...baseProd, fotos, variantes, disponivel, estoque };
+      let res = await sb.from("produtos").insert(richProd).select().single();
+      if (res.error && /(fotos|variantes|disponivel|estoque|column)/i.test(res.error.message || "")) res = await sb.from("produtos").insert(baseProd).select().single();
       if (res.error || !res.data) return triggerPush("Erro ao adicionar", res.error?.message || "Tente novamente.");
-      const savedProd = { ...res.data, descricao: res.data.descricao || descricao };
+      const savedProd = normalizeProductRow({ ...res.data, ...meta, descricao: encodedDescription });
       productsData.unshift(savedProd);
-
-      resetProductForm();
-      renderAllViews();
-      renderMerchantProducts();
+      resetProductForm(); renderAllViews(); renderMerchantProducts();
       triggerPush("Item adicionado", `${nome} entrou no catálogo.`);
     }
 
@@ -5196,76 +5482,79 @@ ${window.location.href}`;
 
     function resetProductForm() {
       editingProductId = null;
-      ["prodNameInput", "prodPriceInput", "prodOldPriceInput", "prodDescInput"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
-      const pv = document.getElementById("previewProd"); if (pv) pv.style.display = "none";
-      uploadedProdUrl = "";
-      document.getElementById("prodSaveBtn").textContent = "Adicionar ao Catálogo";
-      document.getElementById("prodCancelBtn").style.display = "none";
+      ["prodNameInput","prodPriceInput","prodOldPriceInput","prodDescInput","prodSizesInput","prodColorsInput","prodStockInput"].forEach(id => { const el=document.getElementById(id); if(el) el.value=""; });
+      const av=document.getElementById("prodAvailableInput"); if(av) av.value="true";
+      const cat=document.getElementById("prodCategoryInput"); if(cat) cat.value="";
+      uploadedProdUrl=""; uploadedProductPhotos=[]; productEditingPhotos=[]; renderProductPhotoPreviews();
+      const pv=document.getElementById("previewProd"); if(pv) pv.style.display="none";
+      const input=document.getElementById("prodImgFile"); if(input) input.value="";
+      document.getElementById("prodSaveBtn").textContent="Adicionar ao Catálogo";
+      document.getElementById("prodCancelBtn").style.display="none";
+      toggleProductVariantsForm();
     }
 
     function editMerchantProduct(id) {
       const myIds = new Set(getMyStores().map(s => String(s.id)));
       const p = productsData.find(x => String(x.id) === String(id) && myIds.has(String(x.estabelecimento_id)));
       if (!p) return;
-      editingProductId = p.id;
-      document.getElementById("prodNameInput").value = p.nome || "";
-      document.getElementById("prodPriceInput").value = p.preco ?? "";
-      document.getElementById("prodOldPriceInput").value = p.preco_original ?? "";
-      document.getElementById("prodDescInput").value = p.descricao || "";
-      const pv = document.getElementById("previewProd");
-      if (pv && p.foto_url) { pv.src = safeImageUrl(p.foto_url, DEFAULT_PROD_IMG); pv.style.display = "block"; }
-      uploadedProdUrl = "";
-      document.getElementById("prodSaveBtn").textContent = "Salvar alterações";
-      document.getElementById("prodCancelBtn").style.display = "block";
-      document.getElementById("prodNameInput").scrollIntoView({ behavior: "smooth", block: "center" });
+      editingProductId=p.id;
+      document.getElementById("prodNameInput").value=p.nome||"";
+      document.getElementById("prodPriceInput").value=p.preco??"";
+      document.getElementById("prodOldPriceInput").value=p.preco_original??"";
+      document.getElementById("prodDescInput").value=p.descricao||"";
+      document.getElementById("prodCategoryInput").value=p.categoria||"";
+      document.getElementById("prodSizesInput").value=(p.variantes?.tamanhos||[]).join(", ");
+      document.getElementById("prodColorsInput").value=(p.variantes?.cores||[]).join(", ");
+      document.getElementById("prodStockInput").value=p.estoque??"";
+      document.getElementById("prodAvailableInput").value=p.disponivel===false?"false":"true";
+      productEditingPhotos=productPhotos(p); uploadedProductPhotos=[...productEditingPhotos]; uploadedProdUrl=productEditingPhotos[0]||"";
+      renderProductPhotoPreviews(); toggleProductVariantsForm();
+      document.getElementById("prodSaveBtn").textContent="Salvar alterações";
+      document.getElementById("prodCancelBtn").style.display="block";
+      document.getElementById("prodNameInput").scrollIntoView({behavior:"smooth",block:"center"});
     }
-
-    function cancelProductEdit() { resetProductForm(); }
+    function cancelProductEdit(){ resetProductForm(); }
 
     async function saveProductEdit(v) {
-      const p = productsData.find(x => String(x.id) === String(editingProductId));
-      const myIds = getMyStores().map(s => s.id);
-      if (!p || !myIds.map(String).includes(String(p.estabelecimento_id))) return resetProductForm();
-      const patch = { nome: v.nome, preco: v.preco, preco_original: v.preco_original, foto_url: uploadedProdUrl || p.foto_url || "" };
-      let res = await sb.from("produtos").update({ ...patch, descricao: v.descricao }).eq("id", p.id).in("estabelecimento_id", myIds).select().single();
-      if (res.error) res = await sb.from("produtos").update(patch).eq("id", p.id).in("estabelecimento_id", myIds).select().single();
-      if (res.error || !res.data) return triggerPush("Erro ao salvar", res.error?.message || "Tente novamente.");
-      Object.assign(p, res.data, { descricao: res.data.descricao ?? v.descricao });
-      resetProductForm();
-      renderAllViews();
-      renderMerchantProducts();
-      triggerPush("Item atualizado", `${v.nome} foi salvo.`);
+      const p=productsData.find(x=>String(x.id)===String(editingProductId));
+      const myIds=getMyStores().map(s=>s.id);
+      if(!p||!myIds.map(String).includes(String(p.estabelecimento_id))) return resetProductForm();
+      const fotos=[...new Set((v.fotos||[]).filter(Boolean))].slice(0,8);
+      const foto_url=fotos[0]||"";
+      const meta={fotos,variantes:v.variantes||{},disponivel:v.disponivel!==false,estoque:v.estoque??null,categoria:v.categoria||p.categoria||""};
+      const descricaoCodificada=encodeICMeta(v.descricao,meta);
+      const patch={nome:v.nome,preco:v.preco,preco_original:v.preco_original,foto_url,categoria:meta.categoria,descricao:descricaoCodificada};
+      const rich={...patch,...meta};
+      let res=await sb.from("produtos").update(rich).eq("id",p.id).in("estabelecimento_id",myIds).select().single();
+      if(res.error && /(fotos|variantes|disponivel|estoque|column)/i.test(res.error.message||"")) res=await sb.from("produtos").update(patch).eq("id",p.id).in("estabelecimento_id",myIds).select().single();
+      if(res.error||!res.data) return triggerPush("Erro ao salvar",res.error?.message||"Tente novamente.");
+      Object.assign(p,normalizeProductRow({...res.data,...meta,descricao:descricaoCodificada}));
+      resetProductForm(); renderAllViews(); renderMerchantProducts(); triggerPush("Item atualizado",`${v.nome} foi salvo.`);
     }
 
     function renderMerchantProducts() {
-      const container = document.getElementById("merchantProductsList");
-      if (!container) return;
+      const container=document.getElementById("merchantProductsList"); if(!container) return;
       container.replaceChildren();
-      const myStoreIds = new Set(getMyStores().map(s => String(s.id)));
-      const list = productsData.filter(p => myStoreIds.has(String(p.estabelecimento_id)));
-      if (!list.length) {
-        container.innerHTML = `<div class="empty-box">Você ainda não cadastrou nenhum item no catálogo.</div>`;
-        return;
-      }
-      list.forEach(p => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:10px;";
-        card.innerHTML = `
-          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-            <img src="${safeImageUrl(p.foto_url, DEFAULT_PROD_IMG)}" alt="${escHtml(p.nome)}" style="width:48px; height:48px; border-radius:12px; object-fit:cover; flex-shrink:0;" />
-            <div style="min-width:0;">
-              <strong style="font-size:13.5px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHtml(p.nome)}</strong>
-              <span style="font-size:12px; color:var(--primary-text); font-weight:700;">${money(p.preco)}</span>
-            </div>
-          </div>
-          <div style="display:flex; gap:6px; flex-shrink:0;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="editMerchantProduct('${escHtml(p.id)}')">Editar</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="deleteMerchantProduct('${escHtml(p.id)}')">Excluir</button>
-          </div>
-        `;
+      const myStoreIds=new Set(getMyStores().map(s=>String(s.id)));
+      const list=productsData.filter(p=>myStoreIds.has(String(p.estabelecimento_id)));
+      if(!list.length){container.innerHTML=`<div class="empty-box">Você ainda não cadastrou nenhum item no catálogo.</div>`;return;}
+      list.forEach(p=>{
+        const card=document.createElement("div"); card.className="product-admin-row";
+        const photos=productPhotos(p); const options=productHasVariants(p)?`${p.variantes.tamanhos?.length||0} tamanhos · ${p.variantes.cores?.length||0} cores`:"Sem variações";
+        card.innerHTML=`<img src="${safeImageUrl(photos[0]||p.foto_url,DEFAULT_PROD_IMG)}" alt="${escHtml(p.nome)}"/><div style="flex:1;min-width:0;"><strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(p.nome)}</strong><div style="font-size:12px;color:var(--primary-text);font-weight:800;margin-top:3px;">${money(p.preco)}</div><div style="font-size:10.5px;color:var(--muted);margin-top:3px;">${photos.length} foto(s) · ${escHtml(options)}</div><span class="product-available-pill ${p.disponivel===false?"off":""}">${p.disponivel===false?"Indisponível":"Disponível"}</span></div><div style="display:flex;flex-direction:column;gap:5px;"><button type="button" class="btn btn-primary btn-sm" onclick="editMerchantProduct('${escHtml(p.id)}')">Editar</button><button type="button" class="btn btn-outline btn-sm" onclick="toggleProductAvailability('${escHtml(p.id)}')">${p.disponivel===false?"Ativar":"Pausar"}</button><button type="button" class="btn btn-outline btn-sm" onclick="deleteMerchantProduct('${escHtml(p.id)}')">Excluir</button></div>`;
         container.appendChild(card);
       });
+    }
+    async function toggleProductAvailability(id) {
+      const p=productsData.find(x=>String(x.id)===String(id)); if(!p) return;
+      const next=p.disponivel===false;
+      const meta={fotos:productPhotos(p),variantes:p.variantes||{},disponivel:next,estoque:p.estoque??null,categoria:p.categoria||""};
+      const desc=encodeICMeta(p.descricao,meta);
+      const rich={disponivel:next,descricao:desc};
+      let res=await sb.from("produtos").update({...rich,...meta}).eq("id",p.id).eq("estabelecimento_id",p.estabelecimento_id);
+      if(res.error && /(disponivel|fotos|variantes|estoque|column)/i.test(res.error.message||"")) res=await sb.from("produtos").update({descricao:desc}).eq("id",p.id).eq("estabelecimento_id",p.estabelecimento_id);
+      if(res.error) return triggerPush("Erro ao alterar disponibilidade",res.error.message);
+      Object.assign(p,meta); renderAllViews(); renderMerchantProducts(); triggerPush(next?"Produto disponível":"Produto pausado",p.nome);
     }
 
     async function deleteMerchantProduct(prodId) {
@@ -5345,36 +5634,32 @@ ${window.location.href}`;
         const card = document.createElement("div");
         card.className = isDone ? "card" : "card card-highlight";
         card.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong>${escHtml(o.cliente_nome || "Cliente")}</strong>
-            <span class="role-badge">${escHtml(o.status || "recebido")}</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${escHtml(o.cliente_nome || "Cliente")}</strong><span class="role-badge">${escHtml(orderStatusLabel(o.status))}</span>
           </div>
-          <p style="font-size:13px; color:var(--text); font-weight:600; margin:6px 0 4px;">${escHtml(formatOrderItemsSummary(o))} • <strong style="color:var(--primary-text);">${money(o.total)}</strong></p>
-          <p style="font-size:12px; color:var(--muted); margin-bottom:${o.observacoes ? "4px" : "10px"};">Entrega: ${escHtml(o.endereco_entrega || "Não informado")}</p>
-          ${o.observacoes ? `<p style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">Obs: ${escHtml(o.observacoes)}</p>` : ""}
-          ${isDone ? "" : `
-            <div style="display:flex; gap:8px;">
-              <button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="updateOrderStatus('${escHtml(o.id)}', 'saiu_para_entrega')">Saiu para entrega</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="updateOrderStatus('${escHtml(o.id)}', 'entregue')">Concluir</button>
-            </div>
-          `}
+          <div style="margin-top:8px;"><span class="order-mode-pill">${orderFulfillmentMode(o)==="pickup"?"Retirada no estabelecimento":"Entrega no endereço"}</span></div>
+          <p style="font-size:13px;color:var(--text);font-weight:600;margin:8px 0 4px;">${escHtml(formatOrderItemsSummary(o))} • <strong style="color:var(--primary-text);">${money(o.total)}</strong></p>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:${o.observacoes?"4px":"10px"};">${orderFulfillmentMode(o)==="pickup"?"Retirada: ":"Endereço: "}${escHtml(o.endereco_entrega||"Não informado")}</p>
+          ${o.observacoes?`<p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">Obs: ${escHtml(o.observacoes)}</p>`:""}
+          ${isDone?"":`<div style="display:flex;gap:8px;flex-wrap:wrap;">${renderMerchantOrderAction(o)}</div>`}
         `;
         container.appendChild(card);
       });
     }
 
-    async function updateOrderStatus(orderId, status) {
-      if (SUPABASE_READY && !String(orderId).startsWith("PED-")) {
-        const { error } = await sb.from("pedidos").update({ status }).eq("id", orderId);
-        if (error) return triggerPush("Erro ao atualizar", error.message);
+    function renderMerchantOrderAction(order) {
+      const pickup=orderFulfillmentMode(order)==="pickup";
+      const next={recebido:["preparando","Começar preparo"],preparando:pickup?["pronto_para_retirada","Pronto para retirada"]:["saiu_para_entrega","Saiu para entrega"],saiu_para_entrega:["entregue","Confirmar entrega"],pronto_para_retirada:["retirado","Confirmar retirada"]}[String(order.status||"recebido").toLowerCase()];
+      return next?`<button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="updateOrderStatus('${escHtml(order.id)}','${next[0]}')">${next[1]}</button>`:"";
+    }
+    async function updateOrderStatus(orderId,status) {
+      if(SUPABASE_READY&&!String(orderId).startsWith("PED-")){
+        const {error}=await sb.from("pedidos").update({status}).eq("id",orderId);
+        if(error) return triggerPush("Erro ao atualizar",error.message);
       }
-      const ord = ordersData.find(o => String(o.id) === String(orderId));
-      if (ord) ord.status = status;
-      await renderMerchantOrders(false);
-      triggerPush(
-        status === "entregue" ? "Pedido concluído" : "Status atualizado",
-        status === "entregue" ? "O pedido foi movido para Concluídos." : `Pedido marcado como ${status}.`
-      );
+      const ord=ordersData.find(o=>String(o.id)===String(orderId)); if(ord) ord.status=status;
+      await renderMerchantOrders(false); renderActivity();
+      triggerPush("Status atualizado",`Pedido: ${orderStatusLabel(status)}.`);
     }
 
     // Push & Driver Online
@@ -6006,8 +6291,10 @@ ${window.location.href}`;
         ["estabelecimentos", "produtos", "ic_prestadores_servicos"].forEach(t => {
           realtimeCatalogChannel.on("postgres_changes", { event: "*", schema: "public", table: t }, () => loadFromSupabase());
         });
-        realtimeCatalogChannel.on("postgres_changes", { event: "*", schema: "public", table: "pedidos" }, () => {
-          renderMerchantOrders(true);
+        realtimeCatalogChannel.on("postgres_changes", { event: "*", schema: "public", table: "pedidos" }, async () => {
+          const refreshed = await fetchMyOrders();
+          if (refreshed) ordersData = refreshed;
+          renderMerchantOrders(false);
           if (document.getElementById("view-atividade")?.classList.contains("active")) renderActivity();
         });
         realtimeCatalogChannel.subscribe();
