@@ -1872,11 +1872,11 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
             <!-- Aba 3 do Comércio: Configurar Estabelecimento -->
             <div id="merchant-tab-loja" style="display:none;">
               <div class="card">
-                <h3 style="font-size:15.5px; margin-bottom:4px;">Configurar Estabelecimento</h3>
-                <label class="field-label">Nome do estabelecimento</label>
-                <input class="input-field" type="text" id="storeNameInput" placeholder="Ex: Lanchonete Sabor do Juruá" />
+                <h3 id="merchantSettingsTitle" style="font-size:15.5px; margin-bottom:4px;">Configurações do Restaurante</h3>
+                <label class="field-label" id="storeNameLabel">Nome do restaurante</label>
+                <input class="input-field" type="text" id="storeNameInput" placeholder="Ex: Restaurante Sabor do Juruá" />
 
-                <label class="field-label">Categoria</label>
+                <label class="field-label" id="storeCategoryLabel">Categoria do restaurante</label>
                 <select class="input-field" id="storeCatInput">
                   <option value="Lanches">Lanches</option>
                   <option value="Restaurantes">Restaurantes</option>
@@ -1900,17 +1900,17 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
                 <button type="button" class="btn btn-soft btn-sm btn-full" style="margin-top:8px;" onclick="useMyLocationForPicker('store')">📍 Estou no local — usar minha localização</button>
                 <div id="storeLocText" class="ax-meta" style="margin-bottom:8px;">Toque no mapa para marcar onde fica o seu negócio.</div>
 
-                <label class="field-label">Foto de capa</label>
-                <label class="upload-box" for="storeCoverFile">Escolher foto de capa</label>
+                <label class="field-label" id="storeCoverLabel">Foto de capa do restaurante</label>
+                <label class="upload-box" for="storeCoverFile" id="storeCoverUploadLabel">Escolher foto de capa</label>
                 <input type="file" id="storeCoverFile" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'cover')" />
                 <img id="previewCover" class="upload-preview" alt="Prévia da capa" />
 
-                <label class="field-label">Logo do estabelecimento</label>
-                <label class="upload-box" for="storeLogoFile">Escolher logo</label>
+                <label class="field-label" id="storeLogoLabel">Logo do restaurante</label>
+                <label class="upload-box" for="storeLogoFile" id="storeLogoUploadLabel">Escolher logo do restaurante</label>
                 <input type="file" id="storeLogoFile" accept="image/*" style="display:none;" onchange="handleImageUpload(this, 'logo')" />
                 <img id="previewLogo" class="upload-preview" style="width:72px; height:72px; border-radius:16px;" alt="Prévia do logo" />
 
-                <button type="button" class="btn btn-primary btn-full" onclick="saveStore()">Salvar Estabelecimento</button>
+                <button type="button" id="saveStoreBtn" class="btn btn-primary btn-full" onclick="saveStore()">Salvar Restaurante</button>
               </div>
             </div>
           </div>
@@ -3087,7 +3087,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
       renderAllViews();
       if (["loja", "fastfood", "shopping"].includes(currentUser?.tipo_perfil || "")) {
         renderMerchantOrders(false);
-        renderMerchantProducts();
+        refreshMerchantProducts();
       }
     }
 
@@ -5244,7 +5244,7 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
         if (el) el.style.display = name === tab ? "block" : "none";
       });
       if (tab === "pedidos") renderMerchantOrders(true);
-      if (tab === "produtos") renderMerchantProducts();
+      if (tab === "produtos") refreshMerchantProducts();
       if (tab === "loja") setTimeout(() => { const m = getMyStore(); mountLocPicker("store", "storeLocMap", m?.latitude ?? m?.lat, m?.longitude ?? m?.lng); }, 100);
     }
 
@@ -5317,12 +5317,31 @@ body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-
     function syncMerchantFormCategories() {
       const sel = document.getElementById("storeCatInput");
       if (!sel) return;
-      const isShop = currentUser?.tipo_perfil === "shopping";
+      const mine = getMyStore();
+      const isShop = currentUser?.tipo_perfil === "shopping" || !!(mine && SHOP_CAT_NAMES.includes(String(mine.categoria || "")));
+      const kind = isShop ? "Comércio" : "Restaurante";
+      const nameLabel = document.getElementById("storeNameLabel");
+      const title = document.getElementById("merchantSettingsTitle");
+      const categoryLabel = document.getElementById("storeCategoryLabel");
+      const coverLabel = document.getElementById("storeCoverLabel");
+      const coverUpload = document.getElementById("storeCoverUploadLabel");
+      const logoLabel = document.getElementById("storeLogoLabel");
+      const logoUpload = document.getElementById("storeLogoUploadLabel");
+      const saveButton = document.getElementById("saveStoreBtn");
+      if (title) title.textContent = `Configurações do ${kind}`;
+      if (nameLabel) nameLabel.textContent = `Nome ${isShop ? "do comércio" : "do restaurante"}`;
+      if (categoryLabel) categoryLabel.textContent = `Categoria ${isShop ? "do comércio" : "do restaurante"}`;
+      if (coverLabel) coverLabel.textContent = `Foto de capa ${isShop ? "do comércio" : "do restaurante"}`;
+      if (coverUpload) coverUpload.textContent = `Escolher foto de capa ${isShop ? "do comércio" : "do restaurante"}`;
+      if (logoLabel) logoLabel.textContent = `Logo ${isShop ? "do comércio" : "do restaurante"}`;
+      if (logoUpload) logoUpload.textContent = `Escolher logo ${isShop ? "do comércio" : "do restaurante"}`;
+      if (saveButton) saveButton.textContent = `Salvar ${kind}`;
+      const nameInput = document.getElementById("storeNameInput");
+      if (nameInput) nameInput.placeholder = isShop ? "Ex: Loja do Juruá" : "Ex: Restaurante Sabor do Juruá";
       sel.replaceChildren();
       (isShop ? SHOP_CAT_NAMES : FOOD_CAT_NAMES).forEach(c => sel.appendChild(new Option(c, c)));
-      const mine = getMyStore();
       if (mine) {
-        document.getElementById("storeNameInput").value = mine.nome || "";
+        if (nameInput) nameInput.value = mine.nome || "";
         if (mine.categoria) sel.value = mine.categoria;
         document.getElementById("storeFeeInput").value = mine.taxa_entrega ?? 4;
         document.getElementById("storeFreeMinInput").value = mine.pedido_minimo_frete_gratis ?? 50;
@@ -5530,6 +5549,39 @@ ${window.location.href}`;
       if(res.error||!res.data) return triggerPush("Erro ao salvar",res.error?.message||"Tente novamente.");
       Object.assign(p,normalizeProductRow({...res.data,...meta,descricao:descricaoCodificada}));
       resetProductForm(); renderAllViews(); renderMerchantProducts(); triggerPush("Item atualizado",`${v.nome} foi salvo.`);
+    }
+
+
+    async function refreshMerchantProducts() {
+      if (!SUPABASE_READY || !currentUser || currentUser.id === "demo-user") {
+        renderMerchantProducts();
+        return;
+      }
+      try {
+        // Refresh the establishment list first so product IDs are matched against current data.
+        const { data: ownedStores, error: storesError } = await sb.from("estabelecimentos")
+          .select("*").eq("dono_id", currentUser.id);
+        if (!storesError && Array.isArray(ownedStores)) {
+          const byId = new Map(storesData.map(x => [String(x.id), x]));
+          ownedStores.forEach(x => byId.set(String(x.id), x));
+          storesData = [...byId.values()];
+        }
+        const ids = getMyStores().map(x => x.id).filter(x => x != null);
+        if (ids.length) {
+          const { data, error } = await sb.from("produtos").select("*").in("estabelecimento_id", ids);
+          if (!error && Array.isArray(data)) {
+            const fresh = data.map(normalizeProductRow);
+            const freshIds = new Set(fresh.map(x => String(x.id)));
+            productsData = productsData.filter(x => !freshIds.has(String(x.id)) && !ids.map(String).includes(String(x.estabelecimento_id))).concat(fresh);
+          } else if (error) {
+            console.warn("Não foi possível atualizar produtos do estabelecimento:", error.message);
+          }
+        }
+      } catch (err) {
+        console.warn("Falha ao atualizar produtos do estabelecimento:", err);
+      }
+      renderMerchantProducts();
+      renderAllViews();
     }
 
     function renderMerchantProducts() {
@@ -5798,6 +5850,11 @@ ${window.location.href}`;
         activeRideId = null;
         activeRideRecord = null;
         localStorage.removeItem("ic_active_ride");
+        const mapCard = document.getElementById("driverMapCard");
+        if (mapCard) mapCard.style.display = "none";
+        const mapHint = document.getElementById("driverMapHint");
+        if (mapHint) mapHint.textContent = "Aguardando chamado. Quando aceitar uma corrida ou entrega, o trajeto aparece aqui.";
+        try { await updateDriverMapForCall(null, null); } catch {}
         triggerPush("Viagem finalizada", "Corrida marcada como concluída!");
       } else {
         activeRideRecord = data || { ...(activeRideRecord || {}), status: nextStatus };
@@ -5857,7 +5914,22 @@ ${window.location.href}`;
 
       const activeRide = activeRideRes?.data || null;
       const activeDeliv = activeDelivRes?.data || null;
+      // The database is the source of truth: do not keep a completed ride on the driver's screen.
+      if (!activeRide) {
+        activeRideId = null;
+        activeRideRecord = null;
+        localStorage.removeItem("ic_active_ride");
+      }
+      if (!activeDeliv) {
+        activePackageId = null;
+        activePackageRecord = null;
+        localStorage.removeItem("ic_active_package");
+      }
       updateDriverMapForCall(activeRide, activeDeliv);
+      if (!activeRide && !activeDeliv) {
+        const mapCard = document.getElementById("driverMapCard");
+        if (mapCard) mapCard.style.display = "none";
+      }
 
       if (activeRide) {
         activeRideId = activeRide.id;
