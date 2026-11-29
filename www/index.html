@@ -1327,6 +1327,18 @@
     .cart-qty button{width:28px;height:28px;border-radius:50%;border:0;background:var(--surface);font-weight:800;font-size:16px;color:var(--text)}
     .cart-add-btn{width:34px;height:34px;border-radius:10px;border:0;background:var(--primary);color:#fff;font-size:16px}
     .loc-map{position:relative;z-index:0;isolation:isolate;height:230px;border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);margin-top:6px}
+
+/* Modernização visual IC */
+:root{--radius-xl:26px;--radius-lg:20px;--radius-md:15px;--shadow-sm:0 3px 12px rgba(18,45,29,.055);--shadow-md:0 12px 28px rgba(18,45,29,.085);--shadow-lg:0 18px 42px rgba(16,92,53,.18)}
+body{letter-spacing:-.01em}.main-wrap{padding-top:18px}.card,.store-card,.quick-card,.prod-card,.menu-list{box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s,border-color .18s}.card{padding:17px}.btn{min-height:47px;border-radius:14px}.btn-primary{background:linear-gradient(135deg,#1b9951,#11683b)}.input-field,select.input-field,textarea.input-field{border-radius:14px}.bottom-nav{box-shadow:0 -8px 24px rgba(15,45,27,.06)}.modal-sheet{border-radius:28px 28px 0 0}
+.service-intro{padding:20px;border-radius:24px;color:white;margin-bottom:16px;background:radial-gradient(circle at 95% 5%,rgba(255,255,255,.22),transparent 36%),linear-gradient(135deg,#0f5b34,#1b9951);box-shadow:var(--shadow-lg)}
+.service-intro h2{font-size:21px;line-height:1.2;margin-bottom:7px}.service-intro p{font-size:12.5px;line-height:1.5;opacity:.92}
+.service-filter-row{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:none}.service-filter{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 14px;font-size:12px;font-weight:700}.service-filter.active{background:var(--primary-soft);color:var(--primary-text);border-color:var(--primary)}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.service-person-card{overflow:hidden;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-sm);cursor:pointer}.service-person-card:active{transform:scale(.98)}.service-person-photo{width:100%;aspect-ratio:1.18;object-fit:cover;display:block;background:var(--surface-alt)}.service-person-body{padding:11px}.service-person-name{font-size:13px;font-weight:800;line-height:1.25}.service-person-category{color:var(--primary-text);font-size:11px;font-weight:800;margin-top:4px}.service-person-desc{color:var(--muted);font-size:11px;line-height:1.4;margin-top:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.service-profile-cover{height:170px;border-radius:20px;overflow:hidden;background:var(--surface-alt);margin:-2px -2px 0}.service-profile-cover img{width:100%;height:100%;object-fit:cover}.service-profile-avatar{width:88px;height:88px;object-fit:cover;border-radius:24px;border:4px solid var(--surface);margin-top:-44px;position:relative;background:var(--surface-alt)}.service-profile-name{font-size:21px;font-weight:900;margin-top:8px}.service-photo-picker{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px dashed var(--primary);border-radius:16px;background:var(--primary-soft)}.service-photo-picker img{width:64px;height:64px;object-fit:cover;border-radius:15px;background:var(--surface)}
+.ride-live-card{padding:0;overflow:hidden;border:1px solid var(--border);border-radius:26px}.ride-live-map-head{padding:17px 17px 12px}.ride-live-map{height:225px;background:var(--surface-alt);border-block:1px solid var(--border)}.ride-live-content{padding:17px}.ride-live-status{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.ride-live-status strong{font-family:'Plus Jakarta Sans',sans-serif;font-size:19px}.ride-driver-row{display:flex;align-items:center;gap:12px;padding:13px;background:var(--surface-alt);border-radius:17px;margin-top:12px}.ride-driver-avatar{width:54px;height:54px;border-radius:17px;object-fit:cover;background:var(--border)}.ride-driver-meta{min-width:0;flex:1}.ride-driver-meta strong,.ride-driver-meta span{display:block}.ride-driver-meta strong{font-size:14px}.ride-driver-meta span{color:var(--muted);font-size:11.5px;margin-top:3px}.ride-vehicle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}.ride-vehicle-plate{font-size:22px;font-weight:900;letter-spacing:.06em}.ride-actions{display:grid;grid-template-columns:1fr 54px;gap:9px;margin-top:14px}.ride-action-call{border:0;border-radius:15px;background:var(--surface-alt);color:var(--text);font-size:20px}
+@media(min-width:520px){.service-grid{grid-template-columns:repeat(3,1fr)}.ride-live-map{height:270px}}
+
   </style>
 </head>
 <body>
@@ -1525,38 +1537,23 @@
         <div id="shopStoresContainer"></div>
       </div>
 
-      <!-- SUB 2C: PRESTADORES DE SERVIÇOS -->
+      <!-- SUB 2C: VITRINE DE PROFISSIONAIS -->
       <div id="explore-servicos" style="display:none;">
+        <div class="service-intro"><h2>Encontre quem resolve.</h2><p>Profissionais de Itamarati em um só lugar. Conheça o perfil, veja os serviços e fale diretamente pelo WhatsApp.</p></div>
         <div class="search-box" style="margin-bottom:12px;">
           <svg class="icon" style="color:var(--muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="serviceSearch" type="search" placeholder="Filtrar eletricista, encanador, pedreiro, beleza..." oninput="renderServiceProviders(this.value)" />
+          <input id="serviceSearch" type="search" placeholder="Buscar profissional ou especialidade..." oninput="renderServiceProviders(this.value)" />
         </div>
-
-        <div id="serviceProvidersList"></div>
-
-        <div class="card" style="margin-top:16px;">
-          <h3 style="font-size:16px; margin-bottom:4px;">Cadastrar meu serviço</h3>
-          <p style="font-size:12.5px; color:var(--muted); margin-bottom:8px;">Divulgue seu trabalho para moradores de Itamarati. Após análise, seu perfil fica visível no catálogo.</p>
-          <label class="field-label">Nome completo</label>
-          <input class="input-field" id="serviceProviderName" placeholder="Seu nome" maxlength="80" />
-          <label class="field-label">Especialidade / Categoria</label>
-          <select class="input-field" id="serviceProviderCategory">
-            <option value="Eletricista">Eletricista</option>
-            <option value="Encanador">Encanador</option>
-            <option value="Pedreiro">Pedreiro</option>
-            <option value="Técnico">Técnico</option>
-            <option value="Diarista">Diarista</option>
-            <option value="Mecânico">Mecânico</option>
-            <option value="Informática">Informática</option>
-            <option value="Beleza">Beleza</option>
-            <option value="Outros">Outros</option>
-          </select>
-          <label class="field-label">WhatsApp para contato</label>
-          <input class="input-field" id="serviceProviderPhone" inputmode="tel" placeholder="(97) 99999-9999" maxlength="20" />
-          <label class="field-label">Descrição e bairros atendidos</label>
-          <textarea class="input-field" id="serviceProviderDescription" rows="3" maxlength="400" placeholder="Conte os serviços que realiza e horários de atendimento"></textarea>
-          <button type="button" class="btn btn-primary btn-full" onclick="registerServiceProvider()">Enviar cadastro de serviço</button>
+        <div class="service-filter-row" id="serviceCategoryFilters">
+          <button class="service-filter active" type="button" onclick="filterServiceCategory('Todos',this)">Todos</button>
+          <button class="service-filter" type="button" onclick="filterServiceCategory('Eletricista',this)">Eletricista</button>
+          <button class="service-filter" type="button" onclick="filterServiceCategory('Encanador',this)">Encanador</button>
+          <button class="service-filter" type="button" onclick="filterServiceCategory('Pedreiro',this)">Pedreiro</button>
+          <button class="service-filter" type="button" onclick="filterServiceCategory('Beleza',this)">Beleza</button>
+          <button class="service-filter" type="button" onclick="filterServiceCategory('Outros',this)">Outros</button>
         </div>
+        <div id="serviceProvidersList" class="service-grid"></div>
+        <div class="card" style="margin-top:16px;text-align:center;"><strong>É profissional em Itamarati?</strong><p style="font-size:12px;color:var(--muted);margin:5px 0 10px;">Cadastre seu perfil pela área Vire Parceiro.</p><button type="button" class="btn btn-soft btn-full" onclick="switchNav('parceiro')">Quero ser parceiro</button></div>
       </div>
 
       <!-- SUB 2D: MAPA DA CIDADE & MOBILIDADE (COMÉRCIOS + MOTO TÁXI + ENTREGAS) -->
@@ -1637,21 +1634,20 @@
           </div>
 
           <!-- Corrida Ativa -->
-          <div id="activeRideCard" class="card card-highlight" style="display:none;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <strong style="font-size:14.5px; color:var(--primary-text);">Corrida em andamento</strong>
-              <span class="role-badge" id="rideStatusLabel">Aguardando piloto</span>
+          <div id="activeRideCard" class="card ride-live-card" style="display:none;">
+            <div class="ride-live-map-head">
+              <div class="ride-live-status"><strong id="rideStatusHeadline">Aguardando piloto</strong><span class="role-badge" id="rideStatusLabel">Solicitada</span></div>
+              <p id="rideRouteSummary" style="font-size:12px;color:var(--muted);line-height:1.45;">Origem → Destino</p>
             </div>
-            <p style="font-size:12.5px; color:var(--muted); margin:8px 0;" id="rideRouteSummary"></p>
-            <div id="driverEtaCard" class="route-pill-box" style="display:block; margin-bottom:10px;">
-              <strong style="font-size:13px; display:block;" id="driverEtaTitle">Aguardando localização do piloto</strong>
-              <span style="font-size:12px;" id="driverEtaText">A estimativa aparece assim que um mototaxista online compartilhar o GPS.</span>
+            <div id="passengerRideMap" class="ride-live-map"></div>
+            <div class="ride-live-content">
+              <div style="background:var(--primary-soft);color:var(--primary-text);padding:12px 14px;border-radius:15px;"><strong style="font-size:14px;display:block;" id="driverEtaTitle">Aguardando localização do piloto</strong><span style="font-size:11.5px;display:block;margin-top:3px;" id="driverEtaText">A estimativa aparece quando o piloto compartilhar o GPS.</span></div>
+              <div id="rideDriverProfile" class="ride-driver-row" style="display:none;"><img id="rideDriverPhoto" class="ride-driver-avatar" alt="Foto do motorista" src="" /><div class="ride-driver-meta"><strong id="rideDriverName">Mototaxista</strong><span id="rideDriverRating">Motorista parceiro</span><span id="rideDriverVerified">Cadastro confirmado</span></div></div>
+              <div id="rideVehicleInfo" class="ride-vehicle-row" style="display:none;"><div><div style="font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;">Veículo</div><div id="rideVehicleModel" style="font-size:12px;font-weight:700;">Moto cadastrada</div></div><div style="text-align:right;"><div style="font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;">Placa</div><div class="ride-vehicle-plate" id="rideVehiclePlate">—</div></div></div>
+              <div class="ride-actions"><button type="button" class="btn btn-primary" onclick="openWhatsAppDriver()">Conversar com o piloto</button><button type="button" class="ride-action-call" onclick="openWhatsAppDriver()" aria-label="Contato">☎</button></div>
+              <button type="button" id="cancelRideBtn" class="btn btn-outline btn-full" onclick="cancelRideRequest()">Cancelar corrida</button>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-              <button type="button" class="btn btn-soft btn-sm" onclick="openWhatsAppDriver()">Contato WhatsApp</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="copyDriverPix()">Copiar Pix</button>
-            </div>
-            <button type="button" id="cancelRideBtn" class="btn btn-danger btn-full btn-sm" style="display:none;" onclick="cancelRideRequest()">Cancelar solicitação</button>
+          </div>
           </div>
         </div>
 
@@ -1711,6 +1707,7 @@
     <section id="view-parceiro" class="view-section">
       <div id="partnerLanding"></div>
       <div id="partnerPanelHost" style="display:none;"></div>
+      <div id="servicePartnerFormHost"></div>
     </section>
 
     <section id="view-perfil" class="view-section">
@@ -2372,6 +2369,7 @@
   </div>
 
 
+  <div id="modalServiceProfile" class="modal-backdrop"><div class="modal-sheet"><div class="modal-head"><strong>Perfil do profissional</strong><button type="button" class="modal-close-x" onclick="closeModal('modalServiceProfile')" aria-label="Fechar">✕</button></div><div id="serviceProfileContent"></div></div></div>
   <!-- ==================== MODAL: DETALHES DO PRODUTO (PONTO 8) ==================== -->
   <div id="modalProductDetail" class="modal-backdrop">
     <div class="modal-sheet">
@@ -2577,6 +2575,8 @@
     let uploadedCoverUrl = "";
     let uploadedLogoUrl = "";
     let uploadedProdUrl = "";
+    let uploadedServicePhotoUrl = "";
+    let activeServiceCategory = "Todos";
     let selectedOnboardingRoleKey = "cliente";
 
     let realtimeCatalogChannel = null;
@@ -3158,14 +3158,16 @@
     function renderPartnerView() {
       const land = document.getElementById("partnerLanding");
       const host = document.getElementById("partnerPanelHost");
-      if (!land || !host) return;
+      const serviceHost = document.getElementById("servicePartnerFormHost");
+      if (!land || !host || !serviceHost) return;
       const guest = currentUser.id === "demo-user";
       const role = currentUser?.tipo_perfil || "cliente";
       const isMerchant = !guest && ["loja", "fastfood", "shopping"].includes(role);
+      const isDriver = !guest && ["mototaxi", "entregador"].includes(role);
       host.style.display = isMerchant ? "block" : "none";
       land.style.display = isMerchant ? "none" : "block";
-
       if (isMerchant) {
+        serviceHost.innerHTML = "";
         const tools = document.getElementById("merchantToolsArea");
         if (tools.parentElement !== host) host.appendChild(tools);
         tools.style.display = "block";
@@ -3173,40 +3175,35 @@
         switchMerchantTab(getMyStore() ? (activeMerchantTab || "pedidos") : "loja");
         return;
       }
-
-      const hero = `<div class="pt-hero"><h2>Venda no Itamarati Conecta</h2>
-        <ul><li>Restaurante, lanchonete, mercado ou loja</li><li>Receba pedidos direto no celular</li><li>Cadastre produtos, preços e promoções</li><li>Entrega para toda a cidade</li></ul></div>`;
-      if (guest) {
-        land.innerHTML = hero + `<button type="button" class="btn btn-primary btn-full" onclick="openOnboardingModal('register')">Criar conta e cadastrar meu negócio</button>
-          <button type="button" class="btn btn-outline btn-full" onclick="openOnboardingModal('login')">Já tenho conta — Entrar</button>`;
-      } else if (["mototaxi", "entregador"].includes(role)) {
-        land.innerHTML = `<div class="empty-box">Sua conta é de piloto/entregador. Para cadastrar um comércio, crie outra conta com um e-mail diferente.</div>`;
-      } else {
-        land.innerHTML = hero + `<div class="card">
-          <label class="field-label">Tipo de negócio</label>
-          <select class="input-field" id="ptType" onchange="partnerTypeChange()">
-            <option value="fastfood">Restaurante / Lanchonete / Mercado</option>
-            <option value="shopping">Comércio (moda, eletrônicos, casa...)</option>
-          </select>
-          <label class="field-label">Nome do negócio</label>
-          <input class="input-field" id="ptName" maxlength="80" placeholder="Ex: Lanchonete Sabor do Juruá" />
-          <label class="field-label">Categoria</label>
-          <select class="input-field" id="ptCat"></select>
-          <label class="field-label">WhatsApp do negócio</label>
-          <input class="input-field" id="ptPhone" type="tel" maxlength="20" placeholder="(97) 99999-9999" value="${escHtml(currentUser.telefone || "")}" />
-          <label class="field-label">Endereço (rua e bairro)</label>
-          <input class="input-field" id="ptAddr" maxlength="160" placeholder="Rua, número e bairro" />
-          <label class="field-label">Localização no mapa *</label>
-          <div id="ptLocMap" class="loc-map"></div>
-          <button type="button" class="btn btn-soft btn-sm btn-full" style="margin-top:8px;" onclick="useMyLocationForPicker('pt')">📍 Estou no local — usar minha localização</button>
-          <div id="ptLocText" class="ax-meta" style="margin-bottom:8px;">Toque no mapa para marcar onde fica o seu negócio.</div>
-          <label class="field-label">Taxa de entrega (R$)</label>
-          <input class="input-field" id="ptFee" type="number" step="0.5" min="0" value="4" />
-          <button type="button" id="ptSubmit" class="btn btn-primary btn-full" onclick="registerPartner()">Enviar cadastro</button>
-          <p style="font-size:12px; color:var(--muted); margin-top:8px;">Depois do envio, seu negócio passa por aprovação. Você já pode cadastrar os produtos.</p>
+      const form = `
+        <div class="card" id="servicePartnerRegistration" style="margin-top:14px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;"><div class="quick-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg></div><div><strong style="font-size:16px;">Cadastre seu serviço</strong><p style="font-size:12px;color:var(--muted);margin-top:2px;">Crie sua vitrine profissional e seja encontrado.</p></div></div>
+          <label class="field-label">Foto do profissional</label>
+          <label class="service-photo-picker" for="servicePartnerPhoto"><img id="previewServicePhoto" src="" alt="Prévia da foto" style="display:none;" /><span><strong style="display:block;font-size:12.5px;">Adicionar foto de perfil</strong><small style="font-size:11px;color:var(--muted);">JPG, PNG ou WebP • até 15 MB</small></span></label>
+          <input id="servicePartnerPhoto" type="file" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="handleImageUpload(this,'servico')" />
+          <label class="field-label">Nome profissional</label><input class="input-field" id="serviceProviderName" maxlength="80" placeholder="Como os clientes devem chamar você" />
+          <label class="field-label">Especialidade</label><select class="input-field" id="serviceProviderCategory"><option>Eletricista</option><option>Encanador</option><option>Pedreiro</option><option>Técnico</option><option>Diarista</option><option>Mecânico</option><option>Informática</option><option>Beleza</option><option>Costura</option><option>Aulas particulares</option><option>Outros</option></select>
+          <label class="field-label">Quais serviços você oferece?</label><input class="input-field" id="serviceProviderServices" maxlength="180" placeholder="Ex.: instalação, manutenção, reparos..." />
+          <label class="field-label">WhatsApp para contato</label><input class="input-field" id="serviceProviderPhone" inputmode="tel" maxlength="20" placeholder="(97) 99999-9999" value="${escHtml(currentUser.telefone || "")}" />
+          <label class="field-label">Descrição do seu trabalho</label><textarea class="input-field" id="serviceProviderDescription" rows="4" maxlength="600" placeholder="Conte sua experiência, bairros atendidos, horários e diferenciais."></textarea>
+          <label class="field-label">Bairro / região</label><input class="input-field" id="servNeighborhood" maxlength="80" placeholder="Ex.: Centro, Itamarati" value="Itamarati" />
+          <button type="button" class="btn btn-primary btn-full" onclick="registerServiceProvider()">Publicar meu perfil</button>
+          <p style="font-size:11px;color:var(--muted);line-height:1.45;margin-top:8px;">Seu perfil aparecerá em Explorar → Serviços. Não precisa cadastrar uma loja.</p>
         </div>`;
+      const intro = `<div class="pt-hero"><h2>Vire parceiro do Itamarati Conecta</h2><ul><li>Divulgue seu negócio ou seu trabalho</li><li>Conecte-se com clientes da cidade</li><li>Receba contatos e oportunidades pelo celular</li></ul></div>`;
+      let storeBox = "";
+      if (guest) {
+        storeBox = `<div class="card"><strong>Tenho um comércio</strong><p style="font-size:12px;color:var(--muted);margin:5px 0 10px;">Restaurante, lanchonete, mercado ou loja.</p><button type="button" class="btn btn-primary btn-full" onclick="openOnboardingModal('register')">Criar conta e cadastrar negócio</button><button type="button" class="btn btn-outline btn-full" onclick="openOnboardingModal('login')">Já tenho conta — Entrar</button></div><div class="card"><strong>Sou profissional autônomo</strong><p style="font-size:12px;color:var(--muted);margin:5px 0 10px;">Entre ou crie sua conta para montar seu perfil.</p><button type="button" class="btn btn-soft btn-full" onclick="openOnboardingModal('register')">Criar conta de parceiro</button></div>`;
+      } else if (isDriver) {
+        storeBox = `<div class="card"><strong>Conta de mobilidade ativa</strong><p style="font-size:12px;color:var(--muted);margin-top:5px;">Você também pode divulgar seus serviços profissionais abaixo.</p></div>`;
+      } else {
+        storeBox = `<div class="card"><strong>Tenho um comércio</strong><label class="field-label">Tipo de negócio</label><select class="input-field" id="ptType" onchange="partnerTypeChange()"><option value="fastfood">Restaurante / Lanchonete / Mercado</option><option value="shopping">Comércio (moda, eletrônicos, casa...)</option></select><label class="field-label">Nome do negócio</label><input class="input-field" id="ptName" maxlength="80" placeholder="Nome do estabelecimento" /><label class="field-label">Categoria</label><select class="input-field" id="ptCat"></select><label class="field-label">WhatsApp do negócio</label><input class="input-field" id="ptPhone" type="tel" maxlength="20" placeholder="(97) 99999-9999" value="${escHtml(currentUser.telefone || "")}" /><label class="field-label">Endereço</label><input class="input-field" id="ptAddr" maxlength="160" placeholder="Rua, número e bairro" /><label class="field-label">Localização no mapa *</label><div id="ptLocMap" class="loc-map"></div><button type="button" class="btn btn-soft btn-sm btn-full" style="margin-top:8px;" onclick="useMyLocationForPicker('pt')">Usar minha localização</button><div id="ptLocText" class="ax-meta" style="margin-bottom:8px;">Toque no mapa para marcar seu negócio.</div><label class="field-label">Taxa de entrega (R$)</label><input class="input-field" id="ptFee" type="number" step="0.5" min="0" value="4" /><button type="button" id="ptSubmit" class="btn btn-primary btn-full" onclick="registerPartner()">Enviar cadastro do comércio</button></div>`;
+      }
+      land.innerHTML = intro + storeBox;
+      serviceHost.innerHTML = guest ? "" : form;
+      if (!guest && !isDriver) {
         partnerTypeChange();
-        setTimeout(() => mountLocPicker("pt", "ptLocMap"), 150);
+        setTimeout(() => { if (document.getElementById("ptLocMap")) mountLocPicker("pt", "ptLocMap"); }, 150);
       }
     }
 
@@ -4154,64 +4151,72 @@
     // =========================================================================
     // 9. LOCAL SERVICE PROVIDERS
     // =========================================================================
+    function filterServiceCategory(category, button) {
+      activeServiceCategory = category || "Todos";
+      document.querySelectorAll("#serviceCategoryFilters .service-filter").forEach(b => b.classList.toggle("active", b === button));
+      renderServiceProviders(document.getElementById("serviceSearch")?.value || "");
+    }
+
+    function openServiceProviderProfile(id) {
+      const p = serviceProvidersData.find(x => String(x.id) === String(id));
+      if (!p) return triggerPush("Perfil não encontrado", "Atualize a lista e tente novamente.");
+      const phone = String(p.whatsapp || "").replace(/\D/g, "");
+      const photo = p.foto_url || p.foto || "";
+      const contact = phone.length >= 10 ? `<a class="btn btn-primary btn-full" href="https://wa.me/${phone.startsWith("55") ? phone : "55" + phone}?text=${encodeURIComponent("Olá! Encontrei seu perfil no Itamarati Conecta e gostaria de informações.")}" target="_blank" rel="noopener">Conversar pelo WhatsApp</a>` : `<div class="empty-box">Este profissional ainda não informou um WhatsApp válido.</div>`;
+      document.getElementById("serviceProfileContent").innerHTML = `<div class="service-profile-cover">${photo ? `<img src="${safeImageUrl(photo)}" alt="Foto de ${escHtml(p.nome)}" />` : `<div style="height:100%;display:grid;place-items:center;color:var(--muted);font-size:48px;font-weight:900;">${escHtml((p.nome || "P").slice(0,1).toUpperCase())}</div>`}</div><div style="padding:0 4px 8px;"><img class="service-profile-avatar" src="${safeImageUrl(photo, "https://placehold.co/160x160/e8f4ec/168344?text=IC")}" alt="Foto do profissional" /><div class="service-profile-name">${escHtml(p.nome || "Profissional")}</div><div style="color:var(--primary-text);font-size:12px;font-weight:800;margin-top:4px;">${escHtml(p.categoria || "Prestador de serviços")}</div><div style="font-size:12px;color:var(--muted);margin-top:5px;">${escHtml(p.bairro || "Itamarati")}</div><div class="card" style="margin:14px 0;"><strong style="font-size:13px;">Serviços oferecidos</strong><p style="font-size:13px;line-height:1.55;margin-top:6px;">${escHtml(p.servicos || p.servico || p.categoria || "Consulte o profissional para saber mais.")}</p><div style="height:1px;background:var(--border);margin:12px 0;"></div><strong style="font-size:13px;">Sobre o profissional</strong><p style="font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:6px;white-space:pre-wrap;">${escHtml(p.descricao || "Atendimento local em Itamarati.")}</p></div>${contact}</div>`;
+      openModal("modalServiceProfile");
+    }
+
     function renderServiceProviders(filter = "") {
       const container = document.getElementById("serviceProvidersList");
       if (!container) return;
       container.replaceChildren();
       const q = String(filter || "").trim().toLowerCase();
-      const list = serviceProvidersData.filter(p => !q || `${p.nome} ${p.categoria} ${p.descricao}`.toLowerCase().includes(q));
-      if (!list.length) {
-        container.innerHTML = `<div class="empty-box">Nenhum prestador cadastrado nesta busca ainda.</div>`;
-        return;
-      }
+      const list = serviceProvidersData.filter(p =>
+        (!q || `${p.nome || ""} ${p.categoria || ""} ${p.servicos || ""} ${p.descricao || ""}`.toLowerCase().includes(q)) &&
+        (activeServiceCategory === "Todos" || String(p.categoria || "").toLowerCase().includes(activeServiceCategory.toLowerCase()))
+      );
+      if (!list.length) { container.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">Nenhum profissional encontrado. Seja o primeiro a cadastrar seu serviço!</div>`; return; }
       list.forEach(p => {
-        const phone = String(p.whatsapp || "").replace(/\D/g, "");
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
-              <strong style="font-size:15px;">${escHtml(p.nome)}</strong>
-              <div style="font-size:12px; color:var(--primary-text); font-weight:700; margin-top:2px;">${escHtml(p.categoria)}</div>
-            </div>
-            <span class="role-badge">${escHtml(p.bairro || "Itamarati")}</span>
-          </div>
-          <p style="font-size:12.5px; color:var(--muted); margin:8px 0 10px; line-height:1.45;">${escHtml(p.descricao || "Atendimento local em Itamarati.")}</p>
-          ${phone.length >= 10 ? `<a class="btn btn-primary btn-full btn-sm" href="https://wa.me/${phone.startsWith("55") ? phone : "55" + phone}?text=${encodeURIComponent("Olá! Vi seu serviço no Itamarati Conecta.")}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : ""}
-        `;
+        const photo = p.foto_url || p.foto || "";
+        const card = document.createElement("article");
+        card.className = "service-person-card";
+        card.setAttribute("role", "button"); card.tabIndex = 0;
+        card.addEventListener("click", () => openServiceProviderProfile(p.id));
+        card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openServiceProviderProfile(p.id); } });
+        card.innerHTML = `<img class="service-person-photo" src="${safeImageUrl(photo, "https://placehold.co/480x400/e8f4ec/168344?text=Profissional")}" alt="Foto de ${escHtml(p.nome)}" /><div class="service-person-body"><div class="service-person-name">${escHtml(p.nome || "Profissional")}</div><div class="service-person-category">${escHtml(p.categoria || "Serviços gerais")}</div><div class="service-person-desc">${escHtml(p.servicos || p.descricao || "Toque para conhecer o perfil")}</div><div style="font-size:10.5px;color:var(--muted);margin-top:8px;">${escHtml(p.bairro || "Itamarati")} · Ver perfil →</div></div>`;
         container.appendChild(card);
       });
     }
 
     async function registerServiceProvider() {
-      const nome = (document.getElementById("serviceProviderName")?.value || document.getElementById("servName")?.value || "").trim();
-      const categoria = document.getElementById("serviceProviderCategory")?.value || document.getElementById("servCategory")?.value || "Outros";
-      const whatsapp = (document.getElementById("serviceProviderPhone")?.value || document.getElementById("servPhone")?.value || "").trim();
+      if (currentUser.id === "demo-user") { openOnboardingModal("register"); return triggerPush("Entre na sua conta", "Crie sua conta para publicar seu perfil profissional."); }
+      const nome = (document.getElementById("serviceProviderName")?.value || "").trim();
+      const categoria = document.getElementById("serviceProviderCategory")?.value || "Outros";
+      const whatsapp = (document.getElementById("serviceProviderPhone")?.value || "").trim();
       const bairro = (document.getElementById("servNeighborhood")?.value || "Itamarati").trim();
-      const descricao = (document.getElementById("serviceProviderDescription")?.value || document.getElementById("servDesc")?.value || "").trim();
-      if (!nome || !whatsapp) return triggerPush("Campos obrigatórios", "Informe seu nome e WhatsApp.");
-
-      const payload = {
-        usuario_id: currentUser.id !== "demo-user" ? currentUser.id : null,
-        nome, categoria, whatsapp, bairro, descricao, ativo: true
-      };
-
-      if (SUPABASE_READY && currentUser.id !== "demo-user") {
-        const { data, error } = await sb.from("ic_prestadores_servicos").insert(payload).select().single();
-        if (!error && data) {
-          serviceProvidersData.unshift(data);
-        } else {
-          serviceProvidersData.unshift({ id: `serv-${Date.now()}`, ...payload });
-        }
-      } else {
-        serviceProvidersData.unshift({ id: `serv-${Date.now()}`, ...payload });
-      }
+      const descricao = (document.getElementById("serviceProviderDescription")?.value || "").trim();
+      const servicos = (document.getElementById("serviceProviderServices")?.value || "").trim();
+      if (!nome || whatsapp.replace(/\D/g, "").length < 10) return triggerPush("Confira os dados", "Informe seu nome e um WhatsApp com DDD.");
+      if (!descricao && !servicos) return triggerPush("Conte sobre seu trabalho", "Adicione uma descrição ou informe os serviços oferecidos.");
+      const base = { usuario_id: currentUser.id, nome, categoria, whatsapp, bairro, descricao, ativo: true };
+      const rich = { ...base, servicos, foto_url: uploadedServicePhotoUrl || null };
+      let saved;
+      if (SUPABASE_READY) {
+        let res = await sb.from("ic_prestadores_servicos").insert(rich).select().single();
+        if (res.error && /servicos|foto_url|column/i.test(res.error.message || "")) res = await sb.from("ic_prestadores_servicos").insert({ ...base, foto_url: uploadedServicePhotoUrl || null }).select().single();
+        if (res.error && /foto_url|column/i.test(res.error.message || "")) res = await sb.from("ic_prestadores_servicos").insert(base).select().single();
+        if (res.error || !res.data) return triggerPush("Não foi possível publicar", res.error?.message || "Tente novamente.");
+        saved = { ...res.data, servicos: res.data.servicos || servicos, foto_url: res.data.foto_url || uploadedServicePhotoUrl };
+      } else saved = { id: `serv-${Date.now()}`, ...rich };
+      serviceProvidersData.unshift(saved);
       persistLocal("ic_service_providers", serviceProvidersData);
-      if (document.getElementById("serviceProviderName")) document.getElementById("serviceProviderName").value = "";
-      if (document.getElementById("serviceProviderPhone")) document.getElementById("serviceProviderPhone").value = "";
-      if (document.getElementById("serviceProviderDescription")) document.getElementById("serviceProviderDescription").value = "";
+      ["serviceProviderName","serviceProviderPhone","serviceProviderDescription","serviceProviderServices"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+      uploadedServicePhotoUrl = "";
+      const preview = document.getElementById("previewServicePhoto"); if (preview) { preview.src = ""; preview.style.display = "none"; }
       renderServiceProviders();
-      triggerPush("Serviço publicado", "Seu perfil já aparece para os moradores de Itamarati.");
+      triggerPush("Perfil publicado", "Seu perfil profissional já está na vitrine de serviços.");
+      switchNav("explorar"); openExploreSub("servicos");
     }
 
     const saveServiceProvider = registerServiceProvider;
@@ -4505,7 +4510,7 @@
       if (!driverId || !SUPABASE_READY) return null;
       if (assignedDriverProfile && assignedDriverProfile.id === driverId) return assignedDriverProfile;
       try {
-        const { data } = await sb.from("perfis").select("id,nome,telefone,chave_pix").eq("id", driverId).maybeSingle();
+        const { data } = await sb.from("perfis").select("*").eq("id", driverId).maybeSingle();
         if (data) assignedDriverProfile = data;
         return assignedDriverProfile;
       } catch {
@@ -4517,6 +4522,7 @@
       if (!ride) return;
       activeRideRecord = ride;
       const card = document.getElementById("activeRideCard");
+      if (!card) return;
       if (["concluida", "cancelada", "expirada"].includes(ride.status)) {
         card.style.display = "none";
         activeRideId = null;
@@ -4536,21 +4542,31 @@
       };
       card.style.display = "block";
       document.getElementById("rideStatusLabel").textContent = statusLabels[ride.status] || ride.status;
+      const headline = document.getElementById("rideStatusHeadline");
+      if (headline) headline.textContent = ({solicitada:"Procurando um piloto",aceita:"Seu piloto está a caminho",chegou:"Seu piloto chegou!",em_andamento:"Boa viagem!"})[ride.status] || "Sua corrida";
       document.getElementById("rideRouteSummary").textContent = `${ride.origem_texto} → ${ride.destino_texto}${ride.oferta ? ` • Oferta ${money(ride.oferta)}` : ""}`;
       document.getElementById("cancelRideBtn").style.display = ["solicitada", "aceita"].includes(ride.status) ? "block" : "none";
       if (ride.mototaxi_id) {
         const driver = await loadAssignedDriverProfile(ride.mototaxi_id);
         if (driver && document.getElementById("driverEtaTitle")) {
-          document.getElementById("driverEtaTitle").textContent = `Piloto: ${driver.nome || "Mototaxista confirmado"}`;
-          document.getElementById("driverEtaText").textContent = ride.status === "chegou"
-            ? "O piloto já chegou ao ponto de embarque."
-            : ride.status === "em_andamento"
-              ? "Viagem em andamento até o destino."
-              : "Corrida aceita! Acompanhe a chegada do piloto.";
+          document.getElementById("driverEtaTitle").textContent = ride.status === "chegou" ? "O piloto chegou ao embarque" : ride.status === "em_andamento" ? "Viagem em andamento" : "Embarque confirmado";
+          document.getElementById("driverEtaText").textContent = ride.status === "chegou" ? "Confira os dados do veículo antes de embarcar." : ride.status === "em_andamento" ? "Seu trajeto está em andamento." : "Seu motorista aceitou e está indo até você.";
+          const profileBox = document.getElementById("rideDriverProfile"); if (profileBox) profileBox.style.display = "flex";
+          const photoEl = document.getElementById("rideDriverPhoto"); if (photoEl) photoEl.src = safeImageUrl(driver.foto_url || driver.avatar_url || driver.foto || "", "https://placehold.co/120x120/e8f4ec/168344?text=IC");
+          const nameEl = document.getElementById("rideDriverName"); if (nameEl) nameEl.textContent = driver.nome || "Mototaxista confirmado";
+          const ratingEl = document.getElementById("rideDriverRating"); if (ratingEl) ratingEl.textContent = driver.avaliacao ? `${driver.avaliacao} ★ • Motorista parceiro` : "Motorista parceiro do Itamarati Conecta";
+          const verifiedEl = document.getElementById("rideDriverVerified"); if (verifiedEl) verifiedEl.textContent = driver.verificado ? "✓ Motorista verificado" : "Cadastro confirmado";
+          const vehicle = document.getElementById("rideVehicleInfo"); if (vehicle) vehicle.style.display = "flex";
+          const modelEl = document.getElementById("rideVehicleModel"); if (modelEl) modelEl.textContent = [driver.veiculo_modelo || driver.modelo_veiculo || driver.veiculo, driver.veiculo_cor || driver.cor_veiculo].filter(Boolean).join(" • ") || "Moto cadastrada";
+          const plateEl = document.getElementById("rideVehiclePlate"); if (plateEl) plateEl.textContent = driver.placa || driver.veiculo_placa || "—";
         }
         setupAssignedDriverLocationChannel(ride.mototaxi_id);
       } else {
         assignedDriverProfile = null;
+        const profileBox = document.getElementById("rideDriverProfile"); if (profileBox) profileBox.style.display = "none";
+        const vehicleBox = document.getElementById("rideVehicleInfo"); if (vehicleBox) vehicleBox.style.display = "none";
+        const title = document.getElementById("driverEtaTitle"); if (title) title.textContent = "Aguardando um mototaxista aceitar";
+        const text = document.getElementById("driverEtaText"); if (text) text.textContent = "Assim que alguém aceitar, os dados do piloto aparecerão aqui.";
       }
       updateDriverEta();
     }
@@ -5053,7 +5069,7 @@
         input.value = "";
         return triggerPush("Imagem muito grande", "Escolha uma foto de até 15 MB.");
       }
-      const previewId = tipo === "cover" ? "previewCover" : tipo === "logo" ? "previewLogo" : tipo === "banner" ? "previewBanner" : "previewProd";
+      const previewId = tipo === "cover" ? "previewCover" : tipo === "logo" ? "previewLogo" : tipo === "banner" ? "previewBanner" : tipo === "servico" ? "previewServicePhoto" : "previewProd";
       const preview = document.getElementById(previewId);
       preview.src = URL.createObjectURL(file);
       preview.style.display = "block";
@@ -5070,6 +5086,7 @@
           if (tipo === "logo") uploadedLogoUrl = data.publicUrl;
           if (tipo === "produto") uploadedProdUrl = data.publicUrl;
           if (tipo === "banner") uploadedBannerUrl = data.publicUrl;
+          if (tipo === "servico") uploadedServicePhotoUrl = data.publicUrl;
           triggerPush("Imagem salva", "Foto enviada com sucesso.");
         }
       } catch (err) {
